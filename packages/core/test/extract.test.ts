@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import { postedDataHash } from "@qorechain/rdk";
 import { describe, expect, it } from "vitest";
-import { extractDeposits, extractIncidents, extractSubmissions, extractWithdrawals, flattenMessages, pairs, stripDenom, type Json } from "../src";
+import { extractDeposits, extractIncidents, extractPosted, extractSubmissions, extractWithdrawals, flattenMessages, pairs, stripDenom, type Json } from "../src";
 
 const load = (n: string) => pairs(JSON.parse(readFileSync(new URL(`./fixtures/tx_${n}.json`, import.meta.url), "utf8")) as Json)[0]!;
 
@@ -35,6 +36,17 @@ describe("extract (real testnet transactions)", () => {
   it("reads withdrawals and deposits from events", () => {
     expect(extractWithdrawals(load("MsgExecuteWithdrawal"))[0]).toMatchObject({ rollupId: "vigil-pay-1", batchIndex: 62, amountUqor: "20000" });
     expect(extractDeposits(load("MsgDepositToRollup"))[0]).toMatchObject({ rollupId: "turnstile-1", amountUqor: "1000000" });
+  });
+
+  it("reads an inbox post with its payload, sequence and hash", () => {
+    const page = JSON.parse(readFileSync(new URL("./fixtures/tx_MsgPostRollupData.json", import.meta.url), "utf8")) as Json;
+    const rows = pairs(page).flatMap(extractPosted);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toMatchObject({ rollupId: "sealed-scouts-1", sequence: 40159, size: 84 });
+    expect(rows[0]!.payload).toHaveLength(84);
+    expect(rows[0]!.dataHash).toMatch(/^392e4b2e640858a548f4fe53302bfbcaaf77b369[0-9a-f]{24}$/);
+    // Integrity: every archived payload hashes to the data_hash the chain recorded for it.
+    for (const r of rows) expect(Buffer.from(postedDataHash(r.payload)).toString("hex")).toBe(r.dataHash);
   });
 
   it("ignores failed transactions", () => {

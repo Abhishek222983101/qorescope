@@ -7,3 +7,6 @@ ignoredBuiltDependencies:
   - unrs-resolver
 onlyBuiltDependencies:
   - esbuild
+
+# One copy of drizzle-orm across the workspace (type identity of `sql`)
+dedupePeerDependents: true

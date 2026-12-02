@@ -203,6 +203,47 @@ export function extractDeposits(p: TxPair): DepositRow[] {
   }));
 }
 
+export interface PostedRow {
+  rollupId: string;
+  /** The rollup's inbox sequence number (unique per rollup). Stored in `posted_data.idx`. */
+  sequence: number;
+  height: number;
+  poster: string;
+  payload: Buffer;
+  dataHash: string | null;
+  size: number;
+}
+
+/**
+ * Inbox posts (`MsgPostRollupData`) with their payload bytes. QoreChain prunes this data after about 10 days,
+ * so Qorescope keeps its own copy: it is what a later replay of a batch needs. Messages pair with `rdk_data_posted`
+ * events in order (the event carries the inbox sequence and the data hash).
+ */
+export function extractPosted(p: TxPair): PostedRow[] {
+  const m = txMeta(p);
+  if (!m.ok) return [];
+  const msgs = flattenMessages(p).filter((x) => x.msg["@type"] === RDK + "MsgPostRollupData");
+  const events = eventsOf(p, "rdk_data_posted");
+  const out: PostedRow[] = [];
+  msgs.forEach(({ msg }, i) => {
+    const ev = events[i];
+    const data = s(msg.data);
+    const rollupId = s(msg.rollup_id);
+    if (!ev || data === null || !rollupId || ev.sequence === undefined) return;
+    const payload = Buffer.from(data, "base64");
+    out.push({
+      rollupId,
+      sequence: Number(ev.sequence),
+      height: m.height,
+      poster: s(msg.poster) ?? ev.poster ?? "",
+      payload,
+      dataHash: ev.data_hash ?? null,
+      size: payload.length,
+    });
+  });
+  return out;
+}
+
 /** Pair `tx_responses[i]` with `txs[i]` from a search page. */
 export function pairs(page: Json): TxPair[] {
   const responses = asArr(page.tx_responses).map(asObj);

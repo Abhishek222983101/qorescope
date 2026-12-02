@@ -9,6 +9,7 @@ import {
   createChain,
   extractDeposits,
   extractIncidents,
+  extractPosted,
   extractSubmissions,
   extractWithdrawals,
   receiptHash,
@@ -25,7 +26,7 @@ const SAFETY_BLOCKS = 5;
 const RUN_BUDGET_MS = 8 * 60_000;
 
 const stats = {
-  rollups: 0, batches: 0, anchors: 0, submissions: 0, incidents: 0, withdrawals: 0, deposits: 0,
+  rollups: 0, batches: 0, anchors: 0, submissions: 0, incidents: 0, withdrawals: 0, deposits: 0, posted: 0,
   receipts: 0, receiptsInvalid: 0, requests: 0, http429: 0, failedRollups: [] as string[],
 };
 
@@ -129,6 +130,7 @@ async function stepTxs(db: Db, chain: Chain, tip: number) {
     { key: "tx:MsgChallengeBatch", msg: "MsgChallengeBatch" },
     { key: "tx:MsgExecuteWithdrawal", msg: "MsgExecuteWithdrawal" },
     { key: "tx:MsgDepositToRollup", msg: "MsgDepositToRollup" },
+    { key: "tx:MsgPostRollupData", msg: "MsgPostRollupData" },
   ] as const;
   for (const job of jobs) {
     const from = await cursor(db, job.key);
@@ -155,6 +157,15 @@ async function stepTxs(db: Db, chain: Chain, tip: number) {
       const rows = txs.flatMap(extractWithdrawals).filter((r) => !ONLY || r.rollupId === ONLY);
       for (const c of chunks(rows)) await db.insert(schema.withdrawals).values(c).onConflictDoNothing();
       stats.withdrawals += rows.length;
+    } else if (job.msg === "MsgPostRollupData") {
+      const rows = txs.flatMap(extractPosted).filter((r) => !ONLY || r.rollupId === ONLY);
+      for (const c of chunks(rows, 500)) {
+        await db
+          .insert(schema.postedData)
+          .values(c.map((r) => ({ rollupId: r.rollupId, height: r.height, idx: r.sequence, poster: r.poster, payload: r.payload, dataHash: r.dataHash, size: r.size, source: "posted_data" })))
+          .onConflictDoNothing();
+      }
+      stats.posted += rows.length;
     } else {
       const rows = txs.flatMap(extractDeposits).filter((r) => !ONLY || r.rollupId === ONLY);
       for (const c of chunks(rows)) await db.insert(schema.deposits).values(c).onConflictDoNothing();

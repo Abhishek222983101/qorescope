@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "@qorescope/db";
+import { batchesPage, boardRows, db, health, incidentsFeed, livenessSeries, ratingHistory, rollupDetail, watcherBoard, type BoardRow, type Health, type IncidentRow, type RollupDetail, type WatcherRow } from "@qorescope/db";
 import { sql } from "drizzle-orm";
 
 /**
@@ -120,4 +120,70 @@ export async function getPreviewRollups(): Promise<{ best: PreviewRollup; worst:
   const best = r[0]!;
   const worst = [...r].reverse().find((x) => x.rollup_id !== best.rollup_id) ?? r[r.length - 1]!;
   return { best: pick(best), worst: pick(worst) };
+}
+
+/* ───────── app pages and the public API (same cached reads) ───────── */
+
+async function safe<T>(label: string, f: () => Promise<T>): Promise<T | null> {
+  try {
+    return await f();
+  } catch (e) {
+    console.error(JSON.stringify({ evt: "db-read-failed", label, error: e instanceof Error ? e.message : String(e) }));
+    return null;
+  }
+}
+const ex = () => db() as never;
+
+export async function getBoard(): Promise<BoardRow[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups");
+  return safe("board", () => boardRows(ex()));
+}
+
+export async function getRollup(id: string): Promise<RollupDetail | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups", `rollup:${id}`);
+  return safe("rollup", () => rollupDetail(ex(), id));
+}
+
+export async function getBatches(id: string, cursor: number | null, limit = 50) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups", `rollup:${id}`);
+  return safe("batches", () => batchesPage(ex(), id, cursor, limit));
+}
+
+export async function getIncidents(rollupId: string | null, limit = 50): Promise<IncidentRow[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups", "watchers");
+  return safe("incidents", () => incidentsFeed(ex(), { rollupId: rollupId ?? undefined, limit }));
+}
+
+export async function getWatchers(): Promise<WatcherRow[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("watchers");
+  return safe("watchers", () => watcherBoard(ex()));
+}
+
+export async function getHistory(id: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups", `rollup:${id}`);
+  return safe("history", () => ratingHistory(ex(), id));
+}
+
+export async function getLiveness(id: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups", `rollup:${id}`);
+  return safe("liveness", () => livenessSeries(ex(), id, 30));
+}
+
+/** Not cached: freshness is the point. */
+export async function getHealth(): Promise<Health | null> {
+  return safe("health", () => health(ex()));
 }

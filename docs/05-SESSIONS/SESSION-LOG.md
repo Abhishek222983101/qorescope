@@ -6,6 +6,12 @@ last_updated:
 
 # SESSION-LOG
 
+## 2026-12-02 23:00 IST: build session 3 (P7 to P9)
+- P7: verdict flow built end to end (draft → signature checked on chain → fee checked → relayer → contract). A stand-in wallet with real keys published bront-1 batch 65 on chain (E-16, E-17). Real QoreX run still owed by the owner.
+- P8: `/verdicts`, `/watchers`, badge, MCP (official SDK, D-28), OpenAPI generated from the route table with a drift test (E-18).
+- P9: sign-in with a QoreX-format message, HttpOnly cookie, watchlist, changed banner (E-19).
+- Found by the suite: the chain gained a 28th rollup and tests hardcoded 27 (D-32). 87 web tests, 12 db, 160 core, 27 contract tests pass.
+
 ## 2026-12-02 20:30 IST: build session 2 (leftovers, P4 to P6)
 - Leftovers closed: schema-parsing tests, posted-data archive (30k+ rows, resumable), indexer made resumable with keepalive and self-chaining, 18 tables.
 - P4: app shell, board, rollup page, read API with Upstash rate limits, shared UI parts; axe and Impeccable clean.

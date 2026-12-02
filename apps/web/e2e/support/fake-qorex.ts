@@ -19,6 +19,8 @@ const REST = "https://api-testnet.qore.host";
 const RPC = "https://rpc-testnet.qore.host";
 const CHAIN = "qorechain-diana";
 
+import { existsSync } from "node:fs";
+export const haveTestAccount = () => existsSync(join(process.env.QS_KEYS_DIR ?? join(homedir(), ".config", "qorescope"), "publisher.json"));
 export const chainTestsEnabled = () => process.env.E2E_CHAIN === "1";
 
 export async function loadTestAccount(): Promise<UnifiedAccount> {

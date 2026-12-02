@@ -21,9 +21,9 @@ last_updated: 2026-12-02
 | P4 board + rollup page | ✅ |
 | P5 contract + accounts | ✅ |
 | P6 verify | ✅ |
-| P7 verdict flow | ⬜ |
-| P8 watchers / API / badge / MCP | ⬜ |
-| P9 sign-in | ⬜ |
+| P7 verdict flow | 🟡 built, tested end to end with a stand-in wallet; real QoreX run pending |
+| P8 watchers / API / badge / MCP | ✅ |
+| P9 sign-in | 🟡 built, tested with a stand-in wallet; real QoreX popup pending |
 | P10 stretch | ⬜ |
 | P11 proof + docs | ⬜ |
 | P12 video + submit | ⬜ |

@@ -16,7 +16,7 @@ export const POLICY = {
   verdictFee: { limit: 8, windowSec: 60 },
   mcp: { limit: 30, windowSec: 60 }, // POST /api/mcp
   badge: { limit: 300, windowSec: 60 },
-  auth: { limit: 10, windowSec: 60 }, // sign-in nonce and verify
+  auth: { limit: 10, windowSec: 60 }, // sign-in nonce and verify (the session check uses "read": it runs on every page)
   watchlist: { limit: 60, windowSec: 60 },
 } as const;
 export type PolicyName = keyof typeof POLICY;

@@ -4,10 +4,21 @@ import { Wallet } from "lucide-react";
 import { short } from "@/lib/format";
 import { INSTALL_URL } from "@/lib/qorex";
 import { useQorex } from "./QorexProvider";
+import { useSession } from "./SessionProvider";
 
 /** The header control: Connect when disconnected, the short address when connected. Install help only when it is needed. */
 export function ConnectQorex() {
   const { status, address, error, connect, disconnect, hasWallet } = useQorex();
+  const session = useSession();
+  if (session.address) {
+    return (
+      <button type="button" onClick={() => void session.signOut().then(disconnect)} title={`Signed in as ${session.address}\nClick to sign out`} className="inline-flex h-8 items-center gap-2 rounded-md border border-hairline-strong px-2.5 font-mono text-[12px] hover:bg-muted">
+        <span className="size-1.5 rounded-full bg-[var(--good)]" aria-hidden />
+        {short(session.address, 8, 4)}
+        <span className="sr-only">Signed in. Click to sign out.</span>
+      </button>
+    );
+  }
   if (status === "connected" && address) {
     return (
       <button type="button" onClick={disconnect} title={`${address}\nClick to disconnect`} className="inline-flex h-8 items-center gap-2 rounded-md border border-hairline-strong px-2.5 font-mono text-[12px] hover:bg-muted">

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/app/AppShell";
+import { SessionProvider } from "@/components/scope/SessionProvider";
 import { QorexProvider } from "@/components/scope/QorexProvider";
 import { getStats } from "@/lib/data";
 
@@ -9,7 +10,9 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const at = s?.lastIndexedAt ? Math.floor(new Date(s.lastIndexedAt).getTime() / 1000) : null;
   return (
     <QorexProvider>
-      <AppShell lastIndexedAt={at}>{children}</AppShell>
+      <SessionProvider>
+        <AppShell lastIndexedAt={at}>{children}</AppShell>
+      </SessionProvider>
     </QorexProvider>
   );
 }

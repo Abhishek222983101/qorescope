@@ -6,6 +6,7 @@ import { ArrowRight, Check, TriangleAlert } from "lucide-react";
 import { BatchTable } from "@/components/scope/BatchTable";
 import { GradePill, StageBadge } from "@/components/scope/badges";
 import { Hash } from "@/components/scope/Hash";
+import { StarButton } from "@/components/scope/StarButton";
 import { BadgeSnippet } from "@/components/scope/BadgeSnippet";
 import { IncidentList } from "@/components/scope/IncidentList";
 import { LivenessChart } from "@/components/scope/LivenessChart";
@@ -98,6 +99,7 @@ async function Detail({ id }: { id: string }) {
                 Verify the newest batch <ArrowRight className="size-4" strokeWidth={1.75} />
               </Link>
             )}
+            <StarButton rollupId={d.id} withLabel className="h-11" />
             <Link href="/rollups" className="inline-flex h-11 items-center rounded-[3px] border border-hairline-strong px-5 text-[14.5px] hover:bg-muted">
               All rollups
             </Link>

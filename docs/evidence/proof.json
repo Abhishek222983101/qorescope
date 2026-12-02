@@ -54,5 +54,41 @@
     "receiptHash": "0x0d683ec0f6d369742350a8ec0017f4faeba9f3a643ae65d9e73d662b6d709f9b",
     "verify": "cast receipt 0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82 --rpc-url https://evm-testnet.qore.host",
     "recordedAt": "2026-12-02T13:46:33.503Z"
+  },
+  {
+    "id": "E-16",
+    "claim": "Hybrid-signed fee payment accepted for a verdict (sent by the e2e stand-in wallet with real keys, not the QoreX extension)",
+    "feeTx": "DE14D7449D503EE24718A3EC2A7D6C7A84B825DBB900008D226D3C807D2947F3",
+    "verify": "https://dashboard.qorechain.io/explorer/tx/DE14D7449D503EE24718A3EC2A7D6C7A84B825DBB900008D226D3C807D2947F3",
+    "realWallet": false
+  },
+  {
+    "id": "E-17",
+    "claim": "Verdict published through the full flow; signature verified on chain by pqcVerify",
+    "contract": "0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798",
+    "evmTx": "0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b",
+    "block": 11155293,
+    "rollupId": "bront-1",
+    "batch": 65,
+    "verdict": "VALID",
+    "verify": "cast receipt 0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b --rpc-url https://evm-testnet.qore.host",
+    "realWallet": false
+  },
+  {
+    "id": "E-18",
+    "claim": "MCP server lists five read-only tools and answers calls",
+    "transcript": "docs/evidence/transcripts/mcp-local.txt",
+    "tools": [
+      "list_rollups",
+      "get_rollup_risk",
+      "verify_receipt",
+      "latest_incidents",
+      "list_verdicts"
+    ]
+  },
+  {
+    "id": "E-19",
+    "claim": "Sign-in (QoreX-format message verified against the on-chain key) and watchlist, covered by e2e/watchlist.spec.ts; no transaction",
+    "realWallet": false
   }
 ]

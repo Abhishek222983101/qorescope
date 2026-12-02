@@ -34,7 +34,10 @@ export function VerdictFeed({ initial, rollup }: { initial: FeedItem[]; rollup?:
       if (document.visibilityState !== "visible") return;
       try {
         const res = await fetch(`/api/v1/verdicts?limit=50${rollup ? `&rollup=${rollup}` : ""}`);
-        if (!res.ok || stop) return;
+        if (!res.ok || stop) {
+          await res.text().catch(() => undefined);
+          return;
+        }
         const j = (await res.json()) as { items: FeedItem[] };
         const added = j.items.filter((i) => !seen.current.has(i.id));
         if (added.length === 0) return;

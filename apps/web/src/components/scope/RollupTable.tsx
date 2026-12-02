@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import type { BoardRow } from "@qorescope/db";
 import { GradePill, StageBadge, stageLabel } from "./badges";
+import { StarButton } from "./StarButton";
 import { Rosette } from "./Rosette";
 import { formatQor, nf, span, utc } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
@@ -161,12 +162,15 @@ export function RollupTable({ rows }: { rows: BoardRow[] }) {
                 {shown.map((r) => (
                   <tr key={r.id} className="relative hover:bg-muted/40">
                     <td className="px-3 py-2.5">
+                      <div className="flex items-center gap-1.5">
+                      <StarButton rollupId={r.id} />
                       <Link href={`/rollups/${r.id}`} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
                         <Rosette levels={r.levels} size={24} />
                         <span className="font-mono text-[13px] font-medium">{r.id}</span>
                         {r.status !== "active" && <span className="rounded-[4px] border border-hairline-strong px-1.5 text-[11px] text-muted-foreground">{r.status}</span>}
                         {r.settlement === "zk" && <span className="rounded-[4px] border border-hairline-strong px-1.5 text-[11px] text-muted-foreground">zk</span>}
                       </Link>
+                      </div>
                     </td>
                     <td className="px-3 py-2.5"><StageBadge stage={r.stage} /></td>
                     <td className="px-3 py-2.5"><GradePill grade={r.grade} /></td>
@@ -188,6 +192,7 @@ export function RollupTable({ rows }: { rows: BoardRow[] }) {
           <ul className="mt-3 grid gap-3 md:hidden">
             {shown.map((r) => (
               <li key={r.id} className="relative rounded-[10px] border border-hairline bg-surface p-4">
+                <StarButton rollupId={r.id} className="absolute right-2 top-2" />
                 <div className="flex items-center gap-3">
                   <Rosette levels={r.levels} stage={r.stage} size={56} />
                   <div className="min-w-0 flex-1">

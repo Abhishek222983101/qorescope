@@ -164,7 +164,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - a cold verify takes < 6 s on Vercel.
   - **E-13** = screenshots + the API JSON.
 
-## P7: Verdict flow with QoreX (80 min) ⬜ 🧪 (needs H-3)
+## P7: Verdict flow with QoreX (80 min) 🟡 built and tested with a stand-in wallet E-16 E-17; real-QoreX run (P7.4) waits for the owner
 - **P7.0 Spike S3:**
   1. Load the page with QoreX on testnet and call `enable`, `getKey`, `signArbitrary` (owner approves).
   2. Log the exact response shapes (never log secrets; signatures are public).
@@ -180,17 +180,29 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - **E-14** fee tx (track requirement R-04), **E-15** publish tx.
 - **P7.5 Playwright with `@qorechain/qorex-wallet-mock`:** connect + reach the "Sign" step (no real chain calls in CI).
 
-## P8: Watchers, verdict feed, API, badge, MCP (50 min) ⬜
+**P7 status (2 Dec):**
+- P7.0 ⚠ shapes taken from the QoreX docs and `@qorechain/qorex-types` 0.1.0 (whose `signArbitrary` typing is stale), and exercised through a stand-in wallet; **the real-QoreX call is still to do (owner).**
+- P7.1 ✅ `lib/qorex.ts`, `QorexProvider`, header `ConnectQorex` (install help, wrong-network steps, declined popup handled).
+- P7.2 ✅ `lib/relayer.ts`, `lib/verdicts.ts`, `lib/verdict-logic.ts`; routes draft, signature, fee, `GET {id}`; `PUBLISHER_MNEMONIC` on Vercel (sensitive). 24 + 17 unit tests.
+- P7.3 ✅ `VerdictComposer` four-step stepper on `/verify` (mounted only under an untampered live result).
+- P7.4 🟡 live run done with the stand-in wallet (E-16, E-17); **real QoreX run with the owner pending**; resolves Q-12 as well.
+- P7.5 ✅ `e2e/verdict-flow.spec.ts` (4 tests, `E2E_CHAIN=1`; they spend about 0.4 QOR per run) with our own stand-in `e2e/support/fake-qorex.ts` (the package named here does not exist in our tree).
+
+## P8: Watchers, verdict feed, API, badge, MCP (50 min) ✅ E-18
 - **P8.1** `/watchers` (leaderboard + incidents), `/verdicts` (feed, AnimatedList for new items).
 - **P8.2** `/api/badge/[id]` SVG (Plex Mono, 20 px tall, two-part shields style in our tokens) + `BadgeSnippet` on the rollup page.
 - **P8.3** `/api/mcp` with 5 tools (SYSTEM-ARCHITECTURE §8.8); 🧪 check the `@qorechain/mcp` `createHttpHandler` shape first. Acceptance: `npx @modelcontextprotocol/inspector` lists the tools, and `get_rollup_risk bergwacht-1` returns the rating.
 - **P8.4** `/api/openapi.json` + `/developers` table filled from it.
 - **Acceptance:** **E-16** (MCP call transcript), badge renders in a GitHub README preview.
 
-## P9: Sign-in + watchlist (30 min) ⬜ (cut early if late)
+**P8 status (2 Dec):** ✅ P8.1 `/watchers`, `/verdicts` (polls every 20 s, new rows fade in) and nav; P8.2 `/api/badge/{id}` + `BadgeSnippet`; P8.3 `/api/mcp` with five tools (official SDK, D-28; transcript E-18); P8.4 `/api/openapi.json` generated from the route table, drift test against the route files. Evidence numbers here are E-18 (MCP) because E-14 to E-17 were used earlier. Badge rendering inside GitHub's README preview is checked after the push (production).
+
+## P9: Sign-in + watchlist (30 min) 🟡 built and tested with a stand-in wallet E-19; real-QoreX run waits for the owner
 - `/api/auth/*` per API.md §4; SIWQ-format text; `verifyMessageWithChain`; jose cookie.
 - `/watchlist` + star buttons on board rows; "changed since your last visit" banner.
 - Acceptance: sign in with QoreX (owner, 1 popup), star 2 rollups, reload → kept. **E-17** (no tx; documented).
+
+**P9 status (2 Dec):** ✅ auth routes (nonce, verify, logout, me), watchlist routes (list, put, delete, seen), HttpOnly SameSite=Lax HS256 cookie, same-origin check on writes, `/watchlist`, stars on board rows and the rollup page, changed-since-last-visit banner. Tested with the stand-in wallet (E-19); **the real QoreX popup is still to do (owner).**
 
 ## P10: Stretch: verifier agent, private report, replay (45 min) ✂ first
 - **P10.1 Agent account:**

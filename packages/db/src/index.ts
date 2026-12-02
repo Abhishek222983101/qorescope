@@ -5,3 +5,4 @@ export { computeAndStoreRatings, ratingFingerprint } from "./ratings";
 export * from "./queries/board";
 export * from "./queries/receipts";
 export * from "./queries/verdicts";
+export * from "./queries/auth";

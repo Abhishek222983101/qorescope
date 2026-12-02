@@ -1,13 +1,19 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+/** The chain gains rollups over time, so tests ask the API for the total instead of hardcoding it. */
+async function totalRollups(request: import("@playwright/test").APIRequestContext): Promise<number> {
+  return ((await (await request.get("/api/v1/rollups")).json()) as { rollups: unknown[] }).rollups.length;
+}
+
 test.describe("the judge path, no wallet", () => {
-  test("landing → board → rollup → verify → tamper → restore", async ({ page }) => {
+  test("landing → board → rollup → verify → tamper → restore", async ({ page, request }) => {
+    const N = await totalRollups(request);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Every QoreChain rollup");
     await page.getByRole("link", { name: "Open the board" }).first().click();
     await expect(page).toHaveURL(/\/rollups$/);
-    await expect(page.getByText(/Showing 27 of 27 rollups/)).toBeVisible();
+    await expect(page.getByText(new RegExp(`Showing ${N} of ${N} rollups`))).toBeVisible();
 
     await page.getByRole("link", { name: "bergwacht-1" }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("bergwacht-1");
@@ -72,26 +78,30 @@ test.describe("the judge path, no wallet", () => {
 });
 
 test.describe("the board", () => {
-  test("filter, search, sort and the empty state", async ({ page }) => {
+  test("filter, search, sort and the empty state", async ({ page, request }) => {
+    const all = ((await (await request.get("/api/v1/rollups")).json()) as { rollups: { stage: string; settlement: string }[] }).rollups;
+    const N = all.length;
+    const stage2 = all.filter((r) => r.stage === "2").length;
+    const zk = all.filter((r) => r.settlement === "zk").length;
     await page.goto("/rollups");
-    await expect(page.getByText("Showing 27 of 27 rollups")).toBeVisible();
+    await expect(page.getByText(`Showing ${N} of ${N} rollups`)).toBeVisible();
 
     await page.getByRole("button", { name: /^Stage 2/ }).click();
-    await expect(page.getByText(/Showing 2 of 27/)).toBeVisible();
+    await expect(page.getByText(new RegExp(`Showing ${stage2} of ${N}`))).toBeVisible();
     await page.getByRole("button", { name: /^All/ }).click();
 
     await page.getByLabel("Search rollups by name").fill("setoff");
-    await expect(page.getByText(/Showing 1 of 27/)).toBeVisible();
+    await expect(page.getByText(new RegExp(`Showing 1 of ${N}`))).toBeVisible();
     await page.getByLabel("Search rollups by name").fill("zzzz-no-such");
     await expect(page.getByText("No rollup matches these filters.")).toBeVisible();
     await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(page.getByText("Showing 27 of 27 rollups")).toBeVisible();
+    await expect(page.getByText(`Showing ${N} of ${N} rollups`)).toBeVisible();
 
     await page.getByRole("button", { name: /^Batches/ }).click();
     const first = await page.locator("tbody tr").first().locator("td").first().innerText();
     expect(first).toContain("sealed-scouts-1"); // 3,800+ batches: the most
     await page.getByLabel("Filter by type").selectOption("zk");
-    await expect(page.getByText(/Showing 5 of 27/)).toBeVisible();
+    await expect(page.getByText(new RegExp(`Showing ${zk} of ${N}`))).toBeVisible();
   });
 
   test("an unknown rollup is a clean 404 page", async ({ page }) => {
@@ -104,7 +114,7 @@ test.describe("public API", () => {
   test("rollups, health and error shapes", async ({ request }) => {
     const r = await (await request.get("/api/v1/rollups")).json();
     expect(r.methodVersion).toBe("m1");
-    expect(r.rollups).toHaveLength(27);
+    expect(r.rollups.length).toBeGreaterThanOrEqual(27);
     expect(Object.keys(r.rollups[0].petals).sort()).toEqual(["da", "exit", "pq", "prop", "seq", "sv"]);
     const h = await (await request.get("/api/health")).json();
     expect(h.ok).toBe(true);
@@ -127,9 +137,10 @@ test.describe("accessibility of the new pages", () => {
 });
 
 test.describe("phones @mobile", () => {
-  test("the board is cards and nothing scrolls sideways", async ({ page }) => {
+  test("the board is cards and nothing scrolls sideways", async ({ page, request }) => {
+    const N = await totalRollups(request);
     await page.goto("/rollups");
-    await expect(page.getByText(/Showing 27 of 27/)).toBeVisible();
+    await expect(page.getByText(new RegExp(`Showing ${N} of ${N}`))).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.getByRole("link", { name: "sealed-scouts-1" }).first()).toBeVisible();
   });

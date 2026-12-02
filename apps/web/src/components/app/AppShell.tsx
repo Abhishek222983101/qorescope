@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, Code2, LayoutGrid, Menu, Radar, ScrollText, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Code2, LayoutGrid, Menu, Radar, ScrollText, Star, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { useNow } from "@/lib/use-now";
+import { WatchBanner } from "@/components/scope/WatchBanner";
 import { ConnectQorex } from "@/components/scope/ConnectQorex";
 
 type Item = { href: string; label: string; icon: typeof LayoutGrid; match?: (p: string) => boolean };
@@ -19,6 +20,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     items: [
       { href: "/rollups", label: "Rollups", icon: LayoutGrid, match: (p) => p.startsWith("/rollups") },
       { href: "/watchers", label: "Watchers", icon: Radar },
+      { href: "/watchlist", label: "My watchlist", icon: Star },
     ],
   },
   {
@@ -43,6 +45,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/verify/, "Verify a receipt"],
   [/^\/verdicts/, "Signed verdicts"],
   [/^\/watchers/, "Watchers"],
+  [/^\/watchlist/, "My watchlist"],
 ];
 
 /** Shows how old the indexer's copy of the chain is. Server and first client render agree; the age follows. */
@@ -114,6 +117,7 @@ export function AppShell({ children, lastIndexedAt }: { children: React.ReactNod
           </div>
         </header>
         <main id="main" className="min-w-0 flex-1">
+          <WatchBanner />
           {children}
         </main>
       </div>

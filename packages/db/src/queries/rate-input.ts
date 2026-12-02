@@ -1,4 +1,4 @@
-import type { RateInput } from "@qorescope/core";
+import type { RateInput } from "@qorescope/core/method";
 import { sql } from "drizzle-orm";
 
 /** Anything with drizzle's `execute` (HTTP db, pool db, or a transaction). */

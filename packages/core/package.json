@@ -5,7 +5,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./*": "./src/*.ts"
+    "./method": "./src/method/index.ts",
+    "./verdict": "./src/verdict.ts",
+    "./constants": "./src/constants.ts",
+    "./receipt": "./src/receipt.ts"
   },
   "scripts": {
     "test": "vitest run --reporter=dot",

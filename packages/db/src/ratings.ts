@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { rate, type Rating } from "@qorescope/core";
+// The pure rating engine only. Importing the core package root would pull in the RDK and its chain dependencies.
+import { rate, type Rating } from "@qorescope/core/method";
 import { desc, eq, sql } from "drizzle-orm";
 import { loadRateInputs } from "./queries/rate-input";
 import * as schema from "./schema";

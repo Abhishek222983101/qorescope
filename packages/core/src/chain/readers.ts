@@ -137,6 +137,8 @@ export function createChain(opts: ThrottleOptions & { baseUrl?: string } = {}): 
         const total = Number(body.total ?? 0);
         if (got.length < limit || (total > 0 && seen >= total)) return;
       }
+      // Never report a truncated read as complete: callers advance a cursor on completion, and a silent cut-off would skip data for good.
+      throw new Error(`transaction search was cut off after ${maxPages} pages; raise maxPages or narrow the height range`);
     },
     async searchTxs(query, o = {}) {
       const out: TxPair[] = [];

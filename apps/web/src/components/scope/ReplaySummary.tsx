@@ -23,8 +23,11 @@ export function ReplaySummary({ summary, id, unavailable }: { summary: Summary |
   } else if (summary.match > 0 && summary.match === total) {
     headline = `All ${total} batches re-execute to exactly the roots the chain recorded.`;
     tone = "good";
+  } else if (summary.match > 0 && summary.unavailable === 0) {
+    headline = `${summary.match} of ${total} batches re-execute to the recorded roots; the newest ${summary.notAttempted === 1 ? "one has" : `${summary.notAttempted} have`} not been run yet.`;
+    tone = "good";
   } else if (summary.match > 0) {
-    headline = `${summary.match} of ${total} batches re-execute to the recorded roots; the rest could not be replayed.`;
+    headline = `${summary.match} of ${total} batches re-execute to the recorded roots; ${summary.unavailable} could not be replayed${summary.notAttempted > 0 ? ` and ${summary.notAttempted} have not been run yet` : ""}.`;
     tone = "good";
   } else if (summary.unavailable > 0) {
     headline = "This rollup cannot be replayed from chain data any more.";

@@ -18,7 +18,7 @@ What Qorescope does not do, does only partly, or cannot know. Listed so nobody h
 - A **verdict proves who signed a claim**, not that the claim is true. The contract checks the signature and key; the receipt hash lets anyone re-verify the claim themselves.
 
 ## Data
-- Data is at most about **10 minutes old**. The indexer re-queues itself from GitHub Actions; GitHub's own cron did not start reliably, so a stalled loop is possible. `/api/health` and the header say how old the data is, and turn amber after 30 minutes.
+- Data, and therefore alerts, are at most about **10 minutes old**. The indexer re-queues itself from GitHub Actions; GitHub's own cron did not start reliably, so a stalled loop is possible. `/api/health` and the header say how old the data is, and turn amber after 30 minutes.
 - The only source is the chain's public REST (`api-testnet.qore.host`), which is rate-limited and has no CORS. The browser reads it directly in exactly one place (checking a key status before a verdict).
 - Transaction searches are paged; a cut-off search throws instead of silently truncating (we found and fixed such a bug).
 - Unknown rollup ids show a "not found" page with HTTP 200 in the UI; the API returns a real 404.
@@ -31,7 +31,7 @@ What Qorescope does not do, does only partly, or cannot know. Listed so nobody h
 - Sign-in proves control of an address with the classical signature when the account has no post-quantum key yet. If the account has one, both halves are checked.
 
 ## Not built
-- **No alerts** (no Telegram, email or webhooks). The watchlist shows a banner on your next visit.
+- **Alerts are Telegram only** (and an Atom feed): no email and no webhooks. They cover rating changes (stage or grade) and upheld fraud challenges on rollups you watch, they are sent after each indexer run (about every 10 minutes, not instantly), and only for events after you connected (no backlog). A person who blocks the bot is unlinked automatically.
 - **No private report to an operator** (QoreSeal sealing is designed, not built).
 - No fork/what-if and no CI action. Replay runs on a schedule, not on demand in the browser.
 - No mainnet. No mobile app. Tested on current Chromium at 1280 px and 390 px.

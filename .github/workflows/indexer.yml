@@ -32,6 +32,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           NEXT_PUBLIC_SITE_URL: https://qorescope.vercel.app
   requeue:
     # A separate job on purpose: if the index job is cancelled or times out, this one still runs and the loop survives.

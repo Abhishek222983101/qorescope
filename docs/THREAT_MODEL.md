@@ -45,6 +45,7 @@ How Qorescope can be attacked, what stops it, what proves that, and what remains
 | T-15 | Sign-in replay | single-use nonce (atomic database update), 10 minute expiry, domain and chain id checked, address bound to the nonce | `e2e/watchlist.spec.ts`: replay and cross-address signatures refused | |
 | T-16 | Sealed report readable by us | **not built** (private reports are not part of this release) | none | n/a |
 | T-17 | Mis-attributing a watcher to a team | labels only from public sources with a link; otherwise the address only | | |
+| T-18 | Telegram bot abuse: forged webhook calls, link-code theft or reuse, alert spam, token leak | the webhook accepts only requests carrying the secret token Telegram echoes (constant-time compare, 401 otherwise); link codes are 144-bit, single use, expire in 10 minutes and are bound to the signed-in address; only private chats are handled; each event is sent at most once per chat (`alert_log`, claimed before sending); a blocking chat is unlinked; the bot token is a Vercel sensitive variable and a CI secret, never logged or returned (`sendMessage` strips it from errors) | `e2e/telegram.spec.ts` (wrong secrets 401, malformed and replayed codes link nothing), `telegram-bot.test.ts`, `alerts.test.ts` | someone who sees a code in the 10-minute window can link their own chat to that address and receive its alerts (alerts only; no funds, no actions) |
 
 ## Q-Day walk-through
 On Q-Day, an attacker can derive secp256k1 private keys from public keys.

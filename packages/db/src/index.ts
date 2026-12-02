@@ -7,3 +7,5 @@ export * from "./queries/receipts";
 export * from "./queries/verdicts";
 export * from "./queries/auth";
 export * from "./queries/replays";
+export * from "./queries/events";
+export * from "./queries/telegram";

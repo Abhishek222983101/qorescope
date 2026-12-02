@@ -7,3 +7,4 @@ export * from "./receipt";
 export * from "./method";
 export * from "./chain/receipts";
 export * from "./verdict";
+export * from "./telegram";

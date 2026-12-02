@@ -65,6 +65,9 @@ Fee check:
 | GET | `/api/auth/me` | `{address}` or 401 |
 | GET | `/api/v1/watchlist` | session required |
 | PUT / DELETE | `/api/v1/watchlist/{rollupId}` | session required; max 50 per user; same-origin check |
+| GET | `/api/v1/feed` | Atom feed of rating changes and upheld fraud challenges | 120/min/IP |
+| GET / DELETE | `/api/v1/telegram` | alerts status / turn off (session) | 60/min |
+| POST | `/api/v1/telegram/link` | single-use link that connects a Telegram chat to the signed-in address (session) | 10/min |
 | POST | `/api/v1/watchlist/seen` | session required; clears the changed-since-last-visit flags |
 
 ## 5. MCP and internal

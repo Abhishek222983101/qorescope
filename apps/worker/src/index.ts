@@ -18,6 +18,7 @@ import {
 } from "@qorescope/core";
 import { computeAndStoreRatings, schema, pool } from "@qorescope/db";
 import { eq, sql } from "drizzle-orm";
+import { dispatchAlerts } from "./alerts";
 
 const BACKFILL = process.argv.includes("--backfill");
 const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
@@ -298,6 +299,12 @@ async function stepCreators(db: Db, chain: Chain, deadline: () => boolean) {
 async function stepRatings(db: Db) {
   const r = await computeAndStoreRatings(db);
   log("ratings", r);
+  // Tell people about what just changed. A failure here must never fail the indexer run.
+  try {
+    log("alerts", await dispatchAlerts(db as never, process.env.TELEGRAM_BOT_TOKEN));
+  } catch (e) {
+    console.error(JSON.stringify({ evt: "alerts-error", error: e instanceof Error ? e.message : String(e) }));
+  }
 }
 
 /* ───────── receipts: newest anchored batch per rollup (RDK, 6 checks) ───────── */

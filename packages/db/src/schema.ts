@@ -388,3 +388,34 @@ export const replays = pgTable(
   },
   (t) => [primaryKey({ columns: [t.rollupId, t.batchIndex] })],
 );
+
+/* ───────── Telegram alerts ───────── */
+
+/** A QoreX address linked to one Telegram chat, through a single-use code the signed-in person opens in Telegram. */
+export const telegramLinks = pgTable(
+  "telegram_links",
+  {
+    chatId: bigint("chat_id", { mode: "number" }).primaryKey(),
+    address: text("address").notNull(),
+    linkedAt: ts("linked_at").defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("telegram_links_address_uq").on(t.address)],
+);
+
+export const telegramCodes = pgTable("telegram_codes", {
+  code: text("code").primaryKey(),
+  address: text("address").notNull(),
+  expiresAt: ts("expires_at").notNull(),
+  usedAt: ts("used_at"),
+});
+
+/** One row per alert actually sent, so an event is never sent twice to the same chat. */
+export const alertLog = pgTable(
+  "alert_log",
+  {
+    chatId: bigint("chat_id", { mode: "number" }).notNull(),
+    eventKey: text("event_key").notNull(),
+    sentAt: ts("sent_at").defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.chatId, t.eventKey] })],
+);

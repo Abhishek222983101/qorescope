@@ -6,6 +6,7 @@ import { ArrowRight, Wallet } from "lucide-react";
 import { GradePill, StageBadge } from "./badges";
 import { useSession } from "./SessionProvider";
 import { StarButton } from "./StarButton";
+import { TelegramCard } from "./TelegramCard";
 import { utc } from "@/lib/format";
 
 interface Item {
@@ -76,6 +77,8 @@ export function WatchlistView() {
 
   if (items.length === 0) {
     return (
+      <div>
+        <TelegramCard />
       <div className="max-w-[56ch] rounded-[10px] border border-hairline bg-surface p-6">
         <h2 className="text-[17px] font-medium">You are not watching anything yet</h2>
         <p className="mt-2 text-[14px] leading-6 text-muted-foreground">Press the star next to any rollup on the board.</p>
@@ -83,9 +86,12 @@ export function WatchlistView() {
           Open the board <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
         </Link>
       </div>
+      </div>
     );
   }
   return (
+    <>
+    <TelegramCard />
     <ul className="grid gap-3" aria-label="Rollups you watch">
       {items.map((i) => (
         <li key={i.rollupId} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[10px] border border-hairline bg-surface p-4">
@@ -103,5 +109,6 @@ export function WatchlistView() {
         </li>
       ))}
     </ul>
+    </>
   );
 }

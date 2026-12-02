@@ -55,7 +55,8 @@ Every item, with who signed it (real QoreX, our test wallet with real keys, or o
 | `/verify` | rebuild a batch's settlement receipt from chain state and run the six RDK checks; change one digit and watch it fail; publish a signed verdict |
 | `/verdicts` | the public feed of signed verdicts with both transaction links and a Re-check link |
 | `/watchers` | accounts that proved fraud, how fast, and every incident |
-| `/watchlist` | sign in with QoreX, star rollups, get told on your next visit if a stage or grade changed |
+| `/watchlist` | sign in with QoreX, star rollups, get told if a stage or grade changed: a banner on your next visit, and **Telegram alerts** (@qorescope_alerts_bot) for rating changes and upheld fraud |
+| `/api/v1/feed` | an Atom feed of rating changes and fraud proofs, no account needed |
 | `/proof` | every claim re-checked against the chain, mapped to the judging criteria |
 | `/method`, `/developers` | the published rating rules; the API, OpenAPI document, MCP server and badge |
 | API | 26 live routes, RFC 9457 errors, rate limits; `/api/openapi.json`; `/api/mcp` (5 read-only tools); `/api/badge/{id}` |
@@ -83,7 +84,8 @@ From each team's public project page on 3 December 2026. We list what their page
 | Re-executes batches | **yes for rollups up to 100 batches whose data the chain still holds** (see limits) | yes | yes | yes | yes (STARK) |
 | Users publish a post-quantum **signed verdict**, verified by `pqcVerify` | yes | not stated | not stated | watchers sign attestations | not stated |
 | Real QoreX hybrid transaction as evidence | yes (E-21) | built on QoreX | not stated | not stated | not stated |
-| Public API + OpenAPI + MCP + badge | yes | badges, CLI/CI | not stated | not stated | not stated |
+| Public API + OpenAPI + MCP + badge + feed | yes | badges, CLI/CI | not stated | not stated | not stated |
+| Alerts (Telegram) | yes, per watchlist | yes | not stated | not stated | not stated |
 | Runs its own rollup | no (independent by design) | yes | yes | yes | yes |
 
 Qorescope is deliberately independent: it does not run a rollup, so it has no reason to flatter one. Where others replay more than we do (we skip rollups over 100 batches and ones whose data the chain has pruned), the page says "can't replay" and why instead of guessing.

@@ -12,7 +12,8 @@
     "verify": "tsx src/verify.ts",
     "test": "vitest run --reporter=dot --passWithNoTests",
     "typecheck": "tsc --noEmit -p .",
-    "replay": "tsx src/replay.ts"
+    "replay": "tsx src/replay.ts",
+    "alerts": "tsx src/alerts.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

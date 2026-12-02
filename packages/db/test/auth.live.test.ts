@@ -91,3 +91,47 @@ describe.skipIf(!live)("replays", () => {
     }
   });
 });
+
+describe.skipIf(!live)("telegram links and events", () => {
+  const A = "qor1testtesttesttesttesttesttesttesttgxxxx";
+  const CHAT = 999000555;
+  it("a link code works once, links the chat, and unlinking removes it", async () => {
+    const { createLinkCode, redeemLinkCode, linkedChat, addressForChat, unlinkAddress } = await import("../src");
+    await unlinkAddress(db(), A);
+    try {
+      await createLinkCode(db(), A, "tgcode_live_test_aaaa1111");
+      expect(await redeemLinkCode(db(), "nope_nope_nope_nope", CHAT)).toBeNull();
+      expect(await redeemLinkCode(db(), "tgcode_live_test_aaaa1111", CHAT)).toBe(A);
+      expect(await redeemLinkCode(db(), "tgcode_live_test_aaaa1111", CHAT)).toBeNull(); // single use
+      expect((await linkedChat(db(), A))?.chatId).toBe(CHAT);
+      expect(await addressForChat(db(), CHAT)).toBe(A);
+      expect(await unlinkAddress(db(), A)).toBe(true);
+      expect(await linkedChat(db(), A)).toBeNull();
+    } finally {
+      await p!.db.execute(sql`delete from telegram_links where address = ${A}`);
+      await p!.db.execute(sql`delete from telegram_codes where address = ${A}`);
+    }
+  });
+  it("an expired code is refused", async () => {
+    const { redeemLinkCode } = await import("../src");
+    await p!.db.execute(sql`insert into telegram_codes (code, address, expires_at) values ('tgcode_expired_test_bb', ${A}, now() - interval '1 minute') on conflict do nothing`);
+    try {
+      expect(await redeemLinkCode(db(), "tgcode_expired_test_bb", CHAT)).toBeNull();
+    } finally {
+      await p!.db.execute(sql`delete from telegram_codes where address = ${A}`);
+    }
+  });
+  it("events: the public feed query and the pending-alert query run on real data", async () => {
+    const { recentEvents, pendingAlerts, claimAlert, releaseAlert } = await import("../src");
+    const ev = await recentEvents(db(), 20);
+    expect(ev.length).toBeGreaterThan(0);
+    expect(ev.some((e) => e.kind === "incident")).toBe(true);
+    for (const e of ev) expect(e.key).toMatch(/^(rating:\d+|incident:.+:\d+)$/);
+    expect(Array.isArray(await pendingAlerts(db()))).toBe(true);
+    expect(await claimAlert(db(), CHAT, "test:event")).toBe(true);
+    expect(await claimAlert(db(), CHAT, "test:event")).toBe(false);
+    await releaseAlert(db(), CHAT, "test:event");
+    expect(await claimAlert(db(), CHAT, "test:event")).toBe(true);
+    await releaseAlert(db(), CHAT, "test:event");
+  });
+});

@@ -29,6 +29,13 @@
       "when": 1796238747622,
       "tag": "0003_next_paibok",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796240000672,
+      "tag": "0004_hot_brother_voodoo",
+      "breakpoints": true
     }
   ]
 }

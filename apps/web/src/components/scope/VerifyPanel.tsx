@@ -8,6 +8,7 @@ import type { VerifyOption } from "@qorescope/db";
 import { HexDiff } from "./HexDiff";
 import { Hash } from "./Hash";
 import { ReceiptChecks } from "./ReceiptChecks";
+import { VerdictComposer } from "./VerdictComposer";
 import { VerdictStamp } from "./VerdictStamp";
 import { tamperReceipt } from "@/lib/tamper";
 import { utc } from "@/lib/format";
@@ -374,6 +375,8 @@ export function VerifyPanel({ options }: { options: VerifyOption[] }) {
             </dl>
           )}
         </div>
+
+        {result && source === "chain" && !tampered && phase === "done" && <VerdictComposer key={`${result.rollupId}-${result.batchIndex}`} rollupId={result.rollupId} batch={result.batchIndex} receiptValid={result.valid} />}
       </section>
     </div>
   );

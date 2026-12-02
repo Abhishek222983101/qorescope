@@ -10,6 +10,12 @@ export const POLICY = {
   receipt: { limit: 20, windowSec: 60 }, // GET /receipts/{id}/{batch} (hits the chain on a cache miss)
   receiptFresh: { limit: 5, windowSec: 60 }, // ?fresh=1
   receiptVerify: { limit: 10, windowSec: 60 }, // POST /receipts/verify
+  verdictDraft: { limit: 12, windowSec: 60 }, // POST /verdicts/draft per IP; the per-address limit in the route is 6
+  verdictDraftAddr: { limit: 6, windowSec: 60 }, // per signer address
+  verdictSignature: { limit: 12, windowSec: 60 },
+  verdictFee: { limit: 8, windowSec: 60 },
+  auth: { limit: 10, windowSec: 60 }, // sign-in nonce and verify
+  watchlist: { limit: 60, windowSec: 60 },
 } as const;
 export type PolicyName = keyof typeof POLICY;
 

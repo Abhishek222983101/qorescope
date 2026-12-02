@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { batchesPage, boardRows, db, health, incidentsFeed, livenessSeries, ratingHistory, rollupDetail, watcherBoard, type BoardRow, type Health, type IncidentRow, type RollupDetail, type VerifyOption, type WatcherRow } from "@qorescope/db";
-import { verifyOptions } from "@qorescope/db";
+import { verdictCounts, verdictFeed, verifyOptions } from "@qorescope/db";
 import { sql } from "drizzle-orm";
 
 /**
@@ -194,4 +194,20 @@ export async function getVerifyOptions(): Promise<VerifyOption[] | null> {
   cacheLife("minutes");
   cacheTag("rollups");
   return safe("verify-options", () => verifyOptions(ex()));
+}
+
+/** Published verdicts for the feed and API. Short cache: a new verdict should appear within a minute. */
+export async function getVerdictFeed(rollupId: string | null, before: number | undefined, limit: number) {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("verdicts");
+  const f = await safe("verdict-feed", () => verdictFeed(ex(), { rollupId: rollupId ?? undefined, before, limit }));
+  return f ? { items: f.items.map((v) => ({ id: v.id, rollupId: v.rollupId, batchIndex: v.batchIndex, verdict: v.verdict, receiptHash: v.receiptHash, signer: v.signerQor, signerEvm: v.signerEvm, evmTxHash: v.evmTxHash, feeTxHash: v.feeTxHash, onchainId: v.onchainId, blockNumber: v.blockNumber, createdAt: v.createdAt })), next: f.next } : null;
+}
+
+export async function getVerdictCounts() {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("verdicts");
+  return safe("verdict-counts", () => verdictCounts(ex()));
 }

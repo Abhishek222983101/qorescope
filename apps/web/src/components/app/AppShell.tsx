@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { useNow } from "@/lib/use-now";
+import { ConnectQorex } from "@/components/scope/ConnectQorex";
 
 type Item = { href: string; label: string; icon: typeof LayoutGrid; match?: (p: string) => boolean };
 
@@ -101,6 +102,7 @@ export function AppShell({ children, lastIndexedAt }: { children: React.ReactNod
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle className="size-8" />
             <DataAge lastIndexedAt={lastIndexedAt} />
+            <ConnectQorex />
           </div>
         </header>
         <main id="main" className="min-w-0 flex-1">

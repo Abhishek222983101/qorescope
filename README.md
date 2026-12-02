@@ -1,4 +1,4 @@
-<img src="docs/cover.png" alt="Qorescope: know which QoreChain rollups will hold on Q-Day" width="100%">
+<img src="docs/assets/banner.gif" alt="Every lock gets tested eventually: archive film of a vault door" width="100%">
 
 <p align="center">
   <a href="https://qorescope.vercel.app"><img src="https://img.shields.io/badge/live-qorescope.vercel.app-0f8a4c?style=flat-square" alt="Live app"></a>
@@ -23,7 +23,9 @@
 
 ## 🎬 Watch the demo (2:46)
 
-<a href="https://youtu.be/-1CQ2PhdwBE"><img src="https://img.youtube.com/vi/-1CQ2PhdwBE/maxresdefault.jpg" alt="Watch the Qorescope demo on YouTube (2:46)" width="88%"></a>
+<a href="https://youtu.be/-1CQ2PhdwBE"><img src="docs/cover.png" alt="Watch the Qorescope demo on YouTube (2:46)" width="100%"></a>
+
+<p align="center"><a href="https://youtu.be/-1CQ2PhdwBE"><b>▶ Watch the 2:46 demo on YouTube</b></a></p>
 
 ---
 
@@ -58,6 +60,14 @@ An independent rating, like L2BEAT for QoreChain, where **every number links to 
 <tr>
 <td width="50%" valign="top"><img src="docs/assets/demo-tamper.gif" alt="A receipt fails after one digit changes"><br><sub><b>3. Break a receipt.</b> One digit changed, five of six checks fail.</sub></td>
 <td width="50%" valign="top"><img src="docs/assets/demo-verdict.gif" alt="Signing and paying for a verdict in QoreX"><br><sub><b>4. Sign it with QoreX.</b> A real wallet, a hybrid fee, checked on chain.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/demo-board.gif" alt="The rollup board: filter, sort, ranked by stage"><br><sub><b>5. The board.</b> Every rollup ranked by stage, filter and sort in one click.</sub></td>
+<td width="50%" valign="top"><img src="docs/assets/demo-telegram.gif" alt="Telegram alerts connected and the watchlist listed"><br><sub><b>6. Telegram alerts.</b> Connect once, get told when a rating changes.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/demo-proof.gif" alt="The Proof page rechecking every claim against the chain"><br><sub><b>7. The Proof page.</b> Every claim read again from the chain as you watch.</sub></td>
+<td width="50%" valign="top"><img src="docs/assets/demo-verify-cli.gif" alt="pnpm verify passing every check from a fresh clone"><br><sub><b>8. pnpm verify.</b> The same checks from a terminal, no keys needed.</sub></td>
 </tr>
 </table>
 

@@ -104,7 +104,7 @@ export function WatchlistView() {
               Changed: was {stageText(i.seen.stage)}, {i.seen.grade ?? "no grade"}; now {stageText(i.stage)}, {i.grade ?? "no grade"}
             </span>
           ) : (
-            <span className="text-[12.5px] text-muted-foreground">No change since you started watching on {utc(i.since).slice(0, 10)}</span>
+            <span className="text-[12.5px] text-muted-foreground">No change since you started watching on {utc(i.since).replace(/ \d{1,2}:\d{2}.*$/, "")}</span>
           )}
         </li>
       ))}

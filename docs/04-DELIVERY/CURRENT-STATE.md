@@ -18,6 +18,7 @@ As of Thu 3 Dec 2026, about 01:00 IST. **P0 to P9 are deployed and verified on p
 | Rating engine m1 | ✅ real |
 | Pages | ✅ `/`, `/rollups`, `/rollups/[id]` (stars, badge), `/verify` (verdict stepper), `/verdicts`, `/watchers`, `/watchlist`, `/method`, `/developers` |
 | API | ✅ rollups, rollup, batches, history, incidents, watchers, stats, health, receipts GET and POST, verdicts (feed, one, draft, signature, fee), badge, MCP (5 tools), OpenAPI, auth (nonce, verify, logout, me), watchlist (list, put, delete, seen), `/api/internal/revalidate` |
+| Telegram alerts | ✅ `@qorescope_alerts_bot` live: link flow, webhook, `/list`, `/stop`, sender in the indexer run; confirmed with a real chat (E-25). Alerts are at most ~10 min late and only for events after connecting |
 | Proof page | ✅ `/proof` re-reads 8 on-chain claims on every build and maps them to the judging rubric; `pnpm verify` does the same from a terminal (13 checks); `verify-live.yml` runs it daily |
 | Re-execution | ✅ `pnpm replay` replays qledger-v1 rollups of up to 100 batches from an empty ledger and compares both roots with the chain's; results in table `replays`, shown on rollup pages, `/proof` and `/api/v1/rollups/{id}/replay`. ⚠ not for large or pruned rollups (shown as "can't replay", D-36) |
 | Security | ✅ CSP and hardening headers (D-35), same-origin checks, single-use nonces, no secrets in the client bundle; documented in `docs/THREAT_MODEL.md` |

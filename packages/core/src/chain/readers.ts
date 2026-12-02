@@ -31,6 +31,8 @@ export interface Chain {
   hasKemKey(address: string): Promise<boolean>;
   getBalanceUqor(address: string): Promise<string>;
   latestHeight(): Promise<number>;
+  /** Same search, one page at a time (oldest first), so callers can store progress as they go. */
+  iterateTxs(query: string, opts?: { fromHeight?: number; pageLimit?: number; maxPages?: number }): AsyncGenerator<TxPair[]>;
   /** Transactions matching a Tendermint event query, oldest first, from `fromHeight`. */
   searchTxs(query: string, opts?: { fromHeight?: number; maxPages?: number; pageLimit?: number }): Promise<TxPair[]>;
 }
@@ -122,18 +124,23 @@ export function createChain(opts: ThrottleOptions & { baseUrl?: string } = {}): 
       if (!Number.isFinite(h) || h <= 0) throw new Error("node did not report its height");
       return h;
     },
-    async searchTxs(query, o = {}) {
+    async *iterateTxs(query, o = {}) {
       const limit = o.pageLimit ?? 100;
-      const maxPages = o.maxPages ?? 200;
+      const maxPages = o.maxPages ?? 2000;
       const q = o.fromHeight ? `${query} AND tx.height>=${o.fromHeight}` : query;
-      const out: TxPair[] = [];
+      let seen = 0;
       for (let page = 1; page <= maxPages; page++) {
         const body = await getJson("/cosmos/tx/v1beta1/txs", { query: q, page, limit, order_by: "ORDER_BY_ASC" });
         const got = pairs(body);
-        out.push(...got);
+        if (got.length) yield got;
+        seen += got.length;
         const total = Number(body.total ?? 0);
-        if (got.length < limit || (total > 0 && out.length >= total)) break;
+        if (got.length < limit || (total > 0 && seen >= total)) return;
       }
+    },
+    async searchTxs(query, o = {}) {
+      const out: TxPair[] = [];
+      for await (const page of this.iterateTxs(query, { fromHeight: o.fromHeight, pageLimit: o.pageLimit, maxPages: o.maxPages })) out.push(...page);
       return out;
     },
   };

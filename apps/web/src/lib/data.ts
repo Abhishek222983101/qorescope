@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { batchesPage, boardRows, db, health, incidentsFeed, livenessSeries, ratingHistory, rollupDetail, watcherBoard, type BoardRow, type Health, type IncidentRow, type RollupDetail, type WatcherRow } from "@qorescope/db";
+import { batchesPage, boardRows, db, health, incidentsFeed, livenessSeries, ratingHistory, rollupDetail, watcherBoard, type BoardRow, type Health, type IncidentRow, type RollupDetail, type VerifyOption, type WatcherRow } from "@qorescope/db";
+import { verifyOptions } from "@qorescope/db";
 import { sql } from "drizzle-orm";
 
 /**
@@ -186,4 +187,11 @@ export async function getLiveness(id: string) {
 /** Not cached: freshness is the point. */
 export async function getHealth(): Promise<Health | null> {
   return safe("health", () => health(ex()));
+}
+
+export async function getVerifyOptions(): Promise<VerifyOption[] | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rollups");
+  return safe("verify-options", () => verifyOptions(ex()));
 }

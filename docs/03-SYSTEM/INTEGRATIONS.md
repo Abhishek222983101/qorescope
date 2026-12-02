@@ -111,3 +111,17 @@ SHAKE-256 for `receiptHash`, plus ML-DSA-87 keygen/sign for contract test vector
 
 ## 10. Credits we owe in README
 QoreChain kits above, create-qorechain-dapp, workshop-4 code (receipt flow), L2BEAT / ETHBEAT (method), the Bouncer pattern (on-chain msg-v1 rebuild), Wicketgate and Vigil (related work), NiryatIQ (our UI shell), 21st.dev / Magic UI components (MIT).
+
+## 11. Verified facts and corrections (2 Dec, P4 to P6)
+- **Precompile addresses in Solidity are lowercase** (`0x…0a01`, `0x…0a02`): solc rejects the package's uppercase `A` as a bad checksum.
+- **`pqcKeyStatus` returns four values**: `(bool registered, uint8 algorithmId, bytes pubkey, bool possessionProven)`. `IQORE_PQC_ABI` in `@qorechain/evm` 0.14.0 lists only three, so it is out of date. A registered account's reply is 2,752 bytes; an **unregistered** account's is **160 bytes (5 words)**, which the contract's length check must allow.
+- **Precompiles have no code** (`eth_getCode` is `0x`), so a high-level Solidity call fails its code-size check. Attestations uses low-level `staticcall`. `pqcVerify` reverts with "unknown method" on a call with no selector.
+- **Signed bytes**: `"qorechain-msg-v1|" + chainId + "|" + data`, raw UTF-8, ML-DSA-87 over those bytes (no hashing). Signature 4,627 bytes, public key 2,592 bytes.
+- **Registration**: `signProofOfPossession` + `buildRegisterPqcKeyMsg`, **signed classically**. After it the account reads `possession_proven: true`. An older registration (the owner's wallet) can read `false` (Q-12).
+- **KEM key**: `msg.pqc.registerKemKey({sender, algorithmId, publicKey})` from `@qorechain/sdk`, hybrid-signed. QoreSeal's own `buildRegisterKemKeyMessage` returns pre-encoded bytes that the SDK signer's registry does not accept ("empty address string"). Keys come from `deriveSealKeys({mnemonic})`.
+- **Windows** (`openEvmWindowMsg`): up to 17,280 blocks, 1,000 txs, 16 `allowedTargets`; a scoped window refuses contract creation. `maxValue` is a cap (value plus max fee of every admitted tx), not an escrow.
+- **Gas**: `Attestations.publish` with a real ML-DSA-87 verification uses about **408,000 gas**, far under the 1.75M first estimated. Deploy about 1.3M. The whole of P5 cost about 0.57 QOR.
+- **Account derivation**: `deriveUnifiedAccount(mnemonic, 0)` from `@qorechain/sdk` gives the same address as `@qorechain/wallet-adapter`'s `generateQoreWallet`.
+- **Tx search** (REST): `message.action='/qorechain.rdk.v1.Msg…'`, optionally `AND tx.height>=N`; events `rdk_fraud_upheld`, `rdk_withdrawal_executed`, `rdk_rollup_deposit`, `rdk_data_posted`. Messages can be wrapped in authz `MsgExec`.
+- **RDK receipts read the layer's whole anchor history** (`getAnchors`); Qorescope's `rdkLatest` client answers that call with the latest anchor only, and large layers report "history too large" for older batches.
+- `verifySettlementReceipt` gives a `reason` string on failure, for example "the chain's batch does not carry the receipt's state root".

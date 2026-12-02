@@ -18,9 +18,9 @@ last_updated: 2026-12-02
 | P1 data | ✅ |
 | P2 rating | ✅ |
 | P3 landing | ✅ |
-| P4 board + rollup page | ⬜ |
-| P5 contract + accounts | ⬜ |
-| P6 verify | ⬜ |
+| P4 board + rollup page | ✅ |
+| P5 contract + accounts | ✅ |
+| P6 verify | ✅ |
 | P7 verdict flow | ⬜ |
 | P8 watchers / API / badge / MCP | ⬜ |
 | P9 sign-in | ⬜ |

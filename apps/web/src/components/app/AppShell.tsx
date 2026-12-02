@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BookOpen, Code2, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { useNow } from "@/lib/use-now";
 
 type Item = { href: string; label: string; icon: typeof LayoutGrid; match?: (p: string) => boolean };
 
@@ -35,16 +36,10 @@ const TITLES: [RegExp, string][] = [
   [/^\/verify/, "Verify a receipt"],
 ];
 
-/** Shows how old the indexer's copy of the chain is. Computed after mount, so server and client markup match. */
+/** Shows how old the indexer's copy of the chain is. Server and first client render agree; the age follows. */
 function DataAge({ lastIndexedAt }: { lastIndexedAt: number | null }) {
-  const [age, setAge] = useState<number | null>(null);
-  useEffect(() => {
-    if (lastIndexedAt === null) return;
-    const tick = () => setAge(Math.max(0, Math.floor(Date.now() / 1000) - lastIndexedAt));
-    tick();
-    const t = setInterval(tick, 30_000);
-    return () => clearInterval(t);
-  }, [lastIndexedAt]);
+  const now = useNow();
+  const age = lastIndexedAt === null || now === 0 ? null : Math.max(0, now - lastIndexedAt);
   const stale = age !== null && age > 30 * 60;
   const text = lastIndexedAt === null ? "Data unavailable" : age === null ? "Indexed from chain" : age < 90 ? "Data is fresh" : age < 5400 ? `Data from ${Math.round(age / 60)} min ago` : `Data from ${Math.round(age / 3600)} h ago`;
   return (

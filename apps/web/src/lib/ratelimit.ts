@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { kv } from "./kv";
 
 /**
  * Per-route rate limits, sliding window, keyed by route and client. Upstash Redis in production;
@@ -21,22 +21,13 @@ export interface LimitResult {
   retryAfter: number;
 }
 
-let redis: Redis | null | undefined;
 const limiters = new Map<PolicyName, Ratelimit>();
 const memory = new Map<string, { n: number; reset: number }>();
 let warned = false;
 
-function client(): Redis | null {
-  if (redis !== undefined) return redis;
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  redis = url && token ? new Redis({ url, token }) : null;
-  return redis;
-}
-
 export async function rateLimit(name: PolicyName, key: string): Promise<LimitResult> {
   const p = POLICY[name];
-  const r = client();
+  const r = kv();
   if (r) {
     try {
       let l = limiters.get(name);

@@ -115,7 +115,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - the screenshots look right next to the NiryatIQ originals.
   - **E-05** = screenshots.
 
-## P4: Board + rollup page (75 min) ⬜
+## P4: Board + rollup page (75 min) ✅ E-06
 - **P4.1** `(app)/layout.tsx` with AppShell GROUPS per DESIGN-SYSTEM §3; `ConnectQorex` placeholder (disabled until P7).
 - **P4.2** `Rosette`, `StageBadge`, `GradePill`, `EvidenceTag`, `SourceLink`, `Hash` + unit/visual checks.
 - **P4.3** `/rollups`: KpiStrip, filters, search, sortable table, mobile cards; data via `boardRows()` with `unstable_cache` tag `rollups`.
@@ -130,7 +130,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - screenshots in both themes and both widths.
   - **E-06**.
 
-## P5: Contract + accounts (Lane B, 75 min) ⬜ 🧪
+## P5: Contract + accounts (Lane B, 75 min) ✅ E-07 to E-12
 **Goal:** `Attestations` deployed on EVM 9800 and verified working with a real ML-DSA-87 signature, from the registered publisher.
 - **P5.0 Spike S1 (byte layout).** With `@qorechain/qoresign`:
   1. Sign the CANON §5 text with the publisher's ML-DSA key via `signMessage`.
@@ -152,7 +152,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - **E-09** deploy tx, **E-10** unscoped window tx, **E-11** scoped window tx.
 - **P5.6 Live self-test (`scripts/selftest-publish.mjs`):** the publisher signs a verdict for bergwacht-1 batch 5 with its own ML-DSA key and calls `publish`. Acceptance: a `VerdictPublished` event. **E-12**. Then the same call with 1 changed byte → `Refused(BadSignature)` (simulate only, no gas burnt).
 
-## P6: Verify screen (60 min) ⬜
+## P6: Verify screen (60 min) ✅ E-13
 - **P6.1** `src/lib/chain.ts`: RDK client singleton (Node runtime); `receipts` cache read/write; KV hot cache 600 s.
 - **P6.2** `/api/v1/receipts/{id}/{n}` + `POST /api/v1/receipts/verify` (API.md §2).
 - **P6.3** `/verify`: picker (defaults from the query string), `ReceiptChecks` ticking, `VerdictStamp`, `TamperToggle` with hex diff, paste tab, download JSON.

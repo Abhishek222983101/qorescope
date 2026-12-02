@@ -42,13 +42,19 @@ async function main() {
   const t0 = Date.now();
   const { db, pool: pg, end } = pool();
   const lockClient = await pg.connect();
+  lockClient.on("error", (e: Error) => log("lock-connection-error", { error: e.message }));
+  // The lock connection sits idle during long chain reads; ping it so Neon does not close it.
+  const keepalive = setInterval(() => void lockClient.query("select 1").catch(() => undefined), 30_000);
   const got = (await lockClient.query("select pg_try_advisory_lock($1) as ok", [LOCK_KEY])).rows[0]?.ok;
   if (!got) {
+    clearInterval(keepalive);
     log("skip", { reason: "another run holds the lock" });
     lockClient.release();
     await end();
     return;
   }
+  // A run that died without cleaning up would stay "running" forever.
+  await db.execute(sql`update indexer_runs set status = 'failed', error = 'abandoned', finished_at = now() where status = 'running' and started_at < now() - interval '20 minutes'`);
   const [run] = await db.insert(schema.indexerRuns).values({ status: "running" }).returning({ id: schema.indexerRuns.id });
   const runId = run!.id;
   const chain = createChain({ rps: 4, onRetry: (i) => log("retry", i) });
@@ -82,6 +88,7 @@ async function main() {
       .update(schema.indexerRuns)
       .set({ finishedAt: new Date(), status, stats: { ...stats, durationMs: Date.now() - t0 }, error })
       .where(eq(schema.indexerRuns.id, runId));
+    clearInterval(keepalive);
     await lockClient.query("select pg_advisory_unlock($1)", [LOCK_KEY]).catch(() => undefined);
     lockClient.release();
     await end();
@@ -117,7 +124,8 @@ async function stepRollups(db: Db, chain: Chain) {
 async function cursor(db: Db, key: string): Promise<number | undefined> {
   if (BACKFILL) return undefined;
   const [row] = await db.select().from(schema.cursors).where(eq(schema.cursors.key, key));
-  return row ? row.height + 1 : undefined;
+  // Re-read the boundary height: every insert is idempotent, so overlap is harmless and a gap is impossible.
+  return row ? row.height : undefined;
 }
 async function setCursor(db: Db, key: string, height: number) {
   await db.insert(schema.cursors).values({ key, height }).onConflictDoUpdate({ target: schema.cursors.key, set: { height, updatedAt: new Date() } });
@@ -132,17 +140,15 @@ async function stepTxs(db: Db, chain: Chain, tip: number) {
     { key: "tx:MsgDepositToRollup", msg: "MsgDepositToRollup" },
     { key: "tx:MsgPostRollupData", msg: "MsgPostRollupData" },
   ] as const;
-  for (const job of jobs) {
-    const from = await cursor(db, job.key);
-    const txs = await chain.searchTxs(`message.action='${RDK}${job.msg}'`, { fromHeight: from });
-    if (job.msg === "MsgSubmitBatch") {
-      const rows = txs.flatMap(extractSubmissions).filter((r) => !ONLY || r.rollupId === ONLY);
-      for (const c of chunks(rows)) {
-        await db.insert(schema.submissions).values(c).onConflictDoNothing();
-      }
+  const keep = <T extends { rollupId: string }>(rows: T[]) => rows.filter((r) => !ONLY || r.rollupId === ONLY);
+
+  async function store(msg: (typeof jobs)[number]["msg"], page: Parameters<typeof extractSubmissions>[0][]) {
+    if (msg === "MsgSubmitBatch") {
+      const rows = keep(page.flatMap(extractSubmissions));
+      for (const c of chunks(rows)) await db.insert(schema.submissions).values(c).onConflictDoNothing();
       stats.submissions += rows.length;
-    } else if (job.msg === "MsgChallengeBatch") {
-      const rows = txs.flatMap(extractIncidents).filter((r) => !ONLY || r.rollupId === ONLY);
+    } else if (msg === "MsgChallengeBatch") {
+      const rows = keep(page.flatMap(extractIncidents));
       for (const c of chunks(rows)) {
         await db
           .insert(schema.incidents)
@@ -153,12 +159,12 @@ async function stepTxs(db: Db, chain: Chain, tip: number) {
           });
       }
       stats.incidents += rows.length;
-    } else if (job.msg === "MsgExecuteWithdrawal") {
-      const rows = txs.flatMap(extractWithdrawals).filter((r) => !ONLY || r.rollupId === ONLY);
+    } else if (msg === "MsgExecuteWithdrawal") {
+      const rows = keep(page.flatMap(extractWithdrawals));
       for (const c of chunks(rows)) await db.insert(schema.withdrawals).values(c).onConflictDoNothing();
       stats.withdrawals += rows.length;
-    } else if (job.msg === "MsgPostRollupData") {
-      const rows = txs.flatMap(extractPosted).filter((r) => !ONLY || r.rollupId === ONLY);
+    } else if (msg === "MsgPostRollupData") {
+      const rows = keep(page.flatMap(extractPosted));
       for (const c of chunks(rows, 500)) {
         await db
           .insert(schema.postedData)
@@ -167,12 +173,26 @@ async function stepTxs(db: Db, chain: Chain, tip: number) {
       }
       stats.posted += rows.length;
     } else {
-      const rows = txs.flatMap(extractDeposits).filter((r) => !ONLY || r.rollupId === ONLY);
+      const rows = keep(page.flatMap(extractDeposits));
       for (const c of chunks(rows)) await db.insert(schema.deposits).values(c).onConflictDoNothing();
       stats.deposits += rows.length;
     }
-    await setCursor(db, job.key, Math.max(0, tip - SAFETY_BLOCKS));
-    log("txs", { job: job.msg, txs: txs.length, from: from ?? 0 });
+  }
+
+  for (const job of jobs) {
+    const from = await cursor(db, job.key);
+    let txs = 0;
+    let maxH = 0;
+    // Page by page: rows are stored and the cursor advances as we go, so an interrupted run resumes where it stopped.
+    for await (const page of chain.iterateTxs(`message.action='${RDK}${job.msg}'`, { fromHeight: from })) {
+      await store(job.msg, page);
+      txs += page.length;
+      maxH = Math.max(maxH, ...page.map((p) => Number(p.response.height)));
+      await setCursor(db, job.key, maxH);
+    }
+    // Everything up to a few blocks behind the tip is now stored.
+    await setCursor(db, job.key, Math.max(maxH, tip - SAFETY_BLOCKS));
+    log("txs", { job: job.msg, txs, from: from ?? 0 });
   }
 }
 

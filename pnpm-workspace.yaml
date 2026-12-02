@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - contracts
+  - scripts
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver

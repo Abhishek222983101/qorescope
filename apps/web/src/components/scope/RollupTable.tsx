@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import type { BoardRow } from "@qorescope/db";
 import { GradePill, StageBadge, stageLabel } from "./badges";
 import { Rosette } from "./Rosette";
 import { formatQor, nf, span, utc } from "@/lib/format";
+import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 
 type SortKey = "stage" | "id" | "tvs" | "batches" | "anchored" | "last" | "frauds" | "exits";
@@ -41,8 +42,7 @@ export function RollupTable({ rows }: { rows: BoardRow[] }) {
   const [type, setType] = useState<"all" | "optimistic" | "zk">("all");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "stage", dir: "desc" });
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => setNow(Math.floor(Date.now() / 1000)), []);
+  const now = useNow();
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: rows.length };
@@ -62,7 +62,7 @@ export function RollupTable({ rows }: { rows: BoardRow[] }) {
     });
   }, [rows, filter, type, q, sort]);
 
-  const lastBatch = (t: number | null) => (t === null ? "never" : now === null ? utc(t) : `${span(now - t)} ago`);
+  const lastBatch = (t: number | null) => (t === null ? "never" : now === 0 ? utc(t) : `${span(Math.max(0, now - t))} ago`);
   const reset = () => { setFilter("all"); setType("all"); setQ(""); };
   const head = (key: SortKey, label: string, right = false) => {
     const active = sort.key === key;

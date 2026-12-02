@@ -6,25 +6,26 @@ last_updated: 2026-12-02
 
 # CURRENT-STATE (what is real, fixture, mocked or broken)
 
-As of Wed 2 Dec 2026, about 19:15 IST. P0 to P3 done.
+As of Wed 2 Dec 2026, about 20:15 IST. **P0 to P6 done.**
 
 | Area | State |
 |---|---|
-| Repo, CI | ✅ github.com/Abhishek222983101/qorescope; CI runs typecheck, lint, 107 tests, forge test, build, client-bundle secret scan |
-| Vercel | ✅ https://qorescope.vercel.app live (landing, /method, /developers); Git connected, deploys on push; env vars set |
-| Neon | ✅ 17 tables + `submissions` log + `current_ratings` view; filled by the indexer (see evidence E-02) |
-| Redis (Upstash) | ✅ connected (`KV_REST_API_*`); not used by code yet (rate limits arrive with the API in P4.5/P6) |
-| Indexer | ✅ real: rollups, batches, submissions, challenges, withdrawals, deposits, anchors, creator key status, receipts, ratings; GitHub Actions every 10 min. Not yet: posted-data archive (P10.3) |
-| Rating engine m1 | ✅ real, 104 tests including frozen live data |
-| Landing | ✅ NiryatIQ shell with Qorescope content; hero examples, counters, liveness chart and preview cards read live data |
-| `/method`, `/developers` | ✅ real. `/developers` lists API routes with status "building" until each ships |
-| App pages (`/rollups`, `/rollups/[id]`, `/verify`, `/verdicts`, `/watchers`, `/watchlist`) | ⬜ links exist, pages return 404 until P4 to P9 |
-| `/api/*` | ⬜ none yet (`/api/internal/revalidate` is called by the indexer and will 404 until P4.5; the site refreshes itself every minute meanwhile) |
-| Publisher account | ✅ funded 100 QOR; ⬜ PQC key not registered (P5) |
-| Owner wallet | ⚠ key registered but **possession not proven** (Q-12) |
-| Contract | ⬜ (`contracts/` holds the create-qorechain-dapp foundry template: Counter) |
+| Repo, CI | ✅ github.com/Abhishek222983101/qorescope; CI: typecheck, lint, tests (core 156, web 44, db, worker, contracts 27), build, client-bundle secret scan |
+| Vercel | ✅ https://qorescope.vercel.app; Git connected; env includes the contract address |
+| Neon | ✅ 18 tables + `current_ratings` view, filled by the indexer; `posted_data` holds 30k+ archived inbox posts |
+| Redis (Upstash) | ✅ rate limits and a 10-minute receipt cache, in use |
+| Indexer | ✅ real, resumable, every 10 minutes. The workflow now re-queues itself because GitHub had not started the cron (D-23); the cron stays as backup |
+| Rating engine m1 | ✅ real |
+| Pages | ✅ `/`, `/rollups`, `/rollups/[id]`, `/verify`, `/method`, `/developers`. ⬜ `/verdicts`, `/watchers`, `/watchlist` (P7 to P9) |
+| API | ✅ rollups, rollup, batches, history, incidents, watchers, stats, health, receipts GET and POST, `/api/internal/revalidate`. ⬜ badge, MCP, OpenAPI, verdicts, auth |
+| Verify | ✅ real: rebuilds the receipt, six RDK checks against live chain state, tamper, paste, download; honest messages for never-anchored, rejected and huge-layer cases |
+| Publisher account | ✅ funded; key and KEM key registered; scoped window live until about 3 Dec 20:00 IST (re-opened by the relayer in P7); balance about 99.4 QOR |
+| Contract | ✅ `Attestations` at `0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798`; real end-to-end self-test passed (E-12) |
+| Owner wallet | ⚠ key registered but **possession not proven** (Q-12): decides how P7 proceeds |
+| Verdict flow with QoreX | ⬜ P7: needs the owner for two popups |
 
 ## Known caveats
-- AppShell (`components/app/AppShell.tsx`) still carries NiryatIQ navigation until P4.1.
-- `components/ui/*` and `pipeline-hero.tsx` keep their 21st.dev internals. Three small, deliberate edits were made for accessibility and wording: an `aria-label` in the hero's preset button, and optional label props in `ink-orbit-features.tsx` (idle label, tail label, tooltip label).
-- Older batches of very large rollups (`sealed-scouts-1`) cannot be re-verified live: the chain's anchor history for them is too large. Only the newest anchored batch is checked there (LIMITS).
+- Unknown rollup ids render the 404 page with HTTP 200 (the page streams); it carries `noindex`. The API returns a true 404.
+- Older batches of very large rollups (`sealed-scouts-1`) cannot be re-verified live (D-24); the UI says so and offers the newest batch.
+- The e2e suite (`pnpm --filter @qorescope/web e2e`) reads the real chain, so it is run by hand and by the daily verify-live workflow (P11), not on every push.
+- `components/ui/*` and `pipeline-hero.tsx` keep their 21st.dev internals (one `aria-label` change and optional label props on the bento).

@@ -298,3 +298,27 @@ export async function health(db: Executor, nowSec = Math.floor(Date.now() / 1000
   const age = Math.max(0, nowSec - fin);
   return { ok: age < 30 * 60, lastIndexedAt: fin, ageSec: age, lastRun: { id: Number(x.id), status: String(x.status), durationMs: num(x.ms) }, rollups: Number(x.n) };
 }
+
+export interface VerifyOption {
+  id: string;
+  status: string;
+  settlement: string;
+  batches: number;
+  /** The newest anchored, non-rejected batch: what the picker defaults to. Null when nothing was ever anchored. */
+  newestAnchored: number | null;
+}
+
+export async function verifyOptions(db: Executor): Promise<VerifyOption[]> {
+  const res = await db.execute(sql`
+    select r.id, r.status, r.settlement_mode, r.batch_count,
+           max(b.batch_index) filter (where b.anchored is true and b.status <> 'rejected') head
+    from rollups r left join batches b on b.rollup_id = r.id
+    group by r.id order by head desc nulls last, r.id`);
+  return (res.rows as Record<string, unknown>[]).map((x) => ({
+    id: String(x.id),
+    status: String(x.status),
+    settlement: String(x.settlement_mode),
+    batches: Number(x.batch_count),
+    newestAnchored: num(x.head),
+  }));
+}

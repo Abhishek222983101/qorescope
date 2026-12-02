@@ -21,6 +21,8 @@ export function db() {
 export function pool() {
   neonConfig.webSocketConstructor = ws;
   const p = new Pool({ connectionString: url(true) });
+  // Neon closes idle connections (57P01). Without a handler that crashes the process; the pool reconnects on next use.
+  p.on("error", (e: Error) => console.error(JSON.stringify({ evt: "pg-pool-error", error: e.message })));
   return { db: drizzlePool(p, { schema }), pool: p, end: () => p.end() };
 }
 

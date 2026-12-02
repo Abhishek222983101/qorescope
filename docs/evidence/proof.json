@@ -1,0 +1,58 @@
+[
+  {
+    "id": "E-07",
+    "claim": "Publisher's ML-DSA-87 key registered with proof of possession (MsgRegisterPQCKeyV2)",
+    "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "tx": "CA51DFD19AE4788BEC068595F0BE6B167847355EB6550C7F0D32249EAB38E6FE",
+    "link": "https://dashboard.qorechain.io/explorer/tx/CA51DFD19AE4788BEC068595F0BE6B167847355EB6550C7F0D32249EAB38E6FE",
+    "recordedAt": "2026-12-02T13:38:54.508Z"
+  },
+  {
+    "id": "E-08",
+    "claim": "Publisher's ML-KEM-1024 key registered (MsgRegisterKEMKey, QoreSeal)",
+    "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "tx": "0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5",
+    "link": "https://dashboard.qorechain.io/explorer/tx/0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5",
+    "recordedAt": "2026-12-02T13:40:35.025Z"
+  },
+  {
+    "id": "E-10",
+    "claim": "Unscoped EVM window opened (needed to deploy: a scoped window refuses contract creation)",
+    "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "tx": "A5D732697F69CEF710DEE27BC2917613C11DC64E3E4F5DE082CAE1440DCE3EC7",
+    "link": "https://dashboard.qorechain.io/explorer/tx/A5D732697F69CEF710DEE27BC2917613C11DC64E3E4F5DE082CAE1440DCE3EC7",
+    "recordedAt": "2026-12-02T13:44:52.535Z"
+  },
+  {
+    "id": "E-09",
+    "claim": "Attestations deployed on EVM chain 9800 at 0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798; runtime code contains the pqcVerify (0a01) and pqcKeyStatus (0a02) precompile addresses",
+    "address": "0x31063c6d94351bD3be58D4dc84F4C5cD5a75FEb2",
+    "contract": "0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798",
+    "tx": "0xfaf139236e65c7c2ecf9c719760282afaabfd8e154cabe922f6d72ddadf676c1",
+    "link": "https://dashboard.qorechain.io/explorer/tx/FAF139236E65C7C2ECF9C719760282AFAABFD8E154CABE922F6D72DDADF676C1",
+    "block": 11149628,
+    "recordedAt": "2026-12-02T13:45:06.072Z"
+  },
+  {
+    "id": "E-11",
+    "claim": "EVM window scoped to the Attestations contract 0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798 (allowed targets, 17280 blocks, 100 txs)",
+    "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "tx": "8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063",
+    "link": "https://dashboard.qorechain.io/explorer/tx/8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063",
+    "recordedAt": "2026-12-02T13:45:36.736Z"
+  },
+  {
+    "id": "E-12",
+    "claim": "Self-test: publisher signed a VALID verdict about bergwacht-1 batch 5 with its ML-DSA-87 key; Attestations verified it on chain with pqcKeyStatus (registered, possession proven) and pqcVerify; tampered variants were refused (BadSignature) and a wrong nonce too (BadNonce)",
+    "contract": "0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798",
+    "evmTx": "0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82",
+    "block": 11149687,
+    "verdictId": "0x68a366906a629415a6900cd54ce9b74cac47fa2d975d2bf9d4fe5a0af7db1c9a",
+    "rollupId": "bergwacht-1",
+    "batch": 5,
+    "verdict": "VALID",
+    "receiptHash": "0x0d683ec0f6d369742350a8ec0017f4faeba9f3a643ae65d9e73d662b6d709f9b",
+    "verify": "cast receipt 0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82 --rpc-url https://evm-testnet.qore.host",
+    "recordedAt": "2026-12-02T13:46:33.503Z"
+  }
+]

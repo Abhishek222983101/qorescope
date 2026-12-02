@@ -6,6 +6,11 @@ last_updated:
 
 # SESSION-LOG
 
+## 2026-12-03 01:00 IST: build session 4 (proof, security, re-execution)
+- Owner completed the real-QoreX checks: a hybrid transfer the chain verified (E-21) and sign-in plus watchlist (E-22). Two sign-in bugs found by that run and fixed (network guidance; accounts with no key yet).
+- Competitor re-scan (403 projects): closest are Qorva (replay, board, badges, alerts), Vigil, Wicketgate, SDIQT; judging rubric is the five-criterion 25/25/20/15/15.
+- Built `/proof` (live chain checks, rubric map), `pnpm verify`, security headers + CSP, key-registration helper, README and the full document set, independent re-execution (`pnpm replay`, table `replays`, UI, API).
+
 ## 2026-12-02 23:00 IST: build session 3 (P7 to P9)
 - P7: verdict flow built end to end (draft → signature checked on chain → fee checked → relayer → contract). A stand-in wallet with real keys published bront-1 batch 65 on chain (E-16, E-17). Real QoreX run still owed by the owner.
 - P8: `/verdicts`, `/watchers`, badge, MCP (official SDK, D-28), OpenAPI generated from the route table with a drift test (E-18).

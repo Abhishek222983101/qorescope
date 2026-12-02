@@ -1,0 +1,25 @@
+name: replay
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+concurrency:
+  group: replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Re-execute every replayable rollup and store the result
+        run: pnpm --filter @qorescope/worker replay
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}

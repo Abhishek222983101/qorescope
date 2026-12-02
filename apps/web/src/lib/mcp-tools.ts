@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { getBoard, getIncidents, getRollup, getVerdictFeed } from "./data";
+import { getBoard, getIncidents, getReplay, getRollup, getVerdictFeed } from "./data";
 import { ROLLUP_ID } from "./ids";
 import { receiptFor } from "./receipts";
 
@@ -27,7 +27,8 @@ export const TOOLS = {
     run: async (a: { id: string }): Promise<Out> => {
       const d = await getRollup(a.id);
       if (!d) return fail(`Qorescope does not track a rollup called "${a.id}". Call list_rollups for the ids.`);
-      return ok({ id: d.id, stage: d.stage, grade: d.grade, score: d.score, methodVersion: d.methodVersion, ratedAt: d.ratedAt, petals: d.petals, missingForNext: d.missingForNext, track: d.track, url: `https://qorescope.vercel.app/rollups/${d.id}` });
+      const replay = await getReplay(a.id);
+      return ok({ id: d.id, reExecution: replay?.summary ?? null, stage: d.stage, grade: d.grade, score: d.score, methodVersion: d.methodVersion, ratedAt: d.ratedAt, petals: d.petals, missingForNext: d.missingForNext, track: d.track, url: `https://qorescope.vercel.app/rollups/${d.id}` });
     },
   },
   verify_receipt: {

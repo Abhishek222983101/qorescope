@@ -366,3 +366,25 @@ export const cursors = pgTable("cursors", {
   height: bigint("height", { mode: "number" }).notNull(),
   updatedAt: ts("updated_at").defaultNow().notNull(),
 });
+
+/**
+ * Independent re-execution of qledger-v1 batches: the batch's posted inputs, replayed from an empty ledger with the RDK's
+ * own execution rules, compared with the roots the chain recorded. One row per batch.
+ *   match: both roots equal what the chain recorded
+ *   diff: a root differs (the chain's fraud-proof rule would say the batch is wrong)
+ *   unavailable: could not be replayed (reason says why, for example the chain pruned the data)
+ */
+export const replays = pgTable(
+  "replays",
+  {
+    rollupId: text("rollup_id").notNull(),
+    batchIndex: integer("batch_index").notNull(),
+    status: text("status").notNull(),
+    entries: integer("entries"),
+    computedStateRoot: text("computed_state_root"),
+    computedWithdrawalsRoot: text("computed_withdrawals_root"),
+    reason: text("reason"),
+    checkedAt: ts("checked_at").defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.rollupId, t.batchIndex] })],
+);

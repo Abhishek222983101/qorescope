@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { batchesPage, boardRows, db, health, incidentsFeed, livenessSeries, ratingHistory, rollupDetail, watcherBoard, type BoardRow, type Health, type IncidentRow, type RollupDetail, type VerifyOption, type WatcherRow } from "@qorescope/db";
-import { verdictCounts, verdictFeed, verifyOptions } from "@qorescope/db";
+import { replaysFor, replaySummaries, verdictCounts, verdictFeed, verifyOptions } from "@qorescope/db";
 import { sql } from "drizzle-orm";
 
 /**
@@ -210,4 +210,26 @@ export async function getVerdictCounts() {
   cacheLife("seconds");
   cacheTag("verdicts");
   return safe("verdict-counts", () => verdictCounts(ex()));
+}
+
+/** Re-execution results for one rollup: a summary and one row per batch. */
+export async function getReplay(rollupId: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("replays", `rollup:${rollupId}`);
+  const [rows, sums] = await Promise.all([safe("replay-rows", () => replaysFor(ex(), rollupId)), safe("replay-sum", () => replaySummaries(ex()))]);
+  if (!rows || !sums) return null;
+  const s = sums.find((x) => x.rollupId === rollupId);
+  return { summary: s ? { match: s.match, diff: s.diff, unavailable: s.unavailable, notAttempted: s.notAttempted, checkedAt: s.checkedAt } : null, batches: rows };
+}
+
+/** Totals across every rollup, for /proof and the README. */
+export async function getReplayTotals() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("replays");
+  const sums = await safe("replay-totals", () => replaySummaries(ex()));
+  if (!sums) return null;
+  const t = sums.reduce((a, x) => ({ match: a.match + x.match, diff: a.diff + x.diff, unavailable: a.unavailable + x.unavailable, notAttempted: a.notAttempted + x.notAttempted, rollupsReplayed: a.rollupsReplayed + (x.match + x.diff > 0 ? 1 : 0), rollupsFullyMatched: a.rollupsFullyMatched + (x.match > 0 && x.diff === 0 && x.unavailable === 0 && x.notAttempted === 0 ? 1 : 0) }), { match: 0, diff: 0, unavailable: 0, notAttempted: 0, rollupsReplayed: 0, rollupsFullyMatched: 0 });
+  return { ...t, rollups: sums.length };
 }

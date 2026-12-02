@@ -4,6 +4,7 @@ export const API_ROUTES: { method: "GET" | "POST" | "PUT" | "DELETE"; path: stri
   { method: "GET", path: "/api/v1/rollups", what: "Every rollup with stage, grade, six petals, TVS, batches, anchored share, last batch", status: "live" },
   { method: "GET", path: "/api/v1/rollups/{id}", what: "One rollup: rating with reasons and sources, stage gaps, track record, newest receipt", status: "live" },
   { method: "GET", path: "/api/v1/rollups/{id}/batches", what: "Batches, newest first, keyset pagination", status: "live" },
+  { method: "GET", path: "/api/v1/rollups/{id}/replay", what: "Independent re-execution: our replay of each batch against the roots the chain recorded", status: "live" },
   { method: "GET", path: "/api/v1/rollups/{id}/history", what: "How a rollup's stage and grade changed over time", status: "live" },
   { method: "GET", path: "/api/v1/stats", what: "Counters used on the landing page", status: "live" },
   { method: "GET", path: "/api/v1/incidents", what: "Upheld fraud challenges, with who caught them and how fast", status: "live" },

@@ -189,15 +189,22 @@ export interface BatchRow {
   submitter: string | null;
   submitTxHash: string | null;
   anchored: boolean | null;
+  /** Independent re-execution of this batch (null: not attempted). */
+  replay: { status: string; reason: string | null } | null;
+  /** The chain upheld a fraud challenge against this batch. */
+  challenged: boolean;
 }
 
 /** Keyset pagination, newest first. `cursor` is the last batch_index of the previous page. */
 export async function batchesPage(db: Executor, id: string, cursor: number | null, limit = 50): Promise<{ items: BatchRow[]; nextCursor: number | null }> {
   const lim = Math.min(Math.max(limit, 1), 100);
   const res = await db.execute(sql`
-    select batch_index, status, tx_count, state_root, extract(epoch from submitted_time)::bigint submitted, submitter, submit_tx_hash, anchored
-    from batches where rollup_id = ${id} and (${cursor}::int is null or batch_index < ${cursor}::int)
-    order by batch_index desc limit ${lim + 1}`);
+    select b.batch_index, b.status, b.tx_count, b.state_root, extract(epoch from b.submitted_time)::bigint submitted, b.submitter, b.submit_tx_hash, b.anchored,
+           r.status replay_status, r.reason replay_reason,
+           exists (select 1 from incidents i where i.rollup_id = b.rollup_id and i.batch_index = b.batch_index) challenged
+    from batches b left join replays r on r.rollup_id = b.rollup_id and r.batch_index = b.batch_index
+    where b.rollup_id = ${id} and (${cursor}::int is null or b.batch_index < ${cursor}::int)
+    order by b.batch_index desc limit ${lim + 1}`);
   const rows = (res.rows as Record<string, unknown>[]).map((x) => ({
     batchIndex: Number(x.batch_index),
     status: String(x.status),
@@ -207,6 +214,8 @@ export async function batchesPage(db: Executor, id: string, cursor: number | nul
     submitter: (x.submitter as string | null) ?? null,
     submitTxHash: (x.submit_tx_hash as string | null) ?? null,
     anchored: (x.anchored as boolean | null) ?? null,
+    replay: x.replay_status ? { status: String(x.replay_status), reason: (x.replay_reason as string | null) ?? null } : null,
+    challenged: x.challenged === true,
   }));
   const more = rows.length > lim;
   const items = more ? rows.slice(0, lim) : rows;

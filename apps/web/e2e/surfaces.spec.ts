@@ -60,6 +60,21 @@ test.describe("verdicts, watchers, badge, MCP, OpenAPI", () => {
     expect((await request.get("/api/v1/verdicts?limit=5")).status()).toBe(200);
   });
 
+  test("independent re-execution: the API and the rollup page agree, and the batch table shows it", async ({ page, request }) => {
+    const r = await (await request.get("/api/v1/rollups/bergwacht-1/replay")).json();
+    expect(r.rollupId).toBe("bergwacht-1");
+    expect(r.summary.match).toBeGreaterThan(0);
+    expect(r.summary.diff).toBe(0); // an honest rollup replays to the roots it recorded
+    expect(r.batches.length).toBeGreaterThan(0);
+    expect(r.batches[0]).toHaveProperty("computedStateRoot");
+    expect((await request.get("/api/v1/rollups/Bad_Id/replay")).status()).toBe(400);
+    await page.goto("/rollups/bergwacht-1#replay");
+    await expect(page.getByRole("heading", { name: "Independent re-execution" })).toBeVisible();
+    await expect(page.getByText(/re-execute to exactly the roots the chain recorded|re-execute to the recorded roots/)).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Re-executed" })).toBeVisible();
+    await expect(page.getByText("matches").first()).toBeVisible();
+  });
+
   test("landing links to the new pages resolve", async ({ request }) => {
     for (const p of ["/verdicts", "/watchers"]) expect((await request.get(p)).status(), p).toBe(200);
   });

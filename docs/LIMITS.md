@@ -12,7 +12,8 @@ What Qorescope does not do, does only partly, or cannot know. Listed so nobody h
 - Gaming liveness (posting no-op batches) is possible. Liveness is one of six petals, and the other five cannot be faked as cheaply.
 
 ## What we do not verify
-- **We do not re-execute batches.** We verify settlement receipts and anchors against live chain state (the six RDK checks) and show fraud challenges the chain upheld. Projects such as Qorva, Vigil, Wicketgate and SDIQT replay batches; Qorescope does not.
+- **Re-execution is partial.** We verify settlement receipts and anchors against live chain state (the six RDK checks) for every rollup, and we **independently re-execute batches** (replay the posted data from an empty ledger with the RDK's qledger-v1 rules and compare the roots) for rollups of up to 100 batches whose data the chain still holds. We do **not** replay: rollups over 100 batches (for example `sealed-scouts-1`, `setoff-1`, `wicketgate-pay`, `lazarus-1`), rollups whose early data the chain has pruned (it keeps posted data about ten days and a replay must start at the first batch), and non-qledger rollups (the `cloister` family). Those show "can't replay" with the reason, never a guess. Projects such as Qorva, Vigil, Wicketgate and SDIQT replay more than we do.
+- The chain removes a batch when fraud is upheld, so a batch that was proven wrong is no longer in the batch list and cannot be shown as "differs"; the fraud record shows it instead.
 - **Older batches of very large layers cannot be verified live.** The RDK reads a layer's whole anchor history, which is tens of megabytes for layers like `sealed-scouts-1` (3,900+ batches). For layers over 400 batches only the newest anchored batches are checked live, and the page says so.
 - A **verdict proves who signed a claim**, not that the claim is true. The contract checks the signature and key; the receipt hash lets anyone re-verify the claim themselves.
 
@@ -32,7 +33,7 @@ What Qorescope does not do, does only partly, or cannot know. Listed so nobody h
 ## Not built
 - **No alerts** (no Telegram, email or webhooks). The watchlist shows a banner on your next visit.
 - **No private report to an operator** (QoreSeal sealing is designed, not built).
-- **No batch replay, no fork/what-if**, no CI action.
+- No fork/what-if and no CI action. Replay runs on a schedule, not on demand in the browser.
 - No mainnet. No mobile app. Tested on current Chromium at 1280 px and 390 px.
 
 ## If something here looks wrong

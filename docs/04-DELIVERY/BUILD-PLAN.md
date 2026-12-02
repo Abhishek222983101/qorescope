@@ -197,7 +197,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
 
 **P8 status (2 Dec):** ✅ P8.1 `/watchers`, `/verdicts` (polls every 20 s, new rows fade in) and nav; P8.2 `/api/badge/{id}` + `BadgeSnippet`; P8.3 `/api/mcp` with five tools (official SDK, D-28; transcript E-18); P8.4 `/api/openapi.json` generated from the route table, drift test against the route files. Evidence numbers here are E-18 (MCP) because E-14 to E-17 were used earlier. Badge rendering inside GitHub's README preview is checked after the push (production).
 
-## P9: Sign-in + watchlist (30 min) 🟡 built and tested with a stand-in wallet E-19; real-QoreX run waits for the owner
+## P9: Sign-in + watchlist (30 min) ✅ E-19 E-22 (real QoreX sign-in and watchlist confirmed by the owner)
 - `/api/auth/*` per API.md §4; SIWQ-format text; `verifyMessageWithChain`; jose cookie.
 - `/watchlist` + star buttons on board rows; "changed since your last visit" banner.
 - Acceptance: sign in with QoreX (owner, 1 popup), star 2 rollups, reload → kept. **E-17** (no tx; documented).
@@ -214,7 +214,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
 - **P10.2** Private report (QoreSeal) on the rollup page (SYSTEM-ARCHITECTURE §8.10).
 - **P10.3** Replay for rollups whose full inbox is archived (D-09).
 
-## P11: Proof and docs (60 min) ⬜
+## P11: Proof and docs (60 min) 🟡 README, PROOF, LIMITS, THREAT_MODEL, AI_USAGE, SECURITY, `pnpm verify`, verify-live and `/proof` done (E-23, E-24); `cbom.json` and the GIF/screenshot in the README are still to do
 - **README.md:**
   - the pitch;
   - a **"Check it in 60 seconds, no wallet"** box with 3 deep links;

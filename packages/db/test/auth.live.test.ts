@@ -72,3 +72,22 @@ describe.skipIf(!live)("auth and watchlist queries", () => {
     expect(WATCHLIST_MAX).toBe(50);
   });
 });
+
+describe.skipIf(!live)("replays", () => {
+  it("upserts a result, reads it back and counts it in the summaries", async () => {
+    const { upsertReplay, replaysFor, replaySummaries } = await import("../src");
+    const id = "zz-test-replay";
+    await p!.db.execute(sql`delete from replays where rollup_id = ${id}`);
+    try {
+      await upsertReplay(db(), { rollupId: id, batchIndex: 0, status: "match", entries: 3, computedStateRoot: "ab", computedWithdrawalsRoot: "", reason: null });
+      await upsertReplay(db(), { rollupId: id, batchIndex: 0, status: "diff", entries: 3, computedStateRoot: "cd", computedWithdrawalsRoot: "", reason: "changed" });
+      const rows = await replaysFor(db(), id);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ status: "diff", computedStateRoot: "cd", reason: "changed" });
+      const real = (await replaySummaries(db())).find((s) => s.rollupId === "bergwacht-1");
+      expect(real).toBeDefined();
+    } finally {
+      await p!.db.execute(sql`delete from replays where rollup_id = ${id}`);
+    }
+  });
+});

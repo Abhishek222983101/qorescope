@@ -14,6 +14,10 @@ Built for **Build Before Q-Day: the QoreChain Developer Fest**, track **Quantum 
 
 Or from a terminal, with no keys and no database: `pnpm install && pnpm verify --site https://qorescope.vercel.app`.
 
+![The Proof page: every claim re-checked against the chain, mapped to the judging criteria](docs/screens/p11/proof-light-desktop.png)
+
+![A rollup page: six risks with sources, stage, fraud record, independent re-execution and batches](docs/screens/p11/rollups_bergwacht-1-light-desktop.png)
+
 ## How it works
 
 ```mermaid
@@ -47,6 +51,7 @@ Every item, with who signed it (real QoreX, our test wallet with real keys, or o
 |---|---|
 | `/rollups` | every rollup on the chain, ranked by stage, with a six-petal rosette, anchored share, last batch, frauds caught; filter, search, sort |
 | `/rollups/{id}` | why the rating is what it is: six risks with the sentence and the source of every input, stage checklist, liveness, fraud record, batches, badge |
+| `/rollups/{id}` (re-execution) | an **independent replay** of each batch from the posted data, compared with the roots the chain recorded |
 | `/verify` | rebuild a batch's settlement receipt from chain state and run the six RDK checks; change one digit and watch it fail; publish a signed verdict |
 | `/verdicts` | the public feed of signed verdicts with both transaction links and a Re-check link |
 | `/watchers` | accounts that proved fraud, how fast, and every incident |
@@ -75,13 +80,13 @@ From each team's public project page on 3 December 2026. We list what their page
 | Rates **every** rollup (stage + grade + six risks, sourced) | yes, 29 | board of 21, PQC hygiene score | audit of other rollups | board of rollups | not stated |
 | Verifies post-quantum settlement receipts | yes, live | yes | contract records anchors | checks signatures | own receipts |
 | Shows a tampered receipt failing | yes, one click | not stated | not stated | not stated | not stated |
-| Re-executes batches | **no (see limits)** | yes | yes | yes | yes (STARK) |
+| Re-executes batches | **yes for rollups up to 100 batches whose data the chain still holds** (see limits) | yes | yes | yes | yes (STARK) |
 | Users publish a post-quantum **signed verdict**, verified by `pqcVerify` | yes | not stated | not stated | watchers sign attestations | not stated |
 | Real QoreX hybrid transaction as evidence | yes (E-21) | built on QoreX | not stated | not stated | not stated |
 | Public API + OpenAPI + MCP + badge | yes | badges, CLI/CI | not stated | not stated | not stated |
 | Runs its own rollup | no (independent by design) | yes | yes | yes | yes |
 
-Qorescope is deliberately independent: it does not run a rollup, so it has no reason to flatter one. Where others re-execute, we say plainly that we verify receipts and anchors but do not replay batches.
+Qorescope is deliberately independent: it does not run a rollup, so it has no reason to flatter one. Where others replay more than we do (we skip rollups over 100 batches and ones whose data the chain has pruned), the page says "can't replay" and why instead of guessing.
 
 ## Run it locally
 

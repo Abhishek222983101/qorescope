@@ -6,6 +6,7 @@ import { SourceLink } from "@/components/scope/SourceLink";
 import { TimeAgo } from "@/components/scope/TimeAgo";
 import { CONTRACT, EVIDENCE, GROUPS, REPO, type Actor, type Evidence, type Group } from "@/lib/evidence";
 import { getProofChecks, type CheckResult } from "@/lib/proof-checks";
+import { getReplayTotals } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Proof",
@@ -53,7 +54,7 @@ const RUBRIC: { weight: string; criterion: string; where: { label: string; href:
 ];
 
 async function Body() {
-  const { results, checkedAt } = await getProofChecks();
+  const [{ results, checkedAt }, replay] = await Promise.all([getProofChecks(), getReplayTotals()]);
   const checks = EVIDENCE.filter((e) => e.check);
   const ok = checks.filter((e) => results[e.id]?.ok === true).length;
   const order = Object.keys(GROUPS) as Group[];
@@ -63,6 +64,26 @@ async function Body() {
         <span className="font-mono text-[20px] tabular-nums">{ok}/{checks.length}</span>
         <span>on-chain claims confirmed by the chain, checked <TimeAgo epoch={checkedAt} />.</span>
       </p>
+
+      {replay && replay.match + replay.diff > 0 && (
+        <section aria-labelledby="replay" className="mt-12">
+          <h2 id="replay" className="text-[22px] font-medium">We re-ran the rollups ourselves</h2>
+          <p className="mt-1 max-w-[70ch] text-[14px] leading-6 text-muted-foreground">
+            Beyond checking receipts, Qorescope replays each rollup&apos;s posted data from an empty ledger with the chain&apos;s own rules and compares the roots with the ones the chain recorded. This is read from our database, filled by <span className="font-mono text-[12.5px]">pnpm replay</span>.
+          </p>
+          <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3">
+            {[["Batches re-executed, roots match", replay.match, "text-[var(--good)]"], ["Batches that differ", replay.diff, replay.diff > 0 ? "text-[var(--risk)]" : ""], ["Rollups fully matched", replay.rollupsFullyMatched, ""], ["Could not replay (data pruned)", replay.unavailable, "text-muted-foreground"]].map(([k, v, c]) => (
+              <div key={k as string}>
+                <dt className="text-[12.5px] text-muted-foreground">{k}</dt>
+                <dd className={`font-mono text-[28px] tabular-nums ${c}`}>{(v as number).toLocaleString("en-US")}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[13px] text-muted-foreground">
+            Per rollup: open any rollup page and look for “Independent re-execution”, or call <Link href="/api/v1/rollups/bergwacht-1/replay" className="underline decoration-hairline-strong underline-offset-4">/api/v1/rollups/bergwacht-1/replay</Link>.
+          </p>
+        </section>
+      )}
 
       <section aria-labelledby="rubric" className="mt-12">
         <h2 id="rubric" className="text-[22px] font-medium">Where to look, by judging criterion</h2>

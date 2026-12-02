@@ -7,6 +7,7 @@ import { BatchTable } from "@/components/scope/BatchTable";
 import { GradePill, StageBadge } from "@/components/scope/badges";
 import { Hash } from "@/components/scope/Hash";
 import { StarButton } from "@/components/scope/StarButton";
+import { ReplaySummary } from "@/components/scope/ReplaySummary";
 import { BadgeSnippet } from "@/components/scope/BadgeSnippet";
 import { IncidentList } from "@/components/scope/IncidentList";
 import { LivenessChart } from "@/components/scope/LivenessChart";
@@ -15,7 +16,7 @@ import { Rosette, PETALS, type Level, type PetalId } from "@/components/scope/Ro
 import { SourceLink } from "@/components/scope/SourceLink";
 import { StageChecklist } from "@/components/scope/StageChecklist";
 import { TimeAgo } from "@/components/scope/TimeAgo";
-import { getBatches, getIncidents, getLiveness, getRollup } from "@/lib/data";
+import { getBatches, getIncidents, getReplay, getLiveness, getRollup } from "@/lib/data";
 import { formatQor, nf, REST_BASE, utc } from "@/lib/format";
 import { ROLLUP_ID } from "@/lib/ids";
 
@@ -30,6 +31,7 @@ const SECTIONS = [
   ["liveness", "Liveness"],
   ["incidents", "Fraud record"],
   ["badge", "Badge"],
+  ["replay", "Re-execution"],
   ["batches", "Batches"],
   ["config", "Configuration"],
 ] as const;
@@ -48,7 +50,7 @@ async function Detail({ id }: { id: string }) {
   if (!ROLLUP_ID.test(id)) notFound();
   const d = await getRollup(id);
   if (!d) notFound();
-  const [first, incidents, liveness] = await Promise.all([getBatches(id, null, 25), getIncidents(id, 100), getLiveness(id)]);
+  const [first, incidents, liveness, replay] = await Promise.all([getBatches(id, null, 25), getIncidents(id, 100), getLiveness(id), getReplay(id)]);
   const levels = Object.fromEntries(Object.entries(d.petals).map(([k, p]) => [k, p.level])) as Record<PetalId, Level>;
   const risk = d.track.fundsAtRisk ?? [];
   const src = (p: string) => `${REST_BASE}${p}`;
@@ -175,6 +177,10 @@ async function Detail({ id }: { id: string }) {
 
         <Section id="badge" title="Badge" intro="Put this rollup's live rating in a README or docs page. It shows the current stage and grade.">
           <BadgeSnippet id={d.id} origin={process.env.NEXT_PUBLIC_SITE_URL ?? "https://qorescope.vercel.app"} />
+        </Section>
+
+        <Section id="replay" title="Independent re-execution" intro="We take the data this rollup posted, run every batch ourselves from an empty ledger with the chain's own rules, and compare the roots we get with the ones the chain recorded. A match means the operator's numbers are right without trusting the operator.">
+          <ReplaySummary summary={replay?.summary ?? null} id={d.id} unavailable={replay === null} />
         </Section>
 
         <Section id="batches" title="Batches" intro="Newest first. Anchored batches can be re-verified: the receipt is rebuilt from chain state and checked six ways.">

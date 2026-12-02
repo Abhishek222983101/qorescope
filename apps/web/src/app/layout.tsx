@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description: "On paper the rollups are identical. On chain they are not. See which ones you can trust, and check it yourself.",
     type: "website",
   },
+  twitter: { card: "summary_large_image", title: "Qorescope: the independent risk monitor for QoreChain rollups", description: "On paper the rollups are identical. On chain they are not." },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/#how", label: "How it works" },
   { href: "/rollups", label: "Rollups" },
   { href: "/verify", label: "Verify" },
+  { href: "/proof", label: "Proof" },
   { href: "/method", label: "Method" },
   { href: "/developers", label: "Developers" },
 ];

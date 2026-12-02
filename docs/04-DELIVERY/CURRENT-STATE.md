@@ -6,7 +6,7 @@ last_updated: 2026-12-02
 
 # CURRENT-STATE (what is real, fixture, mocked or broken)
 
-As of Wed 2 Dec 2026, about 23:00 IST. **P0 to P6 verified on production (E-14). P7 to P9 are built and tested locally; not yet deployed.** Real-QoreX runs for P7 and P9 wait for the owner.
+As of Thu 3 Dec 2026, about 01:00 IST. **P0 to P9 are deployed and verified on production (E-14, E-20).** Real QoreX evidence: a hybrid transaction the chain verified (E-21) and sign-in plus watchlist (E-22). Still owed by the owner: one real verdict published through the QoreX extension (P7.4).
 
 | Area | State |
 |---|---|
@@ -18,6 +18,9 @@ As of Wed 2 Dec 2026, about 23:00 IST. **P0 to P6 verified on production (E-14).
 | Rating engine m1 | ✅ real |
 | Pages | ✅ `/`, `/rollups`, `/rollups/[id]` (stars, badge), `/verify` (verdict stepper), `/verdicts`, `/watchers`, `/watchlist`, `/method`, `/developers` |
 | API | ✅ rollups, rollup, batches, history, incidents, watchers, stats, health, receipts GET and POST, verdicts (feed, one, draft, signature, fee), badge, MCP (5 tools), OpenAPI, auth (nonce, verify, logout, me), watchlist (list, put, delete, seen), `/api/internal/revalidate` |
+| Proof page | ✅ `/proof` re-reads 8 on-chain claims on every build and maps them to the judging rubric; `pnpm verify` does the same from a terminal (13 checks); `verify-live.yml` runs it daily |
+| Re-execution | ✅ `pnpm replay` replays qledger-v1 rollups of up to 100 batches from an empty ledger and compares both roots with the chain's; results in table `replays`, shown on rollup pages, `/proof` and `/api/v1/rollups/{id}/replay`. ⚠ not for large or pruned rollups (shown as "can't replay", D-36) |
+| Security | ✅ CSP and hardening headers (D-35), same-origin checks, single-use nonces, no secrets in the client bundle; documented in `docs/THREAT_MODEL.md` |
 | Verdict flow | 🟡 **Real**: server, relayer, contract, fee check, on-chain publish (E-16, E-17). **Not yet done with the real QoreX extension**: the test used a stand-in wallet with the publisher's keys, so the extension's actual response shapes are unconfirmed (docs-derived) |
 | Sign-in + watchlist | 🟡 real server and database; tested with the stand-in wallet; real QoreX popup pending |
 | Known limits | The owner wallet `qor1z226…` cannot publish (possession not proven, Q-12); the app tells a user this before charging. The relayer's scoped EVM window is renewed automatically (up to 100 txs per window); the daily relay cap is 40 |

@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 import { addWatch, markWatchSeen, pool, removeWatch } from "@qorescope/db";
 import { sql } from "drizzle-orm";
 import { classicalKeyFromPrivate, signMessage } from "@qorechain/qoresign";
+import { deriveUnifiedAccount } from "@qorechain/sdk";
+import { english, generateMnemonic } from "viem/accounts";
 import { haveTestAccount, installFakeQorex, loadTestAccount } from "./support/fake-qorex";
 
 /**
@@ -55,6 +57,26 @@ test.describe("sign in and watchlist", () => {
     // A signature over different text (another nonce's message) does not unlock this one.
     const n2 = await (await request.post("/api/auth/nonce", { data: { address: acc.cosmos } })).json();
     expect((await request.post("/api/auth/verify", { data: { message: n2.message, signature } })).status()).toBe(401);
+  });
+
+  test("a brand-new wallet with no key on chain can sign in; a forged signature still cannot", async ({ request }) => {
+    const fresh = await deriveUnifiedAccount(generateMnemonic(english), 0); // never seen by the chain
+    const key = classicalKeyFromPrivate(Uint8Array.from(Buffer.from(fresh.privateKey.replace(/^0x/, ""), "hex")), "eth_secp256k1");
+    const n = await (await request.post("/api/auth/nonce", { data: { address: fresh.cosmos } })).json();
+    const sig = signMessage({ chainId: "qorechain-diana", signer: fresh.cosmos, data: n.message, classicalKey: key, pqKey: { secretKey: fresh.pqc.secretKey } });
+    expect(sig.pq, "the wallet attaches a post-quantum half the chain cannot check").toBeDefined();
+    // The same signature over a different message is refused (the classical half is really checked).
+    const n2 = await (await request.post("/api/auth/nonce", { data: { address: fresh.cosmos } })).json();
+    expect((await request.post("/api/auth/verify", { data: { message: n2.message, signature: sig } })).status()).toBe(401);
+    // Someone else's address with this wallet's signature is refused too.
+    const other = await deriveUnifiedAccount(generateMnemonic(english), 0);
+    const n3 = await (await request.post("/api/auth/nonce", { data: { address: other.cosmos } })).json();
+    const sigForOther = signMessage({ chainId: "qorechain-diana", signer: fresh.cosmos, data: n3.message, classicalKey: key, pqKey: { secretKey: fresh.pqc.secretKey } });
+    expect((await request.post("/api/auth/verify", { data: { message: n3.message, signature: sigForOther } })).status()).toBe(401);
+    // The genuine one works.
+    const ok = await request.post("/api/auth/verify", { data: { message: n.message, signature: sig } });
+    expect(ok.status()).toBe(200);
+    expect((await ok.json()).address).toBe(fresh.cosmos);
   });
 
   test("sign in with QoreX, star two rollups, reload: they are kept; the changed banner works; sign out clears", async ({ page, request, baseURL }) => {

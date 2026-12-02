@@ -1,8 +1,8 @@
-import { verifyMessageWithChain } from "@qorechain/qoresign/network";
 import { consumeNonce, db, upsertUser } from "@qorescope/db";
 import { z } from "zod";
 import { handle } from "@/lib/api";
 import { checkMessage, sameOrigin } from "@/lib/auth-logic";
+import { verifyLogin } from "@/lib/auth-verify";
 import { readJson } from "@/lib/body";
 import { problem } from "@/lib/problem";
 import { issueSession, sessionCookie } from "@/lib/session";
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
     let possessionProven = false;
     try {
-      ({ possessionProven } = await verifyMessageWithChain({ rest: process.env.QORE_REST_URL ?? "https://api-testnet.qore.host", chainId, signer: address, data: p.data.message, signature: p.data.signature as never, requirePq: false }));
+      ({ possessionProven } = await verifyLogin({ rest: process.env.QORE_REST_URL ?? "https://api-testnet.qore.host", chainId, signer: address, data: p.data.message, signature: p.data.signature as never }));
     } catch (e) {
       return problem(401, "bad-signature", "The signature does not verify", `Checked against the key for ${address}: ${String((e as { code?: unknown })?.code ?? "VERIFY_FAILED")}.`);
     }

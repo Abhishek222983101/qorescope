@@ -12,8 +12,10 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@qorechain/rdk": "0.9.0",
     "@qorescope/core": "workspace:*",
-    "@qorescope/db": "workspace:*"
+    "@qorescope/db": "workspace:*",
+    "drizzle-orm": "^0.45.4"
   }
 }

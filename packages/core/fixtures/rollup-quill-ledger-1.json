@@ -1,0 +1,27 @@
+{
+ "rollup": {
+  "rollup_id": "quill-ledger-1",
+  "creator": "qor198ldncc0u6gyz9jfgcuuutz02mvv3ltrgz20as",
+  "profile": "nft",
+  "settlement_mode": "optimistic",
+  "da_backend": "native",
+  "block_time_ms": "2000",
+  "max_tx_per_block": "5000",
+  "vm_type": "cosmwasm",
+  "status": "active",
+  "stake_amount": "10000000000",
+  "layer_id": "quill-ledger-1",
+  "created_height": "10802947",
+  "escrow_balance": "9900000000",
+  "challenge_window_sec": "3600",
+  "challenge_bond": "1000000000",
+  "proof_system": "fraud",
+  "has_verification_key": false,
+  "sequencing": "based",
+  "execution_vm": "qledger-v1",
+  "privacy": "",
+  "members": [],
+  "members_epoch": "0",
+  "deposit_pool": "40000000"
+ }
+}

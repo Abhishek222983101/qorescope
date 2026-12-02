@@ -1,0 +1,30 @@
+{
+ "rollup": {
+  "rollup_id": "cloister-dev-1",
+  "creator": "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+  "profile": "defi",
+  "settlement_mode": "zk",
+  "da_backend": "native",
+  "block_time_ms": "500",
+  "max_tx_per_block": "10000",
+  "vm_type": "custom",
+  "status": "stopped",
+  "stake_amount": "10000000000",
+  "layer_id": "cloister-dev-1",
+  "created_height": "10275515",
+  "escrow_balance": "0",
+  "challenge_window_sec": "0",
+  "challenge_bond": "0",
+  "proof_system": "snark",
+  "has_verification_key": true,
+  "sequencing": "",
+  "execution_vm": "",
+  "privacy": "encapsulated",
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "members_epoch": "1",
+  "deposit_pool": "0"
+ }
+}

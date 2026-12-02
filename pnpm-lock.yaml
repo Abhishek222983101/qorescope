@@ -123,6 +123,9 @@ importers:
 
   apps/worker:
     dependencies:
+      '@neondatabase/serverless':
+        specifier: ^1.2.2
+        version: 1.2.2
       '@qorechain/rdk':
         specifier: 0.9.0
         version: 0.9.0(viem@2.58.8(typescript@5.9.3)(zod@4.6.7))
@@ -132,6 +135,9 @@ importers:
       '@qorescope/db':
         specifier: workspace:*
         version: link:../../packages/db
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4(@neondatabase/serverless@1.2.2)
 
   contracts:
     dependencies:

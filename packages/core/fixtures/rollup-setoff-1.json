@@ -1,0 +1,27 @@
+{
+ "rollup": {
+  "rollup_id": "setoff-1",
+  "creator": "qor1svla8sel903wmht50367j4m6w8xxuy693ys9k5",
+  "profile": "custom",
+  "settlement_mode": "optimistic",
+  "da_backend": "native",
+  "block_time_ms": "1000",
+  "max_tx_per_block": "10000",
+  "vm_type": "custom",
+  "status": "active",
+  "stake_amount": "10000000000",
+  "layer_id": "setoff-1",
+  "created_height": "10915679",
+  "escrow_balance": "9900000000",
+  "challenge_window_sec": "3600",
+  "challenge_bond": "1000000000",
+  "proof_system": "fraud",
+  "has_verification_key": false,
+  "sequencing": "based",
+  "execution_vm": "qledger-v1",
+  "privacy": "",
+  "members": [],
+  "members_epoch": "0",
+  "deposit_pool": "687170000"
+ }
+}

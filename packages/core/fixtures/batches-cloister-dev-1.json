@@ -1,0 +1,41 @@
+{
+ "batches": [
+  {
+   "rollup_id": "cloister-dev-1",
+   "batch_index": "0",
+   "state_root": "0000000000000000000000000000000000000000000000000000000000000001",
+   "prev_state_root": "",
+   "tx_count": "1",
+   "data_hash": "ed27c9806b5130b472a31c7255dd30c45f3c646f160d4523322ee9f80f3570c3",
+   "proof_type": "snark",
+   "status": "finalized",
+   "submitted_at": "10275705",
+   "finalized_at": "10275705",
+   "withdrawals_root": "",
+   "submitted_time": "1794948124",
+   "withdrawals_bound": true,
+   "inbox_start": "0",
+   "inbox_end": "0",
+   "withdrawals_root_reduced": false
+  },
+  {
+   "rollup_id": "cloister-dev-1",
+   "batch_index": "1",
+   "state_root": "0000000000000000000000000000000000000000000000000000000000000002",
+   "prev_state_root": "0000000000000000000000000000000000000000000000000000000000000001",
+   "tx_count": "1",
+   "data_hash": "ed27c9806b5130b472a31c7255dd30c45f3c646f160d4523322ee9f80f3570c3",
+   "proof_type": "snark",
+   "status": "finalized",
+   "submitted_at": "10275778",
+   "finalized_at": "10275778",
+   "withdrawals_root": "01f2c71f4960068c5bc0942c4356de23301adab66900b33ad6657f1e51b8a036",
+   "submitted_time": "1794948227",
+   "withdrawals_bound": true,
+   "inbox_start": "0",
+   "inbox_end": "0",
+   "withdrawals_root_reduced": true
+  }
+ ],
+ "next_index": "0"
+}

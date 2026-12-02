@@ -66,14 +66,17 @@ PK (`layer_id`, `layer_height`). Columns:
 - `algorithm` text, `tx_count` int, `signature_len` int;
 - `raw`.
 
-### `incidents` (successful `MsgChallengeBatch`)
+### `submissions` (event log of every successful `MsgSubmitBatch`; added P1)
+PK (`tx_hash`, `msg_index`). Columns: `rollup_id`, `batch_index`, `sequencer`, `sender` (tx signer or authz grantee), `height`, `time`, `tx_count`, `anchor_signed` bool, `indexed_at`. Rejected batches are replaced in `batches`, so this log is the history; it gives `batches.submitter`, `batches.anchored`, catch times and submitter counts. Index: (`rollup_id`, `batch_index`, `height` desc).
+
+### `incidents` (from the `rdk_fraud_upheld` event of each successful `MsgChallengeBatch`)
 - PK `tx_hash`, plus `msg_index` int.
 - `rollup_id`, `batch_index` int, `challenger` text.
 - `height` bigint, `time` timestamptz.
 - `outcome` text (`upheld` / `dismissed` / `unknown`).
 - `slashed_uqor`, `reward_uqor` numeric.
 - `bad_batch_time` timestamptz, `seconds_to_catch` int (time − bad batch submit time).
-- `challenger_kind` text: `independent`, or `operator` when the challenger is the creator or a submitter.
+- `challenger_kind` text: `independent`; `operator` when challenger = submitter; `drill` when the same tx also submitted that batch (self-challenge via authz).
 - `raw`.
 
 Index: (`rollup_id`, `time` desc), (`challenger`).

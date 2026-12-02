@@ -30,12 +30,12 @@ REST field names are `[OBSERVED 2 Dec]` from `/qorechain/rdk/v1/rollup/bergwacht
 | `members` | `rollup.members` (empty = anyone may post to the inbox) `[ASSUMED]` |
 | batches | `batches` rows: `status`, `submitted_time`, `state_root`, `withdrawals_bound` |
 | `lastBatchAgeH` | now − max(`submitted_time`) |
-| `anchoredShare` | anchored / total over the **last 50 batches** (anchored = receipt builds) |
+| `anchoredShare` | anchored / total over the **last 50 batches**. `anchored` = the batch's `MsgSubmitBatch` carried a non-empty `anchor_signature` (from the `submissions` log, D-17). The newest anchored batch per rollup is then confirmed with a full receipt (6 checks) |
 | `receiptValid` | newest anchored batch: `verifySettlementReceipt(...).valid` with 6/6 |
 | `creatorPqc` | `/qorechain/pqc/v1/account/{creator}`: registered, possession proven |
 | `creatorKem` | `/qorechain/pqc/v1/kem/{creator}` present |
 | `challengesUpheld` | count of successful `MsgChallengeBatch` for the rollup |
-| `independentChallengers` | distinct challengers ≠ creator and ≠ any batch submitter |
+| `independentChallengers` | distinct challengers whose incident kind is `independent`: challenger ≠ the batch submitter, and the same tx did not also submit that batch (that is a `drill`: operator challenging itself via authz `MsgExec`, `[OBSERVED]` bergwacht-1 batch 8). Kinds: `independent` / `operator` / `drill`; only `independent` counts as watcher evidence |
 | `withdrawalsPaid` | count of successful `MsgExecuteWithdrawal` |
 | `submitters` | distinct senders of `MsgSubmitBatch` (last 30 days) |
 
@@ -84,8 +84,8 @@ Each petal is `green`, `yellow`, `red` or `none` (not enough data). Each returns
 ## 3. Stages (one badge per rollup)
 | Stage | Requirements (all must hold) |
 |---|---|
-| **Under review** | no batch ever, or `none` on `sv` or `pq` |
-| **Stage 0** | at least 1 batch; `da` not red; a proof system exists (`sv` not red) |
+| **Under review** | nothing to judge yet: no batch ever, or `none` on `sv` or `pq` |
+| **Stage 0** | the baseline for any rollup that has settled at least 1 batch. If `da` or `sv` is red, that is listed as a gap, not hidden |
 | **Stage 1** | Stage 0 + `sv` green + `pq` green or yellow + `exit` green or yellow + `prop` not red + `challengesUpheld` or `independentChallengers ≥ 1` in the last 30 days |
 | **Stage 2** | Stage 1 + all six petals green + `withdrawalsPaid ≥ 1` + no upheld challenge **against this rollup** in the last 7 days |
 

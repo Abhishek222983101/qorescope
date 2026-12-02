@@ -1,0 +1,27 @@
+{
+ "rollup": {
+  "rollup_id": "wicketgate-pay",
+  "creator": "qor16087dpc985wvk6hlsl2x8p0kyumz394q0lvm6k",
+  "profile": "nft",
+  "settlement_mode": "optimistic",
+  "da_backend": "native",
+  "block_time_ms": "2000",
+  "max_tx_per_block": "5000",
+  "vm_type": "cosmwasm",
+  "status": "active",
+  "stake_amount": "10000000000",
+  "layer_id": "wicketgate-pay",
+  "created_height": "10195337",
+  "escrow_balance": "9900000000",
+  "challenge_window_sec": "3600",
+  "challenge_bond": "1000000000",
+  "proof_system": "fraud",
+  "has_verification_key": false,
+  "sequencing": "based",
+  "execution_vm": "qledger-v1",
+  "privacy": "",
+  "members": [],
+  "members_epoch": "0",
+  "deposit_pool": "473584000"
+ }
+}

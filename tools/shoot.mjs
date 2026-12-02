@@ -9,7 +9,7 @@ const browser = await chromium.launch()
 for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
   for (const mode of modesArg.split(',')) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: 'reduce' })
-    await ctx.addInitScript((m) => localStorage.setItem('niryatiq.prefs.v1', JSON.stringify({ state: { mode: m }, version: 1 })), mode)
+    await ctx.addInitScript((m) => localStorage.setItem('theme', m), mode)
     const page = await ctx.newPage()
     for (const r of routesArg.split(',')) {
       await page.goto(base + r, { waitUntil: 'networkidle' })

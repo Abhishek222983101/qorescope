@@ -11,10 +11,10 @@ import { Frame } from "./Diagram";
 import { HubDiagram, type Step } from "./HubDiagram";
 
 const STEPS = [
-  { n: "1", title: "Describe the shipment", text: "Product in plain words, destination, mode, FOB value and quantity. Hindi or English both work. Add the invoice and packing list if you have them." },
-  { n: "2", title: "The AI reads it", text: "Your text is screened, then matched against real tariff lines. The AI may only choose among those lines, and has to say why." },
-  { n: "3", title: "The rules decide", text: "The tariff code, destination and value run through 20 versioned rules: documents, licences, carbon-tax flags, incentives and trade-deal duty." },
-  { n: "4", title: "Your pack goes out", text: "Every line is stamped and cited: what to file on ICEGATE, what to claim from DGFT, what your UK buyer needs. Hand it to your forwarder in one click." },
+  { n: "1", title: "Read the chain", text: "Every ten minutes we read every rollup's batches, ML-DSA-87 anchors, fraud challenges and withdrawals straight from QoreChain, and keep our own copy so visitors never load the chain." },
+  { n: "2", title: "Re-check the cryptography", text: "For each rollup we rebuild the newest settlement receipt and check its post-quantum signature against chain state. Six checks, no trust in us required." },
+  { n: "3", title: "Rate the behaviour", text: "Six risks, each green, yellow or red with its source: state validation, data availability, exit window, sequencer, proposer, and post-quantum settlement. They roll up into a Stage." },
+  { n: "4", title: "Sign the verdict", text: "Anyone can publish a verdict about a batch, signed with ML-DSA-87 in QoreX. Our contract rebuilds the message and checks it on chain with pqcVerify before storing it." },
 ] as const;
 
 /** Mounts its children the first time they scroll into view, so their entrance animation is seen. */
@@ -39,8 +39,8 @@ export function HowItWorks() {
   return (
     <div>
       <Eyebrow>How it works</Eyebrow>
-      <h2 className="font-display max-w-[16ch] text-[42px] leading-[0.98] text-balance md:text-[64px]">From one sentence to a filing-ready pack.</h2>
-      <p className="mt-5 max-w-[52ch] text-[16px] leading-7 text-muted-foreground md:text-[17px]">What happens when you describe a shipment, where the rules apply, and who gets the pack. Keep scrolling; the diagram follows.</p>
+      <h2 className="font-display max-w-[16ch] text-[42px] leading-[0.98] text-balance md:text-[64px]">From raw batches to a rating you can check.</h2>
+      <p className="mt-5 max-w-[52ch] text-[16px] leading-7 text-muted-foreground md:text-[17px]">What Qorescope reads, what it re-checks itself, and what it publishes. Keep scrolling; the diagram follows.</p>
 
       <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(300px,0.6fr)_minmax(0,1.4fr)] lg:gap-12">
         <div ref={list} className="relative pl-8 md:pl-10">

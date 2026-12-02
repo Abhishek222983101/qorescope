@@ -14,10 +14,10 @@ last_updated: 2026-12-02
 | Phase | State |
 |---|---|
 | Docs | ✅ |
-| P0 scaffold | ⬜ |
-| P1 data | ⬜ |
-| P2 rating | ⬜ |
-| P3 landing | ⬜ |
+| P0 scaffold | ✅ |
+| P1 data | ✅ |
+| P2 rating | ✅ |
+| P3 landing | ✅ |
 | P4 board + rollup page | ⬜ |
 | P5 contract + accounts | ⬜ |
 | P6 verify | ⬜ |

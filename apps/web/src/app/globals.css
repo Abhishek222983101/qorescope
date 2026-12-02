@@ -268,3 +268,13 @@ h2.display {
 @media (prefers-reduced-motion: reduce) {
   .drawer-in, .fade-in { animation: none; }
 }
+
+/* Qorescope: risk-petal and verdict tokens. Aliases only, so light and dark follow the base palette. */
+:root {
+  --petal-green: var(--good);
+  --petal-yellow: var(--warn);
+  --petal-red: var(--risk);
+  --petal-none: var(--hairline-strong);
+  --verdict-valid: var(--good);
+  --verdict-invalid: var(--risk);
+}

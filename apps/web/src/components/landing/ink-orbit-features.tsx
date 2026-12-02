@@ -11,8 +11,8 @@ export type InkFeatures = {
   title: string
   collaboration: InkFeatureCopy
   reports: InkFeatureCopy
-  integrations: InkFeatureCopy & { tools: string[] }
-  insights: InkFeatureCopy & { values: number[]; forecastFrom: number }
+  integrations: InkFeatureCopy & { tools: string[]; idleLabel?: string }
+  insights: InkFeatureCopy & { values: number[]; forecastFrom: number; tailLabel?: string; pointLabel?: (index: number, value: number) => string }
 }
 export type InkOrbitFeaturesProps = {
   theme?: "light" | "dark" | "auto"
@@ -659,7 +659,7 @@ function IntegrationsCard({ copy, reduced }: { copy: InkFeatures["integrations"]
             fill="var(--ib-faint)"
             fontFamily="var(--ib-mono)"
           >
-            {on >= 0 ? `source · ${copy.tools[on] ?? ""}` : "4 official sources"}
+            {on >= 0 ? `source · ${copy.tools[on] ?? ""}` : (copy.idleLabel ?? `${copy.tools.length} sources`)}
           </text>
         </svg>
         <div style={{ marginTop: "auto" }}>
@@ -749,7 +749,7 @@ function InsightsCard({
             fill="var(--ib-faint)"
             fontFamily="var(--ib-mono)"
           >
-            PROJECTED
+            {copy.tailLabel ?? "PROJECTED"}
           </text>
           {hover >= 0 && (
             <line x1={p[0]} x2={p[0]} y1="8" y2={H - 14} stroke="var(--ib-ink)" strokeOpacity=".35" />
@@ -775,7 +775,7 @@ function InsightsCard({
               fill="var(--ib-inv-ink)"
               fontFamily="var(--ib-mono)"
             >
-              {`shipment ${i + 1} · ₹${vals[i]}k`}
+              {copy.pointLabel ? copy.pointLabel(i, vals[i]) : `point ${i + 1} · ${vals[i]}`}
             </text>
           </g>
         </svg>

@@ -1,35 +1,31 @@
-import { Marquee } from "@/components/ui/marquee";
-
 const ITEMS = [
-  ["DGFT", "Foreign Trade Policy 2023"],
-  ["CBIC", "Customs Tariff, Ch. 61 & 73"],
-  ["DGFT", "Notif. 41/2026-27 · RoDTEP to 31 Dec"],
-  ["ICEGATE", "Shipping bill & AD code"],
-  ["GSTN", "LUT · form RFD-11"],
-  ["Dept. of Commerce", "India–UK CETA"],
-  ["EU", "Reg. (EU) 2023/956 · CBAM"],
-  ["GOV.UK", "SI 2012/1102 · fibre labels"],
-  ["Ministry of Textiles", "RoSCTL schedule"],
-  ["CBIC", "Drawback All Industry Rates"],
-  ["DGFT", "Appendix 4R · RoDTEP rates"],
-  ["Business Today", "Export Promotion Mission ₹25,060 cr"],
+  ["RDK", "settlement receipts and fraud proofs"],
+  ["QoreChain SDK", "hybrid secp256k1 + ML-DSA-87 transactions"],
+  ["EVM precompiles", "pqcVerify · pqcKeyStatus"],
+  ["qorechain-pqc", "ML-DSA-87 and SHAKE-256"],
+  ["QoreSign", "message and sign-in verification"],
+  ["QoreSeal", "sealed reports to operators"],
+  ["QoreX", "wallet signing"],
+  ["MCP", "ask an AI which rollups are safe"],
+  ["QoreScan", "crypto inventory (CBOM)"],
+  ["create-qorechain-dapp", "contract scaffold"],
+  ["L2BEAT", "Stages and the risk rosette, credited"],
 ];
 
+/** The kits and methods this is built on, as a static wrapped list: nothing scrolls on its own, and every item stays readable. */
 export function SourceMarquee() {
   return (
-    <section aria-label="Official sources the rules are read from" className="border-t border-hairline">
-      <div className="mx-auto flex w-full max-w-[1200px] items-center gap-6 border-x border-hairline py-5 pl-5 md:pl-10">
-        <p className="hidden shrink-0 text-[13px] text-muted-foreground md:block">Rules are read from</p>
-        <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <Marquee pauseOnHover className="[--duration:48s] [--gap:0.75rem] p-0">
-            {ITEMS.map(([who, what]) => (
-              <span key={what} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px] whitespace-nowrap">
-                <span className="font-medium">{who}</span>
-                <span className="text-muted-foreground">{what}</span>
-              </span>
-            ))}
-          </Marquee>
-        </div>
+    <section aria-label="QoreChain kits and methods Qorescope is built on" className="border-t border-hairline">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 border-x border-hairline px-5 py-5 md:flex-row md:items-start md:gap-6 md:px-10">
+        <p className="shrink-0 pt-1.5 text-[13px] text-muted-foreground">Built on</p>
+        <ul className="flex flex-wrap gap-2">
+          {ITEMS.map(([who, what], i) => (
+            <li key={what} className={`items-center gap-2 rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px] ${i < 6 ? "inline-flex" : "hidden md:inline-flex"}`}>
+              <span className="font-medium">{who}</span>
+              <span className="text-muted-foreground">{what}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

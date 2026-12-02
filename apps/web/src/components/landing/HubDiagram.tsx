@@ -1,9 +1,9 @@
 "use client";
 
-/* "One sentence, start to finish": what you give (left), what NiryatIQ does (hub), what comes out (right).
+/* "From chain data to a verdict": what Qorescope reads (left), what it does (hub), what comes out (right).
    Curved wires carry the work from one side to the next; the live wire's dashes travel. Four steps, driven from outside. */
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, FileText, Globe2, IndianRupee, Package, Type } from "lucide-react";
+import { Boxes, Check, Fingerprint, Layers, ShieldAlert } from "lucide-react";
 import { Mark } from "@/components/site/Mark";
 import { cn } from "@/lib/utils";
 
@@ -11,28 +11,29 @@ export type Step = 0 | 1 | 2 | 3;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const INPUTS = [
-  { icon: Type, k: "Product", v: "Cotton knitted t-shirts", s: "T-shirts" },
-  { icon: Globe2, k: "Destination", v: "United Kingdom", s: "UK, by sea" },
-  { icon: IndianRupee, k: "Value", v: "₹12,00,000 FOB", s: "₹12 lakh" },
-  { icon: FileText, k: "Documents", v: "Invoice, packing list", s: "2 files" },
+  { icon: Layers, k: "Rollups", v: "Every rollup on testnet", s: "Rollups" },
+  { icon: Boxes, k: "Batches", v: "Every settlement batch", s: "Batches" },
+  { icon: Fingerprint, k: "Anchors", v: "ML-DSA-87 signatures", s: "Anchors" },
+  { icon: ShieldAlert, k: "Challenges", v: "Fraud proofs and slashes", s: "Challenges" },
 ];
 const OUTPUTS = [
-  { k: "Shipping bill", s: "Shipping bill", v: "File on ICEGATE", tag: "REQUIRED", tone: "stamp" },
-  { k: "Proof of origin, CETA", s: "Origin proof", v: "Gets UK duty to 0%", tag: "REQUIRED", tone: "stamp" },
-  { k: "RoSCTL rebate", s: "RoSCTL ₹72,600", v: "₹72,600 to claim", tag: "CLAIM", tone: "good" },
-  { k: "UK import duty", s: "UK duty 12→0%", v: "12% → 0%", tag: "BUYER SAVES", tone: "good" },
+  { k: "Stage and risk rosette", s: "Stage", v: "Stage 0, 1 or 2", tag: "RATED", tone: "stamp" },
+  { k: "Settlement receipt", s: "Receipt", v: "6 of 6 checks", tag: "VERIFIED", tone: "good" },
+  { k: "Signed verdict", s: "Verdict", v: "checked by pqcVerify", tag: "ON CHAIN", tone: "stamp" },
+  { k: "README badge", s: "Badge", v: "Stage 1 · A", tag: "SHAREABLE", tone: "good" },
 ] as const;
+/* Real rollups, anchored batches among the newest 50 as of 2 Dec 2026 (see the live board for today's values). */
 const CANDIDATES = [
-  ["6109.10.00", "T-shirts, knitted, cotton", 98],
-  ["6109.90.90", "T-shirts, other fibres", 41],
-  ["6105.10.90", "Shirts, knitted, cotton", 27],
+  ["wicketgate-pay", "154 of 155 batches anchored", 99],
+  ["bergwacht-1", "5 of 9 batches anchored", 56],
+  ["quill-ledger-1", "0 of 4 batches anchored", 0],
 ] as const;
-const RULES = ["Shipping bill", "RCMC from AEPC", "Proof of origin, CETA", "Fibre-content labels", "GST LUT (RFD-11)"];
+const RULES = ["State validation", "Data availability", "Exit window", "Sequencer failure", "Proposer failure", "Post-quantum settlement"];
 const LINES = [
-  'describe "100% cotton knitted t-shirts" → United Kingdom',
-  "classify → 6109.10.00 · 98% sure · prompt screened",
-  "run 20 rules → 12 documents · 2 schemes · 1 trade deal",
-  "pack ready → every line cited · ₹97,800 to claim",
+  "read chain → rollups, batches, ML-DSA-87 anchors, challenges, withdrawals",
+  "re-check → rebuild each settlement receipt, verify the signature against chain state",
+  "rate → six risks, each green, yellow or red, each with its source",
+  "publish → a verdict signed with ML-DSA-87, checked on chain by pqcVerify",
 ];
 
 const TONE = { stamp: "border-[var(--stamp)] text-[var(--stamp)]", good: "border-[var(--good)] text-[var(--good)]" };
@@ -84,8 +85,8 @@ function Hub({ step, reduce }: { step: Step; reduce: boolean | null }) {
     <div className={cn("flex h-full min-w-0 flex-col border bg-surface transition-colors duration-500", step === 1 || step === 2 ? "border-hairline-strong shadow-[0_1px_0_var(--hairline)]" : "border-hairline")}>
       <div className="flex items-center gap-2 border-b border-hairline px-3 py-2.5">
         <Mark className="size-5" />
-        <span className="text-[14px] font-medium tracking-[-0.01em]">NiryatIQ</span>
-        <span className="ml-auto font-mono text-[11px] text-muted-foreground">{["ready", "AI picks", "20 rules", "pack ready"][step]}</span>
+        <span className="text-[14px] font-medium tracking-[-0.01em]">Qorescope</span>
+        <span className="ml-auto font-mono text-[11px] text-muted-foreground">{["ready", "re-check", "6 risks", "rated"][step]}</span>
       </div>
       <div className="relative min-h-[150px] flex-1 p-3">
         <AnimatePresence mode="wait" initial={false}>
@@ -94,11 +95,11 @@ function Hub({ step, reduce }: { step: Step; reduce: boolean | null }) {
               {[78, 56, 68].map((w, i) => (
                 <span key={i} className="block h-2 rounded-full bg-hairline" style={{ width: `${w}%` }} />
               ))}
-              <p className="mt-1 text-[12px] text-muted-foreground">Waiting for a shipment…</p>
+              <p className="mt-1 text-[12px] text-muted-foreground">Waiting for the next batch…</p>
             </motion.div>
           )}
           {step === 1 && (
-            <motion.ul key="cand" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-1.5">
+            <motion.ul key="cand" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-1.5" aria-label="Anchored share of recent batches">
               {CANDIDATES.map(([code, d, s], i) => (
                 <li key={code} className={cn("grid grid-cols-[auto_1fr] items-center gap-x-2 border px-2 py-1.5", i === 0 ? "border-signal bg-[var(--brand-soft)]" : "border-hairline")}>
                   <span className="font-mono text-[12px]">{code}</span>
@@ -118,7 +119,7 @@ function Hub({ step, reduce }: { step: Step; reduce: boolean | null }) {
                   <span className="truncate">{r}</span>
                 </motion.li>
               ))}
-              <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">+ 15 more rules checked</p>
+              <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">6 risks · 1 stage</p>
             </motion.ul>
           )}
           {step === 3 && (
@@ -128,10 +129,10 @@ function Hub({ step, reduce }: { step: Step; reduce: boolean | null }) {
                   <circle cx="38" cy="38" r="32" fill="none" stroke="var(--hairline-strong)" strokeWidth="4" />
                   <motion.circle cx="38" cy="38" r="32" fill="none" stroke="var(--good)" strokeWidth="4" strokeLinecap="round" strokeDasharray={201} initial={{ strokeDashoffset: 201 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: reduce ? 0 : 1.1, ease: EASE }} />
                 </svg>
-                <span className="absolute inset-0 grid place-items-center font-display text-[24px] text-[var(--good)]">12/12</span>
+                <span className="absolute inset-0 grid place-items-center font-display text-[24px] text-[var(--good)]">6/6</span>
               </div>
-              <p className="text-[12px] text-muted-foreground">documents named</p>
-              <p className="font-display text-[26px] leading-none text-[var(--good)]">₹97,800</p>
+              <p className="text-[12px] text-muted-foreground">receipt checks pass</p>
+              <p className="font-display text-[26px] leading-none text-[var(--good)]">Stage 1</p>
             </motion.div>
           )}
         </AnimatePresence>

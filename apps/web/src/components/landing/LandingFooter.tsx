@@ -29,21 +29,21 @@ export function LandingFooter() {
         <span className="inline-flex items-center gap-2">
           <Mark className="size-4" />
           <span className="size-1.5 rounded-full bg-[#3fd08f]" />
-          Rules as of 30 Nov 2026 · 20 rules · 24 official sources
+          Method m1 · QoreChain testnet, indexed every 10 minutes
         </span>
       }
-      wordmark="paradigm"
+      wordmark="qorescope"
       fontFamily={ff}
       monoFamily={ff}
       height={`${h}px`}
       crop={0}
       palette={dark ? { background: "#0b0b0c", ink: "#ededef", warm: "#3fd08f" } : { background: "#f4f4f5", ink: "#18181b", warm: "#0f7b4b" }}
-      label="NiryatIQ by Team Paradigm"
-      meta="Built for LogiTHON 3.0, problem statement 2. Advisory tool; rules as of 30 Nov 2026, check the source before you file."
+      label="Qorescope"
+      meta="An independent, open-source risk monitor for QoreChain rollups. A published heuristic, not an audit; testnet data. UI shell adapted from our NiryatIQ prototype; components from 21st.dev and Magic UI (MIT)."
       columns={[
-        { title: "Product", links: [{ label: "Check a shipment", href: "/start" }, { label: "What you get", href: "/product" }, { label: "Pricing", href: "/pricing" }] },
-        { title: "Trust", links: [{ label: "Every source we use", href: "/sources" }, { label: "How the AI is kept honest", href: "/trust" }, { label: "Questions", href: "/trust#faq" }] },
-        { title: "Official portals", links: [{ label: "DGFT", href: "https://www.dgft.gov.in/" }, { label: "ICEGATE", href: "https://www.icegate.gov.in/" }, { label: "CBIC", href: "https://www.cbic.gov.in/" }] },
+        { title: "Product", links: [{ label: "Rollup board", href: "/rollups" }, { label: "Verify a receipt", href: "/verify" }, { label: "Signed verdicts", href: "/verdicts" }, { label: "Watchers", href: "/watchers" }] },
+        { title: "Trust", links: [{ label: "How we rate", href: "/method" }, { label: "Limits", href: "/method#limits" }, { label: "Proof on GitHub", href: "https://github.com/Abhishek222983101/qorescope/blob/main/PROOF.md" }, { label: "Threat model", href: "https://github.com/Abhishek222983101/qorescope/blob/main/THREAT_MODEL.md" }] },
+        { title: "Build", links: [{ label: "API, badge and MCP", href: "/developers" }, { label: "Source code", href: "https://github.com/Abhishek222983101/qorescope" }, { label: "QoreChain docs", href: "https://docs.qorechain.io" }, { label: "Explorer", href: "https://dashboard.qorechain.io/explorer" }] },
       ]}
     />
     </div>

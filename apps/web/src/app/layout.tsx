@@ -11,9 +11,15 @@ const display = Instrument_Serif({ subsets: ["latin"], variable: "--font-display
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "NiryatIQ — every document, rule and rupee for your export shipment",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://qorescope.vercel.app"),
+  title: { default: "Qorescope: the independent risk monitor for QoreChain rollups", template: "%s · Qorescope" },
   description:
-    "Tell us what you ship and where. NiryatIQ finds the tariff code and lists every document, compliance rule and export incentive for that shipment, with the official source for each line.",
+    "Every QoreChain rollup, rated on what it actually does on chain. Stages, a six-part risk rating, one-click re-verification of post-quantum settlement receipts, and signed verdicts. Every number links to its source.",
+  openGraph: {
+    title: "Qorescope: the independent risk monitor for QoreChain rollups",
+    description: "On paper the rollups are identical. On chain they are not. See which ones you can trust, and check it yourself.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,10 +1,10 @@
-/** A port-stamp roundel: the product's one graphic mark. */
+/** A scope reticle: a ring, four ticks and a centre point. The product's one graphic mark. */
 export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className}>
-      <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 1.6" />
-      <path d="M8.4 12.3l2.4 2.3 4.8-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 1.6v4.4M12 18v4.4M1.6 12H6M18 12h4.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" />
     </svg>
   );
 }

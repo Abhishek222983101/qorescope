@@ -90,5 +90,17 @@
     "id": "E-19",
     "claim": "Sign-in (QoreX-format message verified against the on-chain key) and watchlist, covered by e2e/watchlist.spec.ts; no transaction",
     "realWallet": false
+  },
+  {
+    "id": "E-20",
+    "claim": "Verdict published through production (Vercel relayer); signature verified on chain",
+    "evmTx": "0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e",
+    "feeTx": "28EFF624B8BF7D17B45CE2E3B2944434AE4B4B7116AA46CA767C9451F49C1614",
+    "block": 11157625,
+    "rollupId": "bront-1",
+    "batch": 69,
+    "verdict": "VALID",
+    "realWallet": false,
+    "transcript": "docs/evidence/transcripts/mcp-production.txt"
   }
 ]

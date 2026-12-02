@@ -16,7 +16,7 @@ As of Wed 2 Dec 2026, about 23:00 IST. **P0 to P6 verified on production (E-14).
 | Redis (Upstash) | ✅ rate limits and a 10-minute receipt cache, in use |
 | Indexer | ✅ real, resumable, every 10 minutes. The workflow now re-queues itself because GitHub had not started the cron (D-23); the cron stays as backup |
 | Rating engine m1 | ✅ real |
-| Pages | ✅ `/`, `/rollups`, `/rollups/[id]` (stars, badge), `/verify` (verdict stepper), `/verdicts`, `/watchers`, `/watchlist`, `/method`, `/developers` (local build) |
+| Pages | ✅ `/`, `/rollups`, `/rollups/[id]` (stars, badge), `/verify` (verdict stepper), `/verdicts`, `/watchers`, `/watchlist`, `/method`, `/developers` |
 | API | ✅ rollups, rollup, batches, history, incidents, watchers, stats, health, receipts GET and POST, verdicts (feed, one, draft, signature, fee), badge, MCP (5 tools), OpenAPI, auth (nonce, verify, logout, me), watchlist (list, put, delete, seen), `/api/internal/revalidate` |
 | Verdict flow | 🟡 **Real**: server, relayer, contract, fee check, on-chain publish (E-16, E-17). **Not yet done with the real QoreX extension**: the test used a stand-in wallet with the publisher's keys, so the extension's actual response shapes are unconfirmed (docs-derived) |
 | Sign-in + watchlist | 🟡 real server and database; tested with the stand-in wallet; real QoreX popup pending |

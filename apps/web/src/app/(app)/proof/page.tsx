@@ -46,7 +46,7 @@ function Card({ e, r }: { e: Evidence; r?: CheckResult }) {
 }
 
 const RUBRIC: { weight: string; criterion: string; where: { label: string; href: string }[]; how: string }[] = [
-  { weight: "25%", criterion: "Works as described", where: [{ label: "Try the judge path", href: "/verify?rollup=bergwacht-1&batch=5" }, { label: "Browser tests", href: `${REPO}/tree/main/apps/web/e2e` }], how: "Open a receipt, watch six checks pass, change one digit, watch it fail. Rate every rollup, publish a verdict, sign in. 34 browser tests run against the deployed site every day." },
+  { weight: "25%", criterion: "Works as described", where: [{ label: "Try the judge path", href: "/verify?rollup=bergwacht-1&batch=5" }, { label: "Browser tests", href: `${REPO}/tree/main/apps/web/e2e` }], how: "Open a receipt, watch six checks pass, change one digit, watch it fail. Rate every rollup, publish a verdict, sign in. more than 40 browser tests run against the deployed site every day." },
   { weight: "25%", criterion: "QoreChain tech used, verified in the repo and on chain", where: [{ label: "Contract on chain", href: "#E-09" }, { label: "Source", href: `${REPO}/blob/main/contracts/src/Attestations.sol` }], how: "RDK receipts and anchors, ML-DSA-87 via pqcVerify and pqcKeyStatus, hybrid transactions through QoreX, EVM windows, QoreSign, SDK, MCP." },
   { weight: "20%", criterion: "Post-quantum correctness and security", where: [{ label: "Threat model", href: `${REPO}/blob/main/docs/THREAT_MODEL.md` }, { label: "Refusals proven", href: "#E-12" }], how: "The contract rebuilds the signed bytes itself, requires proof of possession, refuses replays and tampering, and every refusal has a test. Limits are listed, not hidden." },
   { weight: "15%", criterion: "Originality", where: [{ label: "The method", href: "/method" }, { label: "The board", href: "/rollups" }], how: "An independent, sourced risk rating for rollups, plus signed verdicts anyone can publish and re-check. Not another transaction demo." },
@@ -137,7 +137,7 @@ git clone ${REPO} && cd qorescope && pnpm install && pnpm verify`}</pre>
 
 export default function ProofPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <h1 className="font-display text-[40px] leading-[1] md:text-[52px]">Proof</h1>
       <p className="mt-3 max-w-[66ch] text-[15px] leading-7 text-muted-foreground">
         Every claim Qorescope makes, with the transaction, address or page that proves it. Each on-chain item is read from QoreChain again when this page is built, so a green mark means the chain says so now. We label who signed each one, including the ones our test wallet signed, and the things we could not do are on the{" "}

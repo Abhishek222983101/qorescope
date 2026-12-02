@@ -24,7 +24,7 @@ What Qorescope does not do, does only partly, or cannot know. Listed so nobody h
 - Unknown rollup ids show a "not found" page with HTTP 200 in the UI; the API returns a real 404.
 
 ## Verdicts and wallets
-- The two **published demonstration verdicts** (bront-1 batches 65 and 69) were sent by our **test stand-in wallet** using real keys, not the QoreX extension. The real-extension evidence is the hybrid transfer in E-21 and sign-in.
+- Two of the three **published verdicts** (bront-1 batches 65 and 69) were sent by our **test stand-in wallet** using real keys, not the QoreX extension. The third (batch 66, E-27 and E-28) was signed and paid with the **real QoreX extension**, as were the hybrid transfer in E-21 and sign-in.
 - A QoreX account must have a **post-quantum key registered with proof of possession**. A brand-new account gets one with its first transaction. The owner's original wallet was registered before proof of possession existed (Q-12), so the strict contract refuses it; the app says so before charging anything.
 - Publishing costs **0.25 QOR**. Publishing pauses (and says so before you pay) when the publisher's balance is low or the daily cap of 40 is reached.
 - The relayer's EVM window allows 100 transactions per window and is renewed automatically; the relayer's own EVM transaction is classical, but it only carries an ML-DSA-signed payload.

@@ -80,7 +80,7 @@ async function Detail({ id }: { id: string }) {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <header className="flex flex-col gap-8 md:flex-row md:items-center">
         <Rosette levels={levels} stage={d.stage} size={168} />
         <div className="min-w-0">

@@ -22,7 +22,7 @@ async function Panel() {
 
 export default function VerifyPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <h1 className="font-display text-[40px] leading-[1] md:text-[52px]">Verify a receipt</h1>
       <p className="mt-3 max-w-[64ch] text-[15px] leading-7 text-muted-foreground">
         Every anchored batch has a settlement receipt: a post-quantum (ML-DSA-87) signature over the rollup&apos;s state. Pick a batch and Qorescope rebuilds the receipt from chain state and checks it six ways. Then change one digit and watch the chain refuse it.

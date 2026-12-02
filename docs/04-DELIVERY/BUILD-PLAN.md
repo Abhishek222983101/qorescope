@@ -164,7 +164,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
   - a cold verify takes < 6 s on Vercel.
   - **E-13** = screenshots + the API JSON.
 
-## P7: Verdict flow with QoreX (80 min) 🟡 built and tested with a stand-in wallet E-16 E-17; real-QoreX run (P7.4) waits for the owner
+## P7: Verdict flow with QoreX (80 min) ✅ E-16 E-17 E-20 (test wallet) and **E-27 E-28 (real QoreX, 3 Dec)**
 - **P7.0 Spike S3:**
   1. Load the page with QoreX on testnet and call `enable`, `getKey`, `signArbitrary` (owner approves).
   2. Log the exact response shapes (never log secrets; signatures are public).

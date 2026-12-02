@@ -1,10 +1,65 @@
 [
-  { "id": "E-21", "kind": "cosmosTx", "hash": "9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B", "hybrid": true, "what": "real QoreX transaction: the chain verified both signatures" },
-  { "id": "E-07", "kind": "pqcAccount", "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7", "proven": true, "what": "publisher ML-DSA-87 key registered with proof of possession" },
-  { "id": "E-08", "kind": "cosmosTx", "hash": "0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5", "what": "publisher ML-KEM-1024 key registered" },
-  { "id": "E-09", "kind": "contract", "address": "0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798", "what": "Attestations deployed, code contains both precompile addresses" },
-  { "id": "E-12", "kind": "evmTx", "hash": "0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82", "what": "post-quantum signature verified on chain" },
-  { "id": "E-11", "kind": "cosmosTx", "hash": "8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063", "what": "EVM window scoped to the contract" },
-  { "id": "E-17", "kind": "evmTx", "hash": "0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b", "what": "verdict published (test wallet)" },
-  { "id": "E-20", "kind": "evmTx", "hash": "0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e", "what": "verdict published through production (test wallet)" }
+  {
+    "id": "E-27",
+    "kind": "cosmosTx",
+    "hash": "3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830",
+    "hybrid": true,
+    "what": "REAL QoreX extension: hybrid-signed 0.25 QOR fee for a verdict, both signatures verified by the chain"
+  },
+  {
+    "id": "E-28",
+    "kind": "evmTx",
+    "hash": "0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3",
+    "what": "REAL QoreX verdict published on chain (signature checked by pqcVerify)"
+  },
+  {
+    "id": "E-21",
+    "kind": "cosmosTx",
+    "hash": "9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B",
+    "hybrid": true,
+    "what": "real QoreX transaction: the chain verified both signatures"
+  },
+  {
+    "id": "E-07",
+    "kind": "pqcAccount",
+    "address": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "proven": true,
+    "what": "publisher ML-DSA-87 key registered with proof of possession"
+  },
+  {
+    "id": "E-08",
+    "kind": "cosmosTx",
+    "hash": "0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5",
+    "what": "publisher ML-KEM-1024 key registered"
+  },
+  {
+    "id": "E-09",
+    "kind": "contract",
+    "address": "0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798",
+    "what": "Attestations deployed, code contains both precompile addresses"
+  },
+  {
+    "id": "E-12",
+    "kind": "evmTx",
+    "hash": "0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82",
+    "what": "post-quantum signature verified on chain"
+  },
+  {
+    "id": "E-11",
+    "kind": "cosmosTx",
+    "hash": "8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063",
+    "what": "EVM window scoped to the contract"
+  },
+  {
+    "id": "E-17",
+    "kind": "evmTx",
+    "hash": "0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b",
+    "what": "verdict published (test wallet)"
+  },
+  {
+    "id": "E-20",
+    "kind": "evmTx",
+    "hash": "0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e",
+    "what": "verdict published through production (test wallet)"
+  }
 ]

@@ -40,7 +40,8 @@ flowchart LR
 | Requirement | How Qorescope meets it | Proof |
 |---|---|---|
 | The app connects QoreX itself | `Connect QoreX` in the header; sign-in, verdicts and payments all go through `window.qorex.native` | [`apps/web/src/lib/qorex.ts`](apps/web/src/lib/qorex.ts) |
-| A hybrid-signed (secp256k1 + ML-DSA-87) transaction sent through QoreX, verified on chain | A transfer from a real QoreX wallet; the chain emitted `pqc_hybrid_verify` = `verified` | E-21: [tx `9A49CFBF…EF9B`](https://dashboard.qorechain.io/explorer/tx/9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B) |
+| A hybrid-signed (secp256k1 + ML-DSA-87) transaction sent through QoreX, verified on chain | A transfer and a verdict fee from real QoreX wallets; the chain emitted `pqc_hybrid_verify` = `verified` | E-21: [tx `9A49CFBF…EF9B`](https://dashboard.qorechain.io/explorer/tx/9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B); E-27: [fee tx `3D7408CC…0830`](https://dashboard.qorechain.io/explorer/tx/3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830) |
+| A post-quantum verdict from a real QoreX wallet, verified by the contract | signed in QoreX, paid, then `Attestations.publish` ran `pqcVerify` | E-28: [verdict tx `0xec5ac1a6…96c3`](https://dashboard.qorechain.io/explorer/tx/0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3) |
 | Post-quantum signature checked on chain | `Attestations` calls `pqcKeyStatus` and `pqcVerify`; rebuilds the signed bytes itself; refuses tampering, replays, expiry and unproven keys | [contract `0xb3ea…4798`](https://dashboard.qorechain.io/explorer/tx/0xfaf139236e65c7c2ecf9c719760282afaabfd8e154cabe922f6d72ddadf676c1), 27 Foundry tests, E-09, E-12 |
 
 Every item, with who signed it (real QoreX, our test wallet with real keys, or our service), is on [`/proof`](https://qorescope.vercel.app/proof) and in [`docs/PROOF.md`](docs/PROOF.md).

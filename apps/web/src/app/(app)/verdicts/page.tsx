@@ -37,7 +37,7 @@ async function Feed() {
 
 export default function VerdictsPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <h1 className="font-display text-[40px] leading-[1] md:text-[52px]">Signed verdicts</h1>
       <p className="mt-3 max-w-[62ch] text-[15px] leading-7 text-muted-foreground">
         Each row is someone&apos;s claim about a rollup batch (VALID or INVALID), signed with their ML-DSA-87 key in QoreX. The Attestations contract checked the signature on chain with <span className="font-mono text-[13px]">pqcVerify</span> before recording it. The contract proves who signed, not that the claim is true: use Re-check to rebuild the receipt yourself.

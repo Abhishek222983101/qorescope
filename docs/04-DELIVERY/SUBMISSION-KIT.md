@@ -16,7 +16,9 @@ Deadline: **Thu 3 Dec 05:29 IST** (2 Dec 23:59 UTC). Nothing here has been submi
 | Proof page (start here) | https://qorescope.vercel.app/proof |
 | Contract (EVM, testnet) | `0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798` |
 | Real QoreX hybrid transaction (E-21) | https://dashboard.qorechain.io/explorer/tx/9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B |
-| Verdict published on chain (test wallet, E-20) | https://dashboard.qorechain.io/explorer/tx/0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e |
+| **Verdict published with the real QoreX extension (E-28)** | https://dashboard.qorechain.io/explorer/tx/0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3 |
+| Its hybrid-signed fee (E-27) | https://dashboard.qorechain.io/explorer/tx/3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830 |
+| Verdict published by our test wallet (E-20) | https://dashboard.qorechain.io/explorer/tx/0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e |
 | API / OpenAPI / MCP | https://qorescope.vercel.app/developers · /api/openapi.json · /api/mcp |
 
 **Addresses to list on the page** (public, testnet): publisher and relayer `qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7`; owner's QoreX wallet (sent the hybrid transaction) `qor1z226adyst9knn3llm53jvk6f0kwhn5tmfkhvuh`; QoreX account used to sign in `qor12wdah9zyzl96u4fy6zz44zpnatsangmktst9j7`.
@@ -30,7 +32,7 @@ On paper, QoreChain's rollups are identical. On chain they behave very different
 
 **How it's made:** TypeScript monorepo (pnpm): Next.js 16 web app and API on Vercel; an indexer in GitHub Actions filling Postgres (Neon); a rating engine with published rules; `@qorechain/rdk` for receipts and independent re-execution; a Solidity contract (Foundry, 27 tests) that rebuilds the signed bytes itself and calls the `pqcKeyStatus` and `pqcVerify` precompiles; QoreX for connecting, signing and hybrid transactions; an MCP server, OpenAPI document and README badges. 96 web, 160 core, 12 database and 27 contract tests, plus 40 browser tests that also run daily against the deployed site.
 
-**What is real and what is not** (put this on the page, it earns trust): the two published demonstration verdicts were sent by our automated test wallet using real keys; the real-extension evidence is the hybrid transfer (E-21), sign-in and the watchlist. Re-execution covers rollups of up to 100 batches whose data the chain still holds; older or larger ones say "can't replay" and why.
+**What is real and what is not** (put this on the page, it earns trust): one verdict was signed and paid with the real QoreX extension (E-27, E-28), as were the hybrid transfer (E-21), sign-in and the Telegram link; two earlier demonstration verdicts were sent by our automated test wallet using real keys. Re-execution covers rollups of up to 100 batches whose data the chain still holds; older or larger ones say "can't replay" and why.
 
 ## 3. Video (about 2 minutes, screen recording, narrate calmly)
 | Time | Do | Say |
@@ -52,6 +54,6 @@ Do not click "Withdraw" anywhere on other projects' pages and do not show seed p
 - [ ] Repository is public, MIT, README renders, no secrets (CI checks the bundle; run `git grep -i mnemonic` if unsure).
 - [ ] https://qorescope.vercel.app/proof shows all on-chain claims green.
 - [ ] `/health` is ok (data fresh): https://qorescope.vercel.app/api/health
-- [ ] One real verdict published through the QoreX extension (optional but strong): the verdict form has a button to register the account's key first.
+- [x] One real verdict published through the QoreX extension (E-27, E-28).
 - [ ] Project page: links, addresses, About, How it's made, video, cover filled in; the tick list matches reality (do not tick what you cannot show).
 - [ ] Submitted before 05:29 IST; screenshot of the confirmation.

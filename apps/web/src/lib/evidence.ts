@@ -38,6 +38,24 @@ export const GROUPS: Record<Group, { title: string; blurb: string }> = {
 
 export const EVIDENCE: Evidence[] = [
   {
+    id: "E-27",
+    group: "track",
+    title: "The fee for a verdict was paid with the real QoreX extension, in a hybrid transaction the chain verified",
+    detail: "bront-1 batch 66, VALID. In QoreX the owner registered the account's post-quantum key, signed the verdict text with ML-DSA-87, and paid the 0.25 QOR fee. The chain emitted pqc_hybrid_verify = verified for it. No test wallet is involved in this one.",
+    actor: "qorex",
+    check: { kind: "cosmosTx", hash: "3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830", hybrid: true },
+    links: [tx("fee tx (hybrid, QoreX)", "3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830"), { label: "verdict feed", href: "/verdicts" }],
+  },
+  {
+    id: "E-28",
+    group: "track",
+    title: "The Attestations contract verified that QoreX signature on chain and recorded the verdict",
+    detail: "The relayer called publish; the contract rebuilt the signed bytes, read the signer's key with pqcKeyStatus, checked the ML-DSA-87 signature with pqcVerify, and only then recorded bront-1 batch 66 as VALID for the owner's QoreX account.",
+    actor: "qorex",
+    check: { kind: "evmTx", hash: "0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3" },
+    links: [tx("verdict contract call (EVM)", "0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3"), { label: "contract source", href: gh("contracts/src/Attestations.sol") }],
+  },
+  {
     id: "E-21",
     group: "track",
     title: "A real QoreX transaction was hybrid-signed and the chain verified both signatures",
@@ -102,7 +120,7 @@ export const EVIDENCE: Evidence[] = [
   {
     id: "E-17",
     group: "chain",
-    title: "A verdict goes from browser to chain: signature checked, fee paid, contract verifies",
+    title: "A verdict goes from browser to chain: signature checked, fee paid, contract verifies (test wallet)",
     detail: "bront-1 batch 65, VALID. Sent by our test stand-in wallet with real keys (not the extension), so the fee payment below is a hybrid transaction signed by the same code QoreX uses.",
     actor: "test-wallet",
     check: { kind: "evmTx", hash: "0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b" },
@@ -145,7 +163,7 @@ export const EVIDENCE: Evidence[] = [
     id: "E-14",
     group: "quality",
     title: "The deployed site passes the browser suite every day",
-    detail: "34 browser tests against production, run daily in CI; axe reports no serious or critical accessibility problems on every page in light and dark, desktop and phone.",
+    detail: "more than 40 browser tests against production, run daily in CI; axe reports no serious or critical accessibility problems on every page in light and dark, desktop and phone.",
     actor: "none",
     links: [{ label: "workflow", href: gh(".github/workflows/e2e-production.yml") }, { label: "tests", href: gh("apps/web/e2e") }],
   },

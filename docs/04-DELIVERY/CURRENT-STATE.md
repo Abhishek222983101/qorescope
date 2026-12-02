@@ -6,7 +6,7 @@ last_updated: 2026-12-02
 
 # CURRENT-STATE (what is real, fixture, mocked or broken)
 
-As of Thu 3 Dec 2026, about 01:00 IST. **P0 to P9 are deployed and verified on production (E-14, E-20).** Real QoreX evidence: a hybrid transaction the chain verified (E-21) and sign-in plus watchlist (E-22). Still owed by the owner: one real verdict published through the QoreX extension (P7.4).
+As of Thu 3 Dec 2026, about 01:00 IST. **P0 to P9 are deployed and verified on production (E-14, E-20).** Real QoreX evidence: a hybrid transaction the chain verified (E-21) and sign-in plus watchlist (E-22). **A real verdict signed and paid with the QoreX extension is published on chain (E-27, E-28).** Nothing is owed by the owner except the video and the project-page submission.
 
 | Area | State |
 |---|---|

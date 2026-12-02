@@ -24,7 +24,7 @@ async function Board() {
 
 export default function RollupsPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <h1 className="font-display text-[40px] leading-[1] md:text-[52px]">Rollups</h1>
       <p className="mt-3 max-w-[62ch] text-[15px] leading-7 text-muted-foreground">
         Every rollup on QoreChain testnet, ranked by stage. The flower shows six risks at a glance: green is fine, yellow is untested or partial, red is a risk. Open any rollup to see why, with the source for every value.{" "}

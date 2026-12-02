@@ -75,7 +75,7 @@ async function Content() {
 
 export default function WatchersPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 md:px-8 md:py-10">
+    <div className="w-full max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       <h1 className="font-display text-[40px] leading-[1] md:text-[52px]">Watchers</h1>
       <p className="mt-3 max-w-[62ch] text-[15px] leading-7 text-muted-foreground">Optimistic rollups are only safe if someone checks them. These accounts did, and the chain agreed.</p>
       <div className="mt-8">

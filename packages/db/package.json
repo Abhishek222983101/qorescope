@@ -1,0 +1,25 @@
+{
+  "name": "@qorescope/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run --reporter=dot --passWithNoTests",
+    "typecheck": "tsc --noEmit -p .",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "drizzle-kit": "^0.31.11"
+  }
+}

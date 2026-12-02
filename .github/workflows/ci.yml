@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: pnpm install --frozen-lockfile
+      - name: Contracts deps
+        run: cd contracts && forge install foundry-rs/forge-std --no-git
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Build web
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://qorescope.vercel.app
+      - name: No secrets in the client bundle
+        run: |
+          if grep -rIlE 'PUBLISHER_MNEMONIC|AGENT_MNEMONIC|SESSION_SECRET|CRON_SECRET|BEGIN (RSA |EC )?PRIVATE KEY' apps/web/.next/static; then
+            echo "secret name found in client bundle"; exit 1
+          fi
+          echo "client bundle clean"

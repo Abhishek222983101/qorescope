@@ -1,0 +1,25 @@
+{
+  "name": "qorescope",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @qorescope/web dev",
+    "build": "pnpm --filter @qorescope/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @qorescope/web lint",
+    "test": "pnpm -r test",
+    "index": "pnpm --filter @qorescope/worker index",
+    "verify": "pnpm --filter @qorescope/worker verify",
+    "db:generate": "pnpm --filter @qorescope/db generate",
+    "db:migrate": "pnpm --filter @qorescope/db migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

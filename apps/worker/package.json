@@ -1,0 +1,19 @@
+{
+  "name": "@qorescope/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "index": "tsx src/index.ts",
+    "backfill": "tsx src/index.ts --backfill",
+    "record-fixtures": "tsx src/record-fixtures.ts",
+    "verify": "tsx src/verify.ts",
+    "test": "vitest run --reporter=dot --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@qorechain/rdk": "0.9.0",
+    "@qorescope/core": "workspace:*",
+    "@qorescope/db": "workspace:*"
+  }
+}

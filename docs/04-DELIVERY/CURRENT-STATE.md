@@ -13,7 +13,7 @@ As of Wed 2 Dec 2026, about 18:00 IST. Docs done; build not started.
 | Repo | ✅ github.com/Abhishek222983101/qorescope, context kit committed |
 | Vercel | ✅ project `qorescope` created and linked (no deploy yet) |
 | Neon | ✅ project `qorescope` (`damp-bird-11185148`), connection strings in `.env`; no schema yet |
-| Upstash | ⬜ blocked on H-1 (owner accepts terms once) |
+| Upstash | ✅ `qorescope-redis` (free) connected; env `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_URL`, `REDIS_URL` in Vercel + `.env.local` |
 | Publisher account | ✅ created, 100 QOR (`FA077777…`); ⬜ PQC key not registered |
 | Owner wallet | ✅ PQC key registered (`pqcKeyStatus` = registered, alg 1) |
 | Contract | ⬜ |

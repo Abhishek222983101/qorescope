@@ -18,4 +18,4 @@ last_updated: 2026-12-02
 | Q-08 | Is the owner's QoreX extension account the same as dashboard wallet `qor1z226…`? | P7.0 | the owner opens QoreX; compare addresses |
 | Q-09 | `@qorechain/mcp` `createHttpHandler` usable for custom tools? | P8.3 | read d.ts; else MCP SDK |
 | Q-10 | What turns the "RDK rollup" feature Verified | — | not claimed unless the agent deposit (P10) happens |
-| Q-11 | Upstash env var names after install (`KV_REST_API_*` vs `UPSTASH_REDIS_REST_*`) | P1.7 | `vercel env pull` |
+| Q-11 | ✅ closed: names are `KV_REST_API_URL`, `KV_REST_API_TOKEN` (+ `KV_URL`, `REDIS_URL`, `KV_REST_API_READ_ONLY_TOKEN`) | — | — |

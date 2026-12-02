@@ -43,7 +43,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done (with evidence `E-xx`) �
 ## 3. Human tasks (Abhishek); the agent asks only for these
 | H | When | Task | Status |
 |---|---|---|---|
-| H-1 | before P1 deploy | Accept the Upstash terms once: open https://vercel.com/abhishek-s-projects-c6c0ff0c/~/integrations/accept-terms/upstash?source=cli → Accept. The agent then runs the install | ⬜ |
+| H-1 | before P1 deploy | Accept the Upstash terms once: open https://vercel.com/abhishek-s-projects-c6c0ff0c/~/integrations/accept-terms/upstash?source=cli → Accept. The agent then runs the install | ✅ 2 Dec |
 | H-2 | by 23:00 | build.qorechain.io → My space → New project: title Qorescope, category Quantum Pass, tick AI-Native + Quantum Campus + Regional India, repo URL, addresses from CANON §3; install the QoreChain Build GitHub App on the repo | ⬜ |
 | H-3 | P7 | In QoreX (testnet, account `qor1z226…fkhvuh`): approve one **Sign** popup and one **Approve transaction** popup (0.25 QOR fee) | ⬜ |
 | H-4 | P12 | Record or approve the video; upload the cover; press Check again | ⬜ |

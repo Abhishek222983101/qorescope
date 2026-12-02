@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+out/
+.env
+.env.*
+!.env.example
+.secrets/
+.vercel/
+.claude/state/
+.claude/settings.local.json
+docs/screens/tmp/
+graft/
+*.log

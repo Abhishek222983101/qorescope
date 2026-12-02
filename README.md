@@ -1,5 +1,7 @@
 # Qorescope
 
+![Qorescope](docs/cover.png)
+
 **The independent risk monitor for QoreChain rollups.** It reads every rollup's batches, ML-DSA-87 anchors, fraud challenges and withdrawals straight from the chain, rates each one (an L2BEAT-style stage and a six-part risk rating, every number linked to its source), lets anyone re-verify a batch's post-quantum settlement receipt in one click, and lets people publish a **verdict signed with ML-DSA-87 in QoreX** that our contract checks on chain with `pqcVerify`.
 
 Built for **Build Before Q-Day: the QoreChain Developer Fest**, track **Quantum Pass**. Project page: <https://build.qorechain.io/p/qorescope> · Live: <https://qorescope.vercel.app> · Licence: MIT.

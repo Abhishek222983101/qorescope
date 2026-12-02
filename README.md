@@ -15,11 +15,15 @@
 | | |
 |---|---|
 | 🌐 **Live app** | https://qorescope.vercel.app |
-| 🎬 **Demo video (2:46)** | on the project page: https://build.qorechain.io/p/qorescope |
+| 🎬 **Demo video (2:46)** | https://youtu.be/-1CQ2PhdwBE |
 | ✅ **Proof, checked live** | https://qorescope.vercel.app/proof |
 | 📜 **Attestations contract** | `0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798` (qorechain-diana EVM) |
 | 🔐 **Real QoreX verdict on chain** | [fee tx](https://dashboard.qorechain.io/explorer/tx/3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830) · [verdict tx](https://dashboard.qorechain.io/explorer/tx/0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3) |
 | 🤖 **For AI agents** | [`llms.txt`](llms.txt) · [OpenAPI](https://qorescope.vercel.app/api/openapi.json) · MCP at `https://qorescope.vercel.app/api/mcp` |
+
+## 🎬 Watch the demo (2:46)
+
+<a href="https://youtu.be/-1CQ2PhdwBE"><img src="https://img.youtube.com/vi/-1CQ2PhdwBE/maxresdefault.jpg" alt="Watch the Qorescope demo on YouTube (2:46)" width="88%"></a>
 
 ---
 

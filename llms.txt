@@ -6,7 +6,8 @@ Qorescope reads every QoreChain rollup from the chain, rates each one (stage, gr
 ## Links
 - Live app: https://qorescope.vercel.app
 - Proof, checked live against the chain: https://qorescope.vercel.app/proof
-- Project page and demo video: https://build.qorechain.io/p/qorescope
+- Demo video (2:46): https://youtu.be/-1CQ2PhdwBE
+- Project page: https://build.qorechain.io/p/qorescope
 - OpenAPI: https://qorescope.vercel.app/api/openapi.json
 - MCP (Streamable HTTP): https://qorescope.vercel.app/api/mcp
 - Atom feed: https://qorescope.vercel.app/api/v1/feed

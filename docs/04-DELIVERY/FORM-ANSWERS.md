@@ -42,7 +42,7 @@ Proof. Run pnpm verify on a fresh clone with no keys and it rechecks every claim
 https://github.com/Abhishek222983101/qorescope
 
 ## Video
-(the YouTube link, after the render)
+https://youtu.be/-1CQ2PhdwBE
 
 ## Demo
 https://qorescope.vercel.app

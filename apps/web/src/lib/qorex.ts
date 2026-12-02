@@ -60,3 +60,16 @@ export async function payFee(p: { from: string; to: string; uqor: string; memo: 
   if (res.code !== 0) throw new Error(`The payment was not accepted by the chain (code ${res.code}).`);
   return { txHash: res.txHash, code: res.code, shield: res.shield };
 }
+
+/**
+ * Registers the account's post-quantum key. A QoreX account's key is registered by its first transaction, so a tiny transfer
+ * to itself is enough (0.01 QOR, which stays in the account; only the network fee is spent). QoreX shows it and asks first.
+ */
+export async function registerKeyTx(address: string): Promise<{ txHash: string }> {
+  const n = native();
+  if (!n || !can("signAndBroadcast") || !n.signAndBroadcast) throw new Error("This version of QoreX cannot send transactions from a website. Update the extension and try again.");
+  const value = MsgSend.encode(MsgSend.fromPartial({ fromAddress: address, toAddress: address, amount: [{ denom: "uqor", amount: "10000" }] })).finish();
+  const res = await n.signAndBroadcast({ chainId: CHAIN_ID, messages: [{ typeUrl: "/cosmos.bank.v1beta1.MsgSend", value }], memo: "qorescope:register-key", gasLimit: 400_000 });
+  if (res.code !== 0) throw new Error(`The transaction was not accepted by the chain (code ${res.code}).`);
+  return { txHash: res.txHash };
+}

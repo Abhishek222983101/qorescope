@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, Code2, LayoutGrid, Menu, Radar, ScrollText, Star, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Code2, BadgeCheck, LayoutGrid, Menu, Radar, ScrollText, Star, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -33,6 +33,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
   {
     label: "Reference",
     items: [
+      { href: "/proof", label: "Proof", icon: BadgeCheck },
       { href: "/method", label: "Method", icon: BookOpen },
       { href: "/developers", label: "Developers", icon: Code2 },
     ],
@@ -45,6 +46,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/verify/, "Verify a receipt"],
   [/^\/verdicts/, "Signed verdicts"],
   [/^\/watchers/, "Watchers"],
+  [/^\/proof/, "Proof"],
   [/^\/watchlist/, "My watchlist"],
 ];
 

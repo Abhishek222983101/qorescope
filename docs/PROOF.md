@@ -1,0 +1,50 @@
+# Proof
+
+Every claim Qorescope makes, with the transaction or page that proves it. **Generated** by `node scripts/proof.mjs` from `docs/evidence/INDEX.md`; do not edit by hand.
+
+The live version, re-read from the chain as the page loads, is <https://qorescope.vercel.app/proof>. To re-check from a terminal with no keys: `pnpm verify --site https://qorescope.vercel.app`.
+
+Who signed what: **E-21 and sign-in use the real QoreX extension.** E-12 and the publisher registrations are our service. E-16, E-17 and E-20 were sent by our automated test stand-in wallet, which uses real keys and the same libraries but is not the extension.
+
+## What `pnpm verify` re-checks on chain
+
+| Id | Kind | Reference | What |
+|---|---|---|---|
+| E-21 | cosmosTx | [9A49CFBF99…](https://dashboard.qorechain.io/explorer/tx/9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B) | real QoreX transaction: the chain verified both signatures |
+| E-07 | pqcAccount | `qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7` | publisher ML-DSA-87 key registered with proof of possession |
+| E-08 | cosmosTx | [0C2A793E34…](https://dashboard.qorechain.io/explorer/tx/0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5) | publisher ML-KEM-1024 key registered |
+| E-09 | contract | `0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798` | Attestations deployed, code contains both precompile addresses |
+| E-12 | evmTx | [0x363beed7…](https://dashboard.qorechain.io/explorer/tx/0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82) | post-quantum signature verified on chain |
+| E-11 | cosmosTx | [8CEC735075…](https://dashboard.qorechain.io/explorer/tx/8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063) | EVM window scoped to the contract |
+| E-17 | evmTx | [0x93f17f96…](https://dashboard.qorechain.io/explorer/tx/0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b) | verdict published (test wallet) |
+| E-20 | evmTx | [0x365e3765…](https://dashboard.qorechain.io/explorer/tx/0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e) | verdict published through production (test wallet) |
+
+## Every claim (E-xx)
+
+| E | Claim | Evidence | Date |
+|---|---|---|---|
+| E-01 | The app deploys and serves | https://qorescope.vercel.app returns 200 (Vercel project `qorescope`, root `apps/web`); CI green on every push | 2 Dec |
+| E-02 | The indexer holds the chain's rollup activity | Neon `qorescope`: 27 rollups, 4,589 batches, 4,638 submissions, 50 incidents, 539 withdrawals, 503 deposits, 26 anchors, 26 valid receipts, 12 watchers (backfill from block 0 took 230 s; an incremental run 58 s with 74 requests) | 2 Dec |
+| E-03 | The indexer runs on a schedule in CI | GitHub Actions `indexer` workflow, run 46882713645 (workflow_dispatch) succeeded in 39 s; cron `*/10 * * * *` | 2 Dec |
+| E-04 | Ratings spread across stages and match known behaviour | `current_ratings`: 14 Stage 0, 10 Stage 1, 2 Stage 2, 1 under review. bergwacht-1 pq yellow (5 of 9 anchored); quill-ledger-1 pq red (never anchored); augury-oracle under review (no batch); stopped zk rollups capped at D. 104 unit and live-data tests | 2 Dec |
+| E-05 | The landing, method and developers pages meet the quality bar | `docs/screens/p3/*` (light and dark, 1280 and 390 px); axe 0 serious/critical on 16 route/theme/width combinations; Impeccable detect clean on all three pages | 2 Dec |
+| E-R1 | Two reference receipts verify 6 of 6 against live chain state | RDK 0.9.0: bergwacht-1 batch 5 and wicketgate-pay batch 1, recorded in `packages/core/fixtures/receipt-*.json` | 2 Dec |
+| E-06 | The board and rollup pages read the database and carry sources | `/rollups` (27 rollups, sortable, filterable, search, cards on phones) and `/rollups/{id}` (rosette, funds-at-risk, six petal panels with sources, stage checklist, liveness chart, fraud record, paginated batches); read API under `/api/v1/*` with RFC 9457 errors and Upstash rate limits; 44 web tests; axe 0 serious on 32 route/theme/width combinations; Impeccable clean | 2 Dec |
+| E-07 | The publisher's ML-DSA-87 key is registered with proof of possession | tx `CA51DFD19AE4788BEC068595F0BE6B167847355EB6550C7F0D32249EAB38E6FE`; the account then reads `possession_proven: true` (REST and the `pqcKeyStatus` precompile) | 2 Dec |
+| E-08 | The publisher's ML-KEM-1024 key is registered | tx `0C2A793E3443F1AA30287D2B0A9AD0B2E9867087C99A0AB1D54519F2C6ECA6F5` | 2 Dec |
+| E-09 | Attestations is deployed and carries the precompile addresses | `0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798`, block 11,149,628, deploy tx `0xfaf139236e65c7c2ecf9c719760282afaabfd8e154cabe922f6d72ddadf676c1`; runtime code (5,797 bytes) contains `…0a01` and `…0a02`; 27 Foundry tests (24 ours) | 2 Dec |
+| E-10 | Unscoped EVM window (to deploy) | tx `A5D732697F69CEF710DEE27BC2917613C11DC64E3E4F5DE082CAE1440DCE3EC7` | 2 Dec |
+| E-11 | EVM window scoped to the contract | tx `8CEC735075DC3DC8DC898B6FA32FC441C5C9446969CE93DAA0F871CE42695063` (allowed target = the contract, 100 txs, 17,280 blocks) | 2 Dec |
+| E-12 | A real post-quantum signature is verified on chain | publisher signed a VALID verdict about bergwacht-1 batch 5 with its ML-DSA-87 key; the contract's `textOf` equalled the TypeScript text; `publish` succeeded (EVM tx `0x363beed7740ffec14141b8a5bcaf5ead2ccdd4020f087266b7640c8d03e11c82`, block 11,149,687, gas 408,135); one flipped signature byte, a changed batch and a flipped verdict were each refused `BadSignature`, a wrong nonce `BadNonce`, a second verdict for the batch `AlreadyPublished`. Check: `cast receipt 0x363b… --rpc-url https://evm-testnet.qore.host` | 2 Dec |
+| E-13 | Receipt verification and tamper work through the product | `docs/evidence/receipts/`: bergwacht-1 batch 5 and wicketgate-pay batch 1 verify 6 of 6; the same receipt with one digit of the state root changed fails 5 of 6 with the chain's own reason; 15 browser tests cover the judge path, errors and phones; screenshots in `docs/screens/p6/` | 2 Dec |
+| E-14 | The deployed site works, not just a local build | After a production-only crash (ESM dependency, D-26) was fixed, the full browser suite passes against https://qorescope.vercel.app (17 of 17); cold live receipt checks from Vercel take 1.5 to 2.8 s; a tampered receipt fails 5 of 6 checks there; `.github/workflows/e2e-production.yml` repeats this daily | 2 Dec |
+| E-15 | The posted-data archive is complete | 50,459 inbox posts across 27 rollups; the only sequence gaps equal the deposit counts (setoff-1 69 vs 68 deposits, wicketgate-pay 359 vs 359), because deposits share the inbox numbering | 2 Dec |
+| E-16 | A hybrid-signed (secp256k1 + ML-DSA-87) payment that carries the verdict's memo is accepted by the server as the fee | fee tx `DE14D7449D503EE24718A3EC2A7D6C7A84B825DBB900008D226D3C807D2947F3` (0.25 QOR to the publisher, memo `qorescope:v1:<draft id>`). **Sent by the test stand-in wallet (`apps/web/e2e/support/fake-qorex.ts`) using real keys, not by the QoreX extension.** The real-QoreX run is pending the owner (P7.4). | 2 Dec |
+| E-17 | A verdict flows UI → API → relayer → contract and is verified on chain | bront-1 batch 65, VALID, EVM block 11,155,293, publish tx `0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b`; the signature was checked against the on-chain key before payment and again by `pqcVerify` in the contract. Same stand-in wallet caveat as E-16. | 2 Dec |
+| E-18 | The MCP server lists five tools and answers over Streamable HTTP | `docs/evidence/transcripts/mcp-local.txt` (official MCP client: tools/list, five tool calls and one clean error). Production transcript added after deploy. | 2 Dec |
+| E-19 | Sign-in with a QoreX-format message and the watchlist work | Playwright `e2e/watchlist.spec.ts`: sign-in verified against the on-chain key, single-use nonce (replay refused), forged cookie refused, cross-site writes refused, two rollups kept across reload, changed-since-last-visit banner. No transaction is involved, so there is no tx hash. Real-wallet run pending the owner. | 2 Dec |
+| E-20 | The verdict flow works on production, with the relayer running on Vercel | bront-1 batch 69, VALID, EVM block 11,157,625, publish tx `0x365e37655ed1b4c8d0298e5f1b416822e1a2e47cddd17900a33bef82a912cf6e`, fee tx `28EFF624B8BF7D17B45CE2E3B2944434AE4B4B7116AA46CA767C9451F49C1614`. Stand-in wallet (publisher keys), as E-16. Full browser suite also passes against https://qorescope.vercel.app (30 tests plus the 4 chain tests); MCP transcript `docs/evidence/transcripts/mcp-production.txt`. | 2 Dec |
+| E-21 | **A real QoreX transaction was hybrid-signed and the chain verified both signatures** (the Quantum Pass requirement) | tx `9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B`, block 11,162,173: 3 QOR from the owner's QoreX wallet to the QoreX account used to sign in; events `pqc_verify` (hybrid_mode required, dilithium5) and `pqc_hybrid_verify` status `verified`. Checked live by `/proof` and `pnpm verify`. | 3 Dec |
+| E-22 | Sign-in and the watchlist work with the real QoreX extension | Owner signed in from QoreX (testnet) on https://qorescope.vercel.app, starred rollups, reloaded: stars kept. No transaction, so no hash. Found and fixed on the way: wallet network guidance, and sign-in rejecting an account with no key on chain yet (`auth-verify.ts`, unit and e2e tests). | 3 Dec |
+| E-23 | Security headers and a Content-Security-Policy are served and break nothing | `e2e/security.spec.ts`: CSP (no framing, no plugins, same-origin forms, connect only to self and the chain REST), nosniff, referrer policy, X-Frame-Options, permissions policy; ten routes browsed with zero policy violations; the badge stays embeddable | 3 Dec |
+| E-24 | `pnpm verify` re-checks the claims from a fresh clone with no keys | 13 checks: 8 on-chain claims, two receipts verified 6 of 6 and failing 5 of 6 when one digit changes, verdict-text vectors; with `--site` also health, API, OpenAPI, MCP and the proof page. Runs daily in `.github/workflows/verify-live.yml`. | 3 Dec |

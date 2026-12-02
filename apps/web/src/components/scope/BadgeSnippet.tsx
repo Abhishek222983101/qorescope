@@ -25,7 +25,7 @@ export function BadgeSnippet({ id, origin }: { id: string; origin: string }) {
     <div className="rounded-[10px] border border-hairline bg-surface p-4">
       <div className="flex flex-wrap items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={`Qorescope rating badge for ${id}`} height={20} className="h-5" />
+        <img src={`/api/badge/${id}`} alt={`Qorescope rating badge for ${id}`} height={20} className="h-5" />
         <span className="text-[13px] text-muted-foreground">Updates itself when the rating changes.</span>
       </div>
       <div className="mt-4 grid gap-3">

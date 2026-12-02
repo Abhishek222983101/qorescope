@@ -8,7 +8,7 @@ import { SourceLink } from "./SourceLink";
 import { useQorex } from "./QorexProvider";
 import { VerdictStamp } from "./VerdictStamp";
 import { explorerTx, formatQor } from "@/lib/format";
-import { INSTALL_URL, payFee, signText } from "@/lib/qorex";
+import { INSTALL_URL, payFee, registerKeyTx, signText } from "@/lib/qorex";
 import { walletError } from "@/lib/verdict-logic";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +75,7 @@ export function VerdictComposer({ rollupId, batch, receiptValid }: { rollupId: s
   const [feeTx, setFeeTx] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [registering, setRegistering] = useState(false);
 
   const reset = () => {
     setPhase("start");
@@ -97,6 +98,27 @@ export function VerdictComposer({ rollupId, batch, receiptValid }: { rollupId: s
     }
     setDraft(r.data);
     setPhase("review");
+  }
+
+  /** For an account with no post-quantum key yet: one small QoreX transaction registers it, then the draft is retried. */
+  async function registerKey() {
+    if (!q.address) return;
+    setRegistering(true);
+    try {
+      await registerKeyTx(q.address);
+      // The chain needs a block or two before the key is readable.
+      for (let i = 0; i < 8; i++) {
+        await new Promise((r) => setTimeout(r, 2500));
+        const k = await fetch(`https://api-testnet.qore.host/qorechain/pqc/v1/account/${q.address}`).then((r) => r.json()).catch(() => null);
+        if (k?.account) break;
+      }
+      setProblem(null);
+      await prepare();
+    } catch (e) {
+      setProblem({ slug: "wallet", title: walletError(e).kind === "rejected" ? "You declined in QoreX" : "The key could not be registered", detail: walletError(e).message });
+    } finally {
+      setRegistering(false);
+    }
   }
 
   async function sign() {
@@ -172,6 +194,11 @@ export function VerdictComposer({ rollupId, batch, receiptValid }: { rollupId: s
         <div role="alert" className="mt-4 border-l-2 border-[var(--risk)] pl-3">
           <p className="text-[14.5px] font-medium text-[var(--risk)]">{problem.title}</p>
           <p className="mt-1 text-[13.5px] leading-6">{problem.detail}</p>
+          {problem.slug === "key-not-registered" && connected && (
+            <button type="button" onClick={() => void registerKey()} disabled={registering} className="mt-3 inline-flex h-11 items-center gap-2 rounded-[3px] bg-foreground px-5 text-[14.5px] font-medium text-background hover:opacity-90 disabled:opacity-60">
+              {registering ? <><Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> Registering your key…</> : "Register my key with one small QoreX transaction"}
+            </button>
+          )}
         </div>
       )}
 

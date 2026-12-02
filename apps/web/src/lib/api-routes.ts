@@ -1,6 +1,6 @@
 /** The public API surface, shown on /developers. Flip `status` to "live" in the same commit that ships the route. */
 export type RouteStatus = "live" | "soon";
-export const API_ROUTES: { method: "GET" | "POST"; path: string; what: string; status: RouteStatus }[] = [
+export const API_ROUTES: { method: "GET" | "POST" | "PUT" | "DELETE"; path: string; what: string; status: RouteStatus }[] = [
   { method: "GET", path: "/api/v1/rollups", what: "Every rollup with stage, grade, six petals, TVS, batches, anchored share, last batch", status: "live" },
   { method: "GET", path: "/api/v1/rollups/{id}", what: "One rollup: rating with reasons and sources, stage gaps, track record, newest receipt", status: "live" },
   { method: "GET", path: "/api/v1/rollups/{id}/batches", what: "Batches, newest first, keyset pagination", status: "live" },
@@ -8,10 +8,22 @@ export const API_ROUTES: { method: "GET" | "POST"; path: string; what: string; s
   { method: "GET", path: "/api/v1/stats", what: "Counters used on the landing page", status: "live" },
   { method: "GET", path: "/api/v1/incidents", what: "Upheld fraud challenges, with who caught them and how fast", status: "live" },
   { method: "GET", path: "/api/v1/watchers", what: "Accounts that catch fraud, ranked", status: "live" },
-  { method: "GET", path: "/api/v1/verdicts", what: "Published post-quantum verdicts with both transaction links", status: "soon" },
+  { method: "GET", path: "/api/v1/verdicts", what: "Published post-quantum verdicts with both transaction links", status: "live" },
+  { method: "GET", path: "/api/v1/verdicts/{id}", what: "One verdict and where it is in the flow: draft, signed, paid, published or refused", status: "live" },
+  { method: "POST", path: "/api/v1/verdicts/draft", what: "Start a verdict: checks the receipt and your key, returns the exact text to sign", status: "live" },
+  { method: "POST", path: "/api/v1/verdicts/{id}/signature", what: "Send the QoreX signature; it is checked against your key on chain before anything is charged", status: "live" },
+  { method: "POST", path: "/api/v1/verdicts/{id}/fee", what: "Send the fee transaction hash; Qorescope checks it and publishes the verdict on chain", status: "live" },
   { method: "GET", path: "/api/v1/receipts/{id}/{batch}", what: "Rebuild and verify a settlement receipt: six checks against live chain state", status: "live" },
   { method: "POST", path: "/api/v1/receipts/verify", what: "Verify a receipt you send us (tamper tests, pasted receipts)", status: "live" },
-  { method: "GET", path: "/api/badge/{id}", what: "SVG badge: Qorescope · Stage 1 · A", status: "soon" },
+  { method: "GET", path: "/api/badge/{id}", what: "SVG badge: Qorescope · Stage 1 · A", status: "live" },
   { method: "GET", path: "/api/health", what: "When the indexer last ran, and whether data is fresh", status: "live" },
-  { method: "POST", path: "/api/mcp", what: "MCP server: list_rollups, get_rollup_risk, verify_receipt, latest_incidents, list_verdicts", status: "soon" },
+  { method: "POST", path: "/api/mcp", what: "MCP server (Streamable HTTP): list_rollups, get_rollup_risk, verify_receipt, latest_incidents, list_verdicts", status: "live" },
+  { method: "GET", path: "/api/openapi.json", what: "This API as an OpenAPI 3.1 document", status: "live" },
+  { method: "POST", path: "/api/auth/nonce", what: "Start sign-in with QoreX: returns the message to sign", status: "soon" },
+  { method: "POST", path: "/api/auth/verify", what: "Finish sign-in: checks the signature against your key on chain and sets a session cookie", status: "soon" },
+  { method: "POST", path: "/api/auth/logout", what: "End the session", status: "soon" },
+  { method: "GET", path: "/api/auth/me", what: "The signed-in address, or 401", status: "soon" },
+  { method: "GET", path: "/api/v1/watchlist", what: "Your starred rollups (session required)", status: "soon" },
+  { method: "PUT", path: "/api/v1/watchlist/{rollupId}", what: "Star a rollup (session required, 50 max)", status: "soon" },
+  { method: "DELETE", path: "/api/v1/watchlist/{rollupId}", what: "Unstar a rollup (session required)", status: "soon" },
 ];

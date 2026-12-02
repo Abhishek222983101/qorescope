@@ -6,13 +6,17 @@
   "description": "Account, window, deploy and proof scripts. Keys are read from $QS_KEYS_DIR and never printed.",
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@qorechain/evm": "0.14.0",
     "@qorechain/pqc": "0.2.3",
-    "@qorechain/qoresign": "0.2.0",
     "@qorechain/qoreseal": "0.1.0",
+    "@qorechain/qoresign": "0.2.0",
     "@qorechain/sdk": "0.14.0",
     "@qorescope/core": "workspace:*",
     "viem": "^2.58.8"
   },
-  "devDependencies": { "tsx": "^4.23.15", "typescript": "^5" }
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
 }

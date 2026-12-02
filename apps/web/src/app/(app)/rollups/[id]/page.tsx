@@ -6,6 +6,7 @@ import { ArrowRight, Check, TriangleAlert } from "lucide-react";
 import { BatchTable } from "@/components/scope/BatchTable";
 import { GradePill, StageBadge } from "@/components/scope/badges";
 import { Hash } from "@/components/scope/Hash";
+import { BadgeSnippet } from "@/components/scope/BadgeSnippet";
 import { IncidentList } from "@/components/scope/IncidentList";
 import { LivenessChart } from "@/components/scope/LivenessChart";
 import { PetalPanel } from "@/components/scope/PetalPanel";
@@ -27,6 +28,7 @@ const SECTIONS = [
   ["stage", "Stage"],
   ["liveness", "Liveness"],
   ["incidents", "Fraud record"],
+  ["badge", "Badge"],
   ["batches", "Batches"],
   ["config", "Configuration"],
 ] as const;
@@ -167,6 +169,10 @@ async function Detail({ id }: { id: string }) {
 
         <Section id="incidents" title="Fraud record" intro="Every upheld fraud challenge against this rollup. An outside watcher is an account other than the batch's submitter.">
           {incidents ? <IncidentList items={incidents} /> : <p className="text-[14px] text-muted-foreground">Incident data is briefly unavailable.</p>}
+        </Section>
+
+        <Section id="badge" title="Badge" intro="Put this rollup's live rating in a README or docs page. It shows the current stage and grade.">
+          <BadgeSnippet id={d.id} origin={process.env.NEXT_PUBLIC_SITE_URL ?? "https://qorescope.vercel.app"} />
         </Section>
 
         <Section id="batches" title="Batches" intro="Newest first. Anchored batches can be re-verified: the receipt is rebuilt from chain state and checked six ways.">

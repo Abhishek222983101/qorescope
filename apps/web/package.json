@@ -15,6 +15,7 @@
     "@base-ui/react": "^1.9.0",
     "@cosmjs/encoding": "^0.39.0",
     "@cosmjs/stargate": "^0.39.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@number-flow/react": "^0.6.2",
     "@qorechain/evm": "0.14.0",
     "@qorechain/qoresign": "0.2.0",

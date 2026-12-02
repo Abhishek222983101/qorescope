@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, Code2, LayoutGrid, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Code2, LayoutGrid, Menu, Radar, ScrollText, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -16,11 +16,17 @@ type Item = { href: string; label: string; icon: typeof LayoutGrid; match?: (p: 
 const GROUPS: { label?: string; items: Item[] }[] = [
   {
     label: "Explore",
-    items: [{ href: "/rollups", label: "Rollups", icon: LayoutGrid, match: (p) => p.startsWith("/rollups") }],
+    items: [
+      { href: "/rollups", label: "Rollups", icon: LayoutGrid, match: (p) => p.startsWith("/rollups") },
+      { href: "/watchers", label: "Watchers", icon: Radar },
+    ],
   },
   {
     label: "Check",
-    items: [{ href: "/verify", label: "Verify a receipt", icon: ShieldCheck }],
+    items: [
+      { href: "/verify", label: "Verify a receipt", icon: ShieldCheck },
+      { href: "/verdicts", label: "Signed verdicts", icon: ScrollText },
+    ],
   },
   {
     label: "Reference",
@@ -35,6 +41,8 @@ const TITLES: [RegExp, string][] = [
   [/^\/rollups\/.+/, "Rollup"],
   [/^\/rollups/, "Rollups"],
   [/^\/verify/, "Verify a receipt"],
+  [/^\/verdicts/, "Signed verdicts"],
+  [/^\/watchers/, "Watchers"],
 ];
 
 /** Shows how old the indexer's copy of the chain is. Server and first client render agree; the age follows. */

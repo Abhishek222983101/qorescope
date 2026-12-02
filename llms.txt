@@ -1,0 +1,25 @@
+# Qorescope
+> The independent risk monitor for QoreChain rollups. Built for Build Before Q-Day (Quantum Pass track). MIT.
+
+Qorescope reads every QoreChain rollup from the chain, rates each one (stage, grade, six risks, every input linked to its on-chain source), replays their batches with the RDK's own rules and compares the roots with the chain (0 differ), rebuilds and verifies settlement receipts live (six checks; one changed digit fails five), and records verdicts signed with ML-DSA-87 in the QoreX wallet through an Attestations contract that calls the pqcKeyStatus and pqcVerify precompiles.
+
+## Links
+- Live app: https://qorescope.vercel.app
+- Proof, checked live against the chain: https://qorescope.vercel.app/proof
+- Project page and demo video: https://build.qorechain.io/p/qorescope
+- OpenAPI: https://qorescope.vercel.app/api/openapi.json
+- MCP (Streamable HTTP): https://qorescope.vercel.app/api/mcp
+- Atom feed: https://qorescope.vercel.app/api/v1/feed
+
+## Key evidence (qorechain-diana testnet)
+- Attestations contract: 0xb3ea3b02cbb193076805b7ba590eaa32ee7f4798
+- Real QoreX hybrid transaction: 9A49CFBF990DC063B4BEBB98C883891099941C21F7EA70E58F43713E6BF2EF9B
+- Real QoreX verdict fee: 3D7408CC7DF50F8D2F384B546B9D0242BB9DB7712ECFFC7465EB0030F6520830
+- Real QoreX verdict on chain: 0xec5ac1a6cab2914709845d3d1e35f3dffe6fcfa165aa32d88b2b4d0d57fd96c3
+- Reproduce everything without keys: pnpm install && pnpm verify --site https://qorescope.vercel.app
+
+## Docs
+- docs/PROOF.md: every claim with its transaction
+- docs/LIMITS.md: what is not done
+- docs/THREAT_MODEL.md: threats, mitigations, tests
+- AI_USAGE.md: how AI was used and checked

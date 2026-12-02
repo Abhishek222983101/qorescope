@@ -37,3 +37,8 @@ The Stop hook nudges you if code changed and no notebook file did.
 
 ## When the owner says "handoff", "ship", "done"
 Run the `handoff` skill: audit notebook vs code, fill `06-HANDOFF/HANDOFF.md`, package.
+
+## Qorescope specifics
+- Session prompt and loop: `docs/BUILD-PROMPT.md`. Names, addresses, env vars: `docs/03-SYSTEM/CANON.md` (always).
+- Main references: `docs/03-SYSTEM/SYSTEM-ARCHITECTURE.md` + `docs/04-DELIVERY/BUILD-PLAN.md`.
+- Keys live only in `$QS_KEYS_DIR` and service secrets. The owner's wallet is signed only by the owner, in QoreX.

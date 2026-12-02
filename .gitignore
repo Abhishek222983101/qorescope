@@ -12,3 +12,5 @@ out/
 docs/screens/tmp/
 graft/
 *.log
+contracts/out/
+contracts/cache/

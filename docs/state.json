@@ -1,12 +1,12 @@
 {
   "project_name": "Qorescope",
-  "onboarded": false,
-  "stage": "new",
-  "current_focus": "",
-  "next_question": "",
-  "open_questions": 0,
-  "assumptions": 0,
+  "onboarded": true,
+  "stage": "build",
+  "current_focus": "P0 scaffold",
+  "next_question": "Q-01 batches pagination param (P1.2)",
+  "open_questions": 11,
+  "assumptions": 4,
   "handoff_ready": false,
-  "last_session": "",
-  "last_updated": ""
+  "last_session": "2026-12-02 docs written",
+  "last_updated": "2026-12-02T18:00:00+05:30"
 }

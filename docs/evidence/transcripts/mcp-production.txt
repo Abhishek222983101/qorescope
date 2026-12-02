@@ -1,0 +1,186 @@
+# MCP transcript for https://qorescope.vercel.app/api/mcp
+server: {"name":"qorescope","version":"1.0.0"}
+
+## tools/list (5)
+- list_rollups: List every QoreChain rollup Qorescope tracks, with stage (review, 0, 1, 2), grade (A to E), score 0-12 and six
+- get_rollup_risk: The risk rating of one rollup: stage, grade, six petals each with a plain-language reason, what it lacks for t
+- verify_receipt: Rebuild a batch's settlement receipt from live QoreChain state and run the six checks (rollup layer binding, s
+- latest_incidents: Upheld fraud challenges across all rollups, newest first, with who caught them, how fast, and the transaction 
+- list_verdicts: Post-quantum verdicts people have published on chain about rollup batches, newest first, with the contract cal
+
+## tools/call get_rollup_risk {"id":"bergwacht-1"}
+{
+  "id": "bergwacht-1",
+  "stage": "1",
+  "grade": "A",
+  "score": 11,
+  "methodVersion": "m1",
+  "ratedAt": 1796215184,
+  "petals": {
+    "da": {
+      "id": "da",
+      "level": "green",
+      "notes": [
+        "QoreChain keeps posted data for about 10 days; Qorescope archives it."
+      ],
+      "inputs": [
+        {
+          "label": "DA backend",
+          "value": "native",
+          "source": "/qorechain/rdk/v1/rollup/bergwacht-1",
+          "evidence": "CHAIN"
+        },
+        {
+          "label": "Privacy",
+          "value": "public",
+          "source": "/qorechain/rdk/v1/rollup/bergwacht-1",
+          "evidence": "CHAIN"
+        }
+      ],
+      "reason": "Batch data is posted on QoreChain, so anyone can rebuild the state."
+    },
+    "pq": {
+      "id": "pq",
+      "level": "yellow",
+      "notes": [],
+      "inputs": [
+        {
+          "label": "Anchored batches (newest 50)",
+          "value": "5 of 9",
+          "source": "/qorechain/rdk/v1/batches/bergwacht-1",
+          "evidence": "DERIVED"
+        },
+        {
+          "label": "Newest anchored batch receipt",
+          "value": "batch 8: 6 of 6 checks pass",
+          "evidence": "VERIFIED"
+        },
+        {
+          "label": "Creator key registered",
+          "value": "true",
+          "source": "/qorechain/pqc/v1/account/<creator>",
+          "evidence": "CHAIN"
+        },
+        {
+        
+…(truncated)
+
+## tools/call list_rollups {"stage":"2"}
+[
+  {
+    "id": "sealed-scouts-1",
+    "stage": "2",
+    "grade": "A",
+    "score": 12,
+    "levels": {
+      "da": "green",
+      "pq": "green",
+      "sv": "green",
+      "seq": "green",
+      "exit": "green",
+      "prop": "green"
+    },
+    "batches": 3874,
+    "incidents": 2,
+    "lastBatchAt": 1796228524
+  },
+  {
+    "id": "skyproof-1",
+    "stage": "2",
+    "grade": "A",
+    "score": 12,
+    "levels": {
+      "da": "green",
+      "pq": "green",
+      "sv": "green",
+      "seq": "green",
+      "exit": "green",
+      "prop": "green"
+    },
+    "batches": 41,
+    "incidents": 1,
+    "lastBatchAt": 1796227008
+  },
+  {
+    "id": "vigil-pay-1",
+    "stage": "2",
+    "grade": "A",
+    "score": 12,
+    "levels": {
+      "da": "green",
+      "pq": "green",
+      "sv": "green",
+      "seq": "green",
+      "exit": "green",
+      "prop": "green"
+    },
+    "batches": 65,
+    "incidents": 2,
+    "lastBatchAt": 1796210647
+  }
+]
+
+## tools/call verify_receipt {"id":"bront-1","batch":65}
+{
+  "rollupId": "bront-1",
+  "batchIndex": 65,
+  "valid": true,
+  "checks": {
+    "rollupLayerBinding": true,
+    "batchStateRoot": true,
+    "anchorOnChain": true,
+    "creatorAuthority": true,
+    "pqcSignature": true,
+    "chainBinding": true
+  },
+  "reason": null,
+  "receiptHash": "2a27bc6e069cdebf48c5ed3ecd26e7fd7f91ba8040fdbcfa7715926b7a6fbece",
+  "checkedAt": 1796230621
+}
+
+## tools/call latest_incidents {"limit":2}
+[
+  {
+    "txHash": "C8161BAD8E3E89813B210DA49FC9DDAA5198A0B1FDE046DCB32D28CDB3D993DB",
+    "rollupId": "arus-1",
+    "batchIndex": 1,
+    "challenger": "qor1d44vx252d7xavekyk2zlg9yqd6ua5gc3v5x73p",
+    "kind": "independent",
+    "height": 11155439,
+    "time": 1796227614,
+    "slashedUqor": "1000000000",
+    "secondsToCatch": 2
+  },
+  {
+    "txHash": "84C7A04F6C69F66310F715158B21A4D042BB0FD4E0527152F1669717A9E7DEE8",
+    "rollupId": "arus-1",
+    "batchIndex": 1,
+    "challenger": "qor1ratyegj6gxuvdaqjzh7f7x2ufs5f5rgmpu79vw",
+    "kind": "independent",
+    "height": 11154641,
+    "time": 1796226445,
+    "slashedUqor": "1000000000",
+    "secondsToCatch": 1
+  }
+]
+
+## tools/call list_verdicts {"limit":2}
+[
+  {
+    "id": "eeb3c5d5-501e-4d43-aee3-a864170892d3",
+    "rollupId": "bront-1",
+    "batchIndex": 65,
+    "verdict": "VALID",
+    "receiptHash": "0x2a27bc6e069cdebf48c5ed3ecd26e7fd7f91ba8040fdbcfa7715926b7a6fbece",
+    "signer": "qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7",
+    "signerEvm": "0x31063c6d94351bd3be58d4dc84f4c5cd5a75feb2",
+    "evmTxHash": "0x93f17f963d5e5233de64c205057ceb7a350c25c1e5f4bbcb80acc49a7e688b7b",
+    "feeTxHash": "DE14D7449D503EE24718A3EC2A7D6C7A84B825DBB900008D226D3C807D2947F3",
+    "onchainId": "0x217ea5488495178378ff22d2e82b5e481028f8ec48508d11a8e2b0998a5e3b24",
+    "blockNumber": 11155293,
+    "createdAt": 1796227389
+  }
+]
+
+## tools/call get_rollup_risk {"id":"does-not-exist"} (error result)
+Qorescope does not track a rollup called "does-not-exist". Call list_rollups for the ids.

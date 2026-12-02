@@ -90,6 +90,10 @@ pnpm install && pnpm verify --site https://qorescope.vercel.app
 
 ## 🏗️ Architecture
 
+<img src="docs/assets/architecture.svg" alt="Animated architecture: QoreChain feeds the indexer, replay worker and receipt check; Postgres feeds the app, API, MCP and Telegram; verdicts go through the Attestations contract and pqcVerify" width="100%">
+
+<details><summary>Text version (for screen readers and agents)</summary>
+
 ```mermaid
 flowchart LR
   C[(QoreChain testnet<br/>REST and EVM)] -->|every 10 min| I[Indexer<br/>GitHub Actions]
@@ -105,7 +109,13 @@ flowchart LR
   A --> C
 ```
 
+</details>
+
 ## 🔐 How a verdict reaches the chain
+
+<img src="docs/assets/verdict-flow.svg" alt="Animated verdict flow: prepare, sign in QoreX, pay 0.25 QOR, pqcVerify, on chain" width="100%">
+
+<details><summary>Step by step (sequence diagram)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -124,6 +134,8 @@ sequenceDiagram
   K->>X: pqcKeyStatus and pqcVerify
   K-->>Q: Recorded, or refused with a reason
 ```
+
+</details>
 
 ## 🧾 Proof
 

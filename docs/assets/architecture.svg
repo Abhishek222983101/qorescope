@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<style>
+.bg{fill:#fbfbfc}
+.box{fill:#fff;stroke:rgba(9,9,11,.14);stroke-width:1.5}
+.chain{fill:#0f8a4c}
+.t{font-size:17px;font-weight:650;fill:#09090b}
+.s{font-size:13px;fill:#5f6068}
+.tw{font-size:18px;font-weight:700;fill:#fff}
+.sw{font-size:13px;fill:rgba(255,255,255,.85)}
+.flow{fill:none;stroke:#0f8a4c;stroke-width:2.5;stroke-dasharray:8 10;animation:dash 1.2s linear infinite}
+.flowb{fill:none;stroke:#1f47b8;stroke-width:2.5;stroke-dasharray:8 10;animation:dash 1.2s linear infinite}
+.flowr{fill:none;stroke:#c2261b;stroke-width:2.5;stroke-dasharray:8 10;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+.lbl{font-size:12px;fill:#5f6068}
+</style>
+<rect class="bg" width="1200" height="560" rx="18"/>
+<!-- QoreChain -->
+<rect class="chain" x="40" y="200" width="200" height="150" rx="16"/>
+<text class="tw" x="64" y="250">QoreChain</text>
+<text class="sw" x="64" y="274">testnet: REST, EVM,</text>
+<text class="sw" x="64" y="294">ML-DSA-87 anchors,</text>
+<text class="sw" x="64" y="314">PQC precompiles</text>
+<circle class="pulse" cx="222" cy="220" r="6" fill="#b8f5d2"/>
+<!-- Indexer -->
+<rect class="box" x="340" y="60" width="210" height="84" rx="14"/>
+<text class="t" x="360" y="96">Indexer</text><text class="s" x="360" y="120">GitHub Actions, every 10 min</text>
+<!-- Replay -->
+<rect class="box" x="340" y="238" width="210" height="84" rx="14"/>
+<text class="t" x="360" y="274">Replay worker</text><text class="s" x="360" y="298">RDK qledger rules, 0 differ</text>
+<!-- Receipt check -->
+<rect class="box" x="340" y="416" width="210" height="84" rx="14"/>
+<text class="t" x="360" y="452">Receipt check</text><text class="s" x="360" y="476">RDK, six checks, live</text>
+<!-- Postgres + rating -->
+<rect class="box" x="640" y="130" width="210" height="110" rx="14"/>
+<text class="t" x="660" y="166">Postgres</text><text class="s" x="660" y="190">ratings m1: stage, grade,</text><text class="s" x="660" y="210">six risks with sources</text>
+<!-- Web -->
+<rect class="box" x="940" y="190" width="220" height="170" rx="14"/>
+<text class="t" x="960" y="226">Qorescope</text><text class="s" x="960" y="252">web app and Proof page</text><text class="s" x="960" y="274">public API and OpenAPI</text><text class="s" x="960" y="296">MCP server, badge, feed</text><text class="s" x="960" y="318">sign in with QoreX</text>
+<!-- Telegram -->
+<rect class="box" x="940" y="60" width="220" height="84" rx="14"/>
+<text class="t" x="960" y="96">Telegram alerts</text><text class="s" x="960" y="120">when a rating changes</text>
+<!-- Contract -->
+<rect class="box" x="640" y="420" width="250" height="100" rx="14" style="stroke:#1f47b8;stroke-width:2"/>
+<text class="t" x="660" y="456">Attestations contract</text><text class="s" x="660" y="480">pqcKeyStatus + pqcVerify</text><text class="s" x="660" y="500">records signed verdicts</text>
+<!-- flows -->
+<path class="flow" d="M240 240 C290 200 300 110 340 102"/>
+<path class="flow" d="M240 275 L340 280"/>
+<path class="flow" d="M240 310 C290 360 300 450 340 458"/>
+<path class="flow" d="M550 102 C600 102 600 160 640 170"/>
+<path class="flow" d="M550 280 C600 280 600 220 640 210"/>
+<path class="flow" d="M850 185 C900 185 900 230 940 240"/>
+<path class="flow" d="M550 458 C700 420 880 380 940 330"/>
+<path class="flow" d="M850 150 C900 140 900 110 940 102"/>
+<path class="flowb" d="M1050 360 C1050 440 960 470 890 470"/>
+<path class="flowb" d="M640 490 C450 540 160 520 140 350"/>
+<text class="lbl" x="905" y="415">your QoreX verdict</text>
+<text class="lbl" x="330" y="545">pqcVerify on chain</text>
+<text class="lbl" x="560" y="300">replayed roots</text>
+<text class="lbl" x="250" y="160">every 10 min</text>
+</svg>

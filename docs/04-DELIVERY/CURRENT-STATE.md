@@ -6,7 +6,7 @@ last_updated: 2026-12-02
 
 # CURRENT-STATE (what is real, fixture, mocked or broken)
 
-As of Wed 2 Dec 2026, about 20:15 IST. **P0 to P6 done.**
+As of Wed 2 Dec 2026, about 20:45 IST. **P0 to P6 done and verified on production (E-14).**
 
 | Area | State |
 |---|---|
@@ -27,5 +27,5 @@ As of Wed 2 Dec 2026, about 20:15 IST. **P0 to P6 done.**
 ## Known caveats
 - Unknown rollup ids render the 404 page with HTTP 200 (the page streams); it carries `noindex`. The API returns a true 404.
 - Older batches of very large rollups (`sealed-scouts-1`) cannot be re-verified live (D-24); the UI says so and offers the newest batch.
-- The e2e suite (`pnpm --filter @qorescope/web e2e`) reads the real chain, so it is run by hand and by the daily verify-live workflow (P11), not on every push.
+- The e2e suite (`pnpm --filter @qorescope/web e2e`) reads the real chain, so it is not part of per-push CI. It runs against production daily and on demand (`e2e-production.yml`).
 - `components/ui/*` and `pipeline-hero.tsx` keep their 21st.dev internals (one `aria-label` change and optional label props on the bento).

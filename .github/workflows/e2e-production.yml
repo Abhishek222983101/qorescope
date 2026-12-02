@@ -1,0 +1,39 @@
+name: e2e-production
+# Runs the judge-path browser suite against the deployed site. A green build on a laptop is not proof the deployment works
+# (an ESM-only dependency once passed locally and crashed on Vercel), so this checks the real thing, daily and on demand.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site to test"
+        default: "https://qorescope.vercel.app"
+  schedule:
+    - cron: "17 3 * * *"
+concurrency:
+  group: e2e-production
+  cancel-in-progress: true
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @qorescope/web exec playwright install --with-deps chromium
+      - name: Judge path, errors, API, accessibility, phones
+        run: pnpm --filter @qorescope/web exec playwright test
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://qorescope.vercel.app' }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7

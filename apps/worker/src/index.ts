@@ -15,7 +15,7 @@ import {
   RollupSchema,
   type Chain,
 } from "@qorescope/core";
-import { schema, pool } from "@qorescope/db";
+import { computeAndStoreRatings, schema, pool } from "@qorescope/db";
 import { eq, sql } from "drizzle-orm";
 
 const BACKFILL = process.argv.includes("--backfill");
@@ -65,7 +65,9 @@ async function main() {
     await stepBatches(db, chain, deadline);
     await stepAnchors(db, chain, deadline);
     await stepDerived(db);
+    await stepCreators(db, chain, deadline);
     await stepReceipts(db, chain, deadline);
+    await stepRatings(db);
 
     if (stats.failedRollups.length) status = "partial";
   } catch (e) {
@@ -245,6 +247,26 @@ async function stepDerived(db: Db) {
       fastest_catch_sec = excluded.fastest_catch_sec, median_catch_sec = excluded.median_catch_sec,
       first_seen = excluded.first_seen, last_seen = excluded.last_seen`);
   log("derived");
+}
+
+/* ───────── creators' post-quantum key status (refreshed hourly) ───────── */
+async function stepCreators(db: Db, chain: Chain, deadline: () => boolean) {
+  const rows = (await db.execute(sql`
+    select distinct creator from rollups
+    where creator_checked_at is null or creator_checked_at < now() - interval '1 hour'`)).rows as { creator: string }[];
+  for (const { creator } of rows) {
+    if (deadline()) break;
+    const pqc = await chain.getPqcStatus(creator);
+    const kem = await chain.hasKemKey(creator);
+    await db.execute(sql`update rollups set creator_pqc_registered = ${pqc.registered}, creator_pqc_proven = ${pqc.possessionProven}, creator_kem = ${kem}, creator_checked_at = now() where creator = ${creator}`);
+  }
+  log("creators", { checked: rows.length });
+}
+
+/* ───────── ratings (METHOD m1) ───────── */
+async function stepRatings(db: Db) {
+  const r = await computeAndStoreRatings(db);
+  log("ratings", r);
 }
 
 /* ───────── receipts: newest anchored batch per rollup (RDK, 6 checks) ───────── */

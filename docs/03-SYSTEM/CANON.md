@@ -40,7 +40,7 @@ last_updated: 2026-12-02
 ## 3. Accounts (public addresses only; secrets never in the repo)
 | Role | qor1 | 0x | Signs with | Funding | PQC key |
 |---|---|---|---|---|---|
-| **Owner** (Abhishek; QoreX) | `qor1z226adyst9knn3llm53jvk6f0kwhn5tmfkhvuh` | `0x1295aeb490596d39c7ffdd23265b497d9d79d17b` | QoreX only, by the owner | owner's own | registered `[OBSERVED 2 Dec]` |
+| **Owner** (Abhishek; QoreX) | `qor1z226adyst9knn3llm53jvk6f0kwhn5tmfkhvuh` | `0x1295aeb490596d39c7ffdd23265b497d9d79d17b` | QoreX only, by the owner | owner's own | registered; **possession NOT proven** `[OBSERVED 2 Dec]`, see OPEN-QUESTIONS Q-12 |
 | **Publisher** (deployer + relayer + KEM) | `qor1xyrrcmv5x5da80jc6nwgfax9e4d8tl4j2zehk7` | `0x31063c6d94351bD3be58D4dc84F4C5cD5a75FEb2` | server (`PUBLISHER_MNEMONIC`) | 100 QOR, tx `FA077777…37669` | **not yet**: register in P5 |
 | **Agent** (verifier agent, linked key) | created in P10 | | GitHub Actions (`AGENT_MNEMONIC`) | 10 QOR from publisher | P10 |
 
@@ -107,7 +107,7 @@ Package names: `@qorescope/web`, `@qorescope/worker`, `@qorescope/core`, `@qores
 API routes: see `API.md`. Badge: `/api/badge/[id]` (SVG). MCP: `/api/mcp`.
 
 ## 9. Database (Neon project `qorescope`, id `damp-bird-11185148`, aws-us-east-1, Postgres 18)
-Tables: `rollups`, `batches`, `anchors`, `incidents`, `withdrawals`, `deposits`, `watchers`, `posted_data`, `ratings`, `receipts`, `verdicts`, `users`, `auth_nonces`, `watchlist`, `disclosures`, `indexer_runs`, `cursors`. Spec: `DATA-MODEL.md`.
+Tables: `rollups`, `batches`, `anchors`, `submissions`, `incidents`, `withdrawals`, `deposits`, `watchers`, `posted_data`, `ratings`, `receipts`, `verdicts`, `users`, `auth_nonces`, `watchlist`, `disclosures`, `indexer_runs`, `cursors`. Spec: `DATA-MODEL.md`.
 
 ## 10. Environment variables (names only; values in `.env`, Vercel, GitHub secrets)
 | Name | Where | Value / note |

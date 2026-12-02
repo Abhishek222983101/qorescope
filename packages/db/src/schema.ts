@@ -55,6 +55,10 @@ export const rollups = pgTable("rollups", {
   lastBatchIndex: integer("last_batch_index"),
   lastBatchTime: ts("last_batch_time"),
   batchCount: integer("batch_count").default(0).notNull(),
+  creatorPqcRegistered: boolean("creator_pqc_registered"),
+  creatorPqcProven: boolean("creator_pqc_proven"),
+  creatorKem: boolean("creator_kem"),
+  creatorCheckedAt: ts("creator_checked_at"),
   raw: jsonb("raw"),
   indexedAt: indexedAt(),
 });

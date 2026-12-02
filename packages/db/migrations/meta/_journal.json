@@ -15,6 +15,13 @@
       "when": 1796214428332,
       "tag": "0001_next_ultron",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796215041781,
+      "tag": "0002_colorful_bucky",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1116 @@
+[
+ {
+  "rollupId": "augury-oracle",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "0",
+  "batchCount": 0,
+  "lastBatchAgeH": null,
+  "submitters30d": 0,
+  "anchoredRecent": 0,
+  "windowBatches": 0,
+  "receipt": null,
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 0,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "bergwacht-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "8450000",
+  "batchCount": 9,
+  "lastBatchAgeH": 2.774658888888889,
+  "submitters30d": 2,
+  "anchoredRecent": 5,
+  "windowBatches": 9,
+  "receipt": {
+   "batchIndex": 8,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 4,
+   "independent": 3,
+   "operator": 0,
+   "drill": 1,
+   "distinctIndependentChallengers": 3,
+   "independentLast30d": 3,
+   "upheldLast7d": 4,
+   "medianCatchSec": 2
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "bront-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "3447000",
+  "batchCount": 51,
+  "lastBatchAgeH": 0.17160333333333333,
+  "submitters30d": 1,
+  "anchoredRecent": 50,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 50,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 3,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "cloister",
+  "settlement": "zk",
+  "proofSystem": "snark",
+  "executionVm": "",
+  "hasVerificationKey": true,
+  "sequencing": "",
+  "da": "native",
+  "privacy": "encapsulated",
+  "status": "active",
+  "challengeWindowSec": 0,
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "depositPoolUqor": "0",
+  "batchCount": 12,
+  "lastBatchAgeH": 14.850492222222222,
+  "submitters30d": 1,
+  "anchoredRecent": 12,
+  "windowBatches": 12,
+  "receipt": {
+   "batchIndex": 11,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "cloister-dev-1",
+  "settlement": "zk",
+  "proofSystem": "snark",
+  "executionVm": "",
+  "hasVerificationKey": true,
+  "sequencing": "",
+  "da": "native",
+  "privacy": "encapsulated",
+  "status": "stopped",
+  "challengeWindowSec": 0,
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "depositPoolUqor": "0",
+  "batchCount": 2,
+  "lastBatchAgeH": 351.9460477777778,
+  "submitters30d": 1,
+  "anchoredRecent": 2,
+  "windowBatches": 2,
+  "receipt": {
+   "batchIndex": 1,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "cloister-dev-2",
+  "settlement": "zk",
+  "proofSystem": "snark",
+  "executionVm": "",
+  "hasVerificationKey": true,
+  "sequencing": "",
+  "da": "native",
+  "privacy": "encapsulated",
+  "status": "stopped",
+  "challengeWindowSec": 0,
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "depositPoolUqor": "0",
+  "batchCount": 11,
+  "lastBatchAgeH": 333.60632555555554,
+  "submitters30d": 1,
+  "anchoredRecent": 11,
+  "windowBatches": 11,
+  "receipt": {
+   "batchIndex": 10,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 4,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "cloister-dev-3",
+  "settlement": "zk",
+  "proofSystem": "snark",
+  "executionVm": "",
+  "hasVerificationKey": true,
+  "sequencing": "",
+  "da": "native",
+  "privacy": "encapsulated",
+  "status": "stopped",
+  "challengeWindowSec": 0,
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "depositPoolUqor": "0",
+  "batchCount": 7,
+  "lastBatchAgeH": 328.83604777777776,
+  "submitters30d": 1,
+  "anchoredRecent": 7,
+  "windowBatches": 7,
+  "receipt": {
+   "batchIndex": 6,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 0,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "cloister-dev-5",
+  "settlement": "zk",
+  "proofSystem": "snark",
+  "executionVm": "",
+  "hasVerificationKey": true,
+  "sequencing": "",
+  "da": "native",
+  "privacy": "encapsulated",
+  "status": "active",
+  "challengeWindowSec": 0,
+  "members": [
+   "qor16qg03qnndz6zzgz02ezda5agyrjwcyh4m3eh77",
+   "qor1lyu0fnsxvxvwmhwnmuvrln9st4z70dap5mzkad"
+  ],
+  "depositPoolUqor": "0",
+  "batchCount": 8,
+  "lastBatchAgeH": 233.60327,
+  "submitters30d": 1,
+  "anchoredRecent": 8,
+  "windowBatches": 8,
+  "receipt": {
+   "batchIndex": 7,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "coherence-diana",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "63000000",
+  "batchCount": 6,
+  "lastBatchAgeH": 15.623825555555555,
+  "submitters30d": 1,
+  "anchoredRecent": 6,
+  "windowBatches": 6,
+  "receipt": {
+   "batchIndex": 5,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 1,
+   "medianCatchSec": 5
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "exit-kit-diana",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "1000000",
+  "batchCount": 2,
+  "lastBatchAgeH": 102.86799222222223,
+  "submitters30d": 1,
+  "anchoredRecent": 2,
+  "windowBatches": 2,
+  "receipt": {
+   "batchIndex": 1,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "lazarus-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "16700000",
+  "batchCount": 143,
+  "lastBatchAgeH": 4.891881111111111,
+  "submitters30d": 2,
+  "anchoredRecent": 50,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 142,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 1,
+   "medianCatchSec": 685
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "ledgerpump",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "17000000",
+  "batchCount": 5,
+  "lastBatchAgeH": 212.02660333333333,
+  "submitters30d": 2,
+  "anchoredRecent": 5,
+  "windowBatches": 5,
+  "receipt": {
+   "batchIndex": 4,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 0,
+   "medianCatchSec": 12
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "qday-w4-zvtdw",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "3500000",
+  "batchCount": 1,
+  "lastBatchAgeH": 118.40993666666667,
+  "submitters30d": 1,
+  "anchoredRecent": 1,
+  "windowBatches": 1,
+  "receipt": {
+   "batchIndex": 0,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 3,
+   "independent": 3,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 2,
+   "independentLast30d": 3,
+   "upheldLast7d": 3,
+   "medianCatchSec": 2
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "qorva-l2",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "4500000",
+  "batchCount": 1,
+  "lastBatchAgeH": 43.269103333333334,
+  "submitters30d": 1,
+  "anchoredRecent": 1,
+  "windowBatches": 1,
+  "receipt": {
+   "batchIndex": 0,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 1,
+   "medianCatchSec": 1
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "quill-ledger-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "40000000",
+  "batchCount": 4,
+  "lastBatchAgeH": 21.207714444444445,
+  "submitters30d": 1,
+  "anchoredRecent": 0,
+  "windowBatches": 4,
+  "receipt": null,
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 8,
+   "independent": 8,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 3,
+   "independentLast30d": 8,
+   "upheldLast7d": 8,
+   "medianCatchSec": 3
+  },
+  "withdrawalsPaid": 0,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "rdk-v328-e2e-mwd5v89d",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "8700000",
+  "batchCount": 7,
+  "lastBatchAgeH": 279.8093811111111,
+  "submitters30d": 3,
+  "anchoredRecent": 1,
+  "windowBatches": 7,
+  "receipt": {
+   "batchIndex": 0,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 2,
+   "independent": 1,
+   "operator": 1,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 0,
+   "medianCatchSec": 14
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "sdiqt-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "5500000",
+  "batchCount": 23,
+  "lastBatchAgeH": 106.17215888888889,
+  "submitters30d": 1,
+  "anchoredRecent": 23,
+  "windowBatches": 23,
+  "receipt": {
+   "batchIndex": 22,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 1,
+   "medianCatchSec": 10
+  },
+  "withdrawalsPaid": 2,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "sealed-scouts-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "30900000",
+  "batchCount": 3825,
+  "lastBatchAgeH": 0.03827,
+  "submitters30d": 2,
+  "anchoredRecent": 50,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 3824,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 2,
+   "independent": 2,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 2,
+   "independentLast30d": 2,
+   "upheldLast7d": 0,
+   "medianCatchSec": 10
+  },
+  "withdrawalsPaid": 4,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "setoff-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "687170000",
+  "batchCount": 151,
+  "lastBatchAgeH": 0.42160333333333333,
+  "submitters30d": 5,
+  "anchoredRecent": 49,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 150,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 14,
+   "independent": 14,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 7,
+   "independentLast30d": 14,
+   "upheldLast7d": 14,
+   "medianCatchSec": 1
+  },
+  "withdrawalsPaid": 121,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "skyproof-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "35000000",
+  "batchCount": 40,
+  "lastBatchAgeH": 73.66938111111111,
+  "submitters30d": 2,
+  "anchoredRecent": 40,
+  "windowBatches": 40,
+  "receipt": {
+   "batchIndex": 39,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 0,
+   "medianCatchSec": 11
+  },
+  "withdrawalsPaid": 15,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "tree-rings",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "2000000",
+  "batchCount": 14,
+  "lastBatchAgeH": 164.61604777777777,
+  "submitters30d": 1,
+  "anchoredRecent": 14,
+  "windowBatches": 14,
+  "receipt": {
+   "batchIndex": 13,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 0,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "turnstile-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "12500000",
+  "batchCount": 2,
+  "lastBatchAgeH": 0.13521444444444444,
+  "submitters30d": 1,
+  "anchoredRecent": 2,
+  "windowBatches": 2,
+  "receipt": {
+   "batchIndex": 1,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "veil-pay-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "2750000",
+  "batchCount": 8,
+  "lastBatchAgeH": 262.8138255555556,
+  "submitters30d": 1,
+  "anchoredRecent": 8,
+  "windowBatches": 8,
+  "receipt": {
+   "batchIndex": 7,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 1,
+   "independent": 1,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 1,
+   "independentLast30d": 1,
+   "upheldLast7d": 0,
+   "medianCatchSec": 3
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "veilbooks-rail",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "95000000",
+  "batchCount": 2,
+  "lastBatchAgeH": 122.90132555555556,
+  "submitters30d": 1,
+  "anchoredRecent": 2,
+  "windowBatches": 2,
+  "receipt": {
+   "batchIndex": 1,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 0,
+   "independent": 0,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 0,
+   "independentLast30d": 0,
+   "upheldLast7d": 0,
+   "medianCatchSec": null
+  },
+  "withdrawalsPaid": 1,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "vigil-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "9150000",
+  "batchCount": 37,
+  "lastBatchAgeH": 128.41882555555554,
+  "submitters30d": 3,
+  "anchoredRecent": 37,
+  "windowBatches": 37,
+  "receipt": {
+   "batchIndex": 36,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 4,
+   "independent": 4,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 3,
+   "independentLast30d": 4,
+   "upheldLast7d": 0,
+   "medianCatchSec": 12
+  },
+  "withdrawalsPaid": 8,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "vigil-pay-1",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "4070000",
+  "batchCount": 65,
+  "lastBatchAgeH": 1.2738255555555555,
+  "submitters30d": 4,
+  "anchoredRecent": 50,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 64,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": false,
+  "incidents": {
+   "upheld": 2,
+   "independent": 2,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 2,
+   "independentLast30d": 2,
+   "upheldLast7d": 0,
+   "medianCatchSec": 6
+  },
+  "withdrawalsPaid": 18,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ },
+ {
+  "rollupId": "wicketgate-pay",
+  "settlement": "optimistic",
+  "proofSystem": "fraud",
+  "executionVm": "qledger-v1",
+  "hasVerificationKey": false,
+  "sequencing": "based",
+  "da": "native",
+  "privacy": "",
+  "status": "active",
+  "challengeWindowSec": 3600,
+  "members": [],
+  "depositPoolUqor": "3473584000",
+  "batchCount": 155,
+  "lastBatchAgeH": 0.16549222222222223,
+  "submitters30d": 4,
+  "anchoredRecent": 50,
+  "windowBatches": 50,
+  "receipt": {
+   "batchIndex": 154,
+   "valid": true,
+   "error": null
+  },
+  "creatorPqc": {
+   "registered": true,
+   "possessionProven": true
+  },
+  "creatorKem": true,
+  "incidents": {
+   "upheld": 4,
+   "independent": 4,
+   "operator": 0,
+   "drill": 0,
+   "distinctIndependentChallengers": 4,
+   "independentLast30d": 4,
+   "upheldLast7d": 2,
+   "medianCatchSec": 4
+  },
+  "withdrawalsPaid": 345,
+  "asOf": "2026-12-02T12:40:32.772Z"
+ }
+]

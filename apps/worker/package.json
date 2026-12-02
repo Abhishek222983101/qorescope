@@ -7,6 +7,8 @@
     "index": "tsx src/index.ts",
     "backfill": "tsx src/index.ts --backfill",
     "record-fixtures": "tsx src/record-fixtures.ts",
+    "record-rate-inputs": "tsx src/record-rate-inputs.ts",
+    "sql": "tsx src/sql.ts",
     "verify": "tsx src/verify.ts",
     "test": "vitest run --reporter=dot --passWithNoTests",
     "typecheck": "tsc --noEmit -p ."

@@ -26,6 +26,9 @@ export interface Chain {
   getLatestAnchor(layerId: string): Promise<Anchor | null>;
   getPqcAccount(address: string): Promise<Json | null>;
   getKemKey(address: string): Promise<Json | null>;
+  /** PQC key status of an account; `found` is false for accounts that never registered (the REST answers 200 with found:false). */
+  getPqcStatus(address: string): Promise<{ registered: boolean; possessionProven: boolean; algorithm: string | null }>;
+  hasKemKey(address: string): Promise<boolean>;
   getBalanceUqor(address: string): Promise<string>;
   latestHeight(): Promise<number>;
   /** Transactions matching a Tendermint event query, oldest first, from `fromHeight`. */
@@ -99,6 +102,16 @@ export function createChain(opts: ThrottleOptions & { baseUrl?: string } = {}): 
     },
     getPqcAccount: (address) => getOrNull(`/qorechain/pqc/v1/account/${encodeURIComponent(address)}`),
     getKemKey: (address) => getOrNull(`/qorechain/pqc/v1/kem/${encodeURIComponent(address)}`),
+    async getPqcStatus(address) {
+      const body = await getOrNull(`/qorechain/pqc/v1/account/${encodeURIComponent(address)}`);
+      const a = (body?.account ?? null) as Json | null;
+      if (!a) return { registered: false, possessionProven: false, algorithm: null };
+      return { registered: true, possessionProven: a.possession_proven === true, algorithm: typeof a.algorithm_name === "string" ? a.algorithm_name : null };
+    },
+    async hasKemKey(address) {
+      const body = await getOrNull(`/qorechain/pqc/v1/kem/${encodeURIComponent(address)}`);
+      return Boolean(body && body.found !== false && body.key);
+    },
     async getBalanceUqor(address) {
       const body = await getJson(`/cosmos/bank/v1beta1/balances/${encodeURIComponent(address)}/by_denom`, { denom: "uqor" });
       return String((body.balance as Json | undefined)?.amount ?? "0");

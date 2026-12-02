@@ -2,7 +2,7 @@
  * Independent re-execution of qledger-v1 rollups.
  *   pnpm --filter @qorescope/worker replay                  # every eligible rollup
  *   pnpm --filter @qorescope/worker replay bergwacht-1      # one rollup
- *   options: --max-batches=100  --budget-sec=240 (per rollup)  --force
+ *   options: --max-batches=100  --budget-sec=600 (per rollup)  --force
  * For each rollup it replays the batches in order from an empty ledger: it reads each batch's inbox entries back from the
  * transactions that posted them (every entry is checked against the chain's inbox accumulator), applies the RDK's own execution
  * rules, and compares the resulting state root and withdrawals root with the ones the chain recorded. Results go to `replays`.
@@ -17,7 +17,7 @@ const CHAIN_ID = process.env.QORE_CHAIN_ID ?? "qorechain-diana";
 const REST = process.env.QORE_REST_URL ?? "https://api-testnet.qore.host";
 const arg = (k: string, d: number) => Number(process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1] ?? d);
 const MAX_BATCHES = arg("max-batches", 100);
-const BUDGET_MS = arg("budget-sec", 240) * 1000;
+const BUDGET_MS = arg("budget-sec", 600) * 1000;
 const FORCE = process.argv.includes("--force");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const hex = (u: Uint8Array) => Buffer.from(u).toString("hex");
